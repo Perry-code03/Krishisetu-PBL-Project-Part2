@@ -4,8 +4,8 @@ const fs = require('fs');
 const path = require('path');
 const url = require('url');
 
-// Determine web root
-let webRoot = __dirname;
+// Determine web root (repository root, parent of backend/)
+let webRoot = path.resolve(__dirname, '..');
 
 // Try loading API handler
 let apiHandler = null;
@@ -99,11 +99,14 @@ function createServer(port) {
     fs.readFile(filePath, (err, data) => {
       if (err) {
         if (err.code === 'ENOENT') {
-          const fallbackPath = path.join(webRoot, 'index.html');
-          if (fs.existsSync(fallbackPath)) {
-            res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8' });
-            res.end(fs.readFileSync(fallbackPath));
-            return;
+          const reqExt = path.extname(pathname).toLowerCase();
+          if (!reqExt || reqExt === '.html') {
+            const fallbackPath = path.join(webRoot, 'index.html');
+            if (fs.existsSync(fallbackPath)) {
+              res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8' });
+              res.end(fs.readFileSync(fallbackPath));
+              return;
+            }
           }
           res.writeHead(404, { 'Content-Type': 'text/plain' });
           res.end('404 Not Found: ' + pathname);
