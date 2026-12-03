@@ -49,18 +49,18 @@
     <div class="nav-actions">
       <a href="dashboard.html" class="btn-outline" title="View Saved Schemes">
         <span data-i18n="navSaved">❤️ Saved</span>
-        <span class="saved-count-badge" id="savedCountBadge">3</span>
+        <span class="saved-count-badge" id="savedCountBadge" style="display: none;">0</span>
       </a>
       <a href="eligibility.html" class="btn-primary">
         <span data-i18n="navCheckEligibility">Check Eligibility</span>
       </a>
       <a href="login.html" class="btn-outline auth-login-btn" id="navLoginBtn">
-        <span data-i18n="navLogin">👤 Login</span>
+        <span data-i18n="navLogin">👤 Login / Sign Up</span>
       </a>
       <div class="auth-profile-chip" id="navProfileChip" style="display: none;">
         <button class="profile-chip-btn" id="profileChipBtn" title="Farmer Profile">
-          <span class="profile-avatar" id="profileAvatar">R</span>
-          <span class="profile-name" id="profileName">Ramesh</span>
+          <span class="profile-avatar" id="profileAvatar">F</span>
+          <span class="profile-name" id="profileName">Farmer</span>
           <span class="chip-arrow">▾</span>
         </button>
         <div class="profile-dropdown" id="profileDropdown">
@@ -153,18 +153,17 @@
       <section class="dashboard-section" id="dashboardSection" style="padding: 24px 32px 56px;">
         
         <!-- User Profile Card -->
-        <div class="dashboard-user-banner">
+        <div class="dashboard-user-banner" id="dashboardUserBanner">
           <div class="user-banner-profile">
-            <div class="profile-avatar">RP</div>
+            <div class="profile-avatar" id="dashAvatar">👤</div>
             <div class="profile-info">
-              <h3>Ramesh Patel</h3>
-              <p>Small Farmer · 2.5 Acres · Ujjain, Madhya Pradesh · DBT-Aadhaar Linked</p>
+              <h3 id="dashUserName" data-i18n="dashGuestTitle">Guest Farmer</h3>
+              <p id="dashUserMeta" data-i18n="dashGuestMeta">Sign in or create an account to save your schemes and sync progress across devices.</p>
             </div>
           </div>
-          <div>
-            <span class="top-bar-badge" style="background: rgba(255,255,255,0.2); color:#FFF; font-size: 0.85rem; padding: 6px 14px;">
-              Farmer ID: <strong>MP-UJJ-2026-9810</strong>
-            </span>
+          <div id="dashBannerRight" class="dash-auth-actions">
+            <a href="login.html?next=dashboard.html" class="btn-primary btn-accent" data-i18n="dashLoginBtn">👤 Login</a>
+            <a href="signup.html" class="dash-signup-btn" data-i18n="dashSignupBtn">Sign Up →</a>
           </div>
         </div>
 
