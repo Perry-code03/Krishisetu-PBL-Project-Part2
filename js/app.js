@@ -23,24 +23,19 @@ const AppState = {
   searchQuery: '',
   authorityFilter: 'all',
   sortBy: 'relevant',
-  savedSchemeIds: safeStorageGetJson('krishi_saved_schemes', ["pm-kisan", "pmfby", "kcc"]),
+  savedSchemeIds: safeStorageGetJson('krishi_saved_schemes', []),
   compareSchemeIds: [],
   userProfile: safeStorageGetJson('krishi_user', {
-    name: "Ramesh Patel",
-    nameHi: "रमेश पटेल",
-    category: "Small Farmer (2.5 Acres)",
-    categoryHi: "लघु किसान (2.5 एकड़)",
-    state: "Madhya Pradesh",
-    district: "Ujjain",
-    isLoggedIn: true
+    name: "",
+    nameHi: "",
+    category: "",
+    categoryHi: "",
+    state: "",
+    district: "",
+    isLoggedIn: false
   }),
   // Application Kanban tracker states: 'not_started', 'docs_pending', 'applied', 'approved'
-  applicationTracker: safeStorageGetJson('krishi_tracker', {
-    "pm-kisan": "approved",
-    "pmfby": "applied",
-    "kcc": "docs_pending",
-    "pmksy": "not_started"
-  })
+  applicationTracker: safeStorageGetJson('krishi_tracker', {})
 };
 
 // UI Translations Dictionary for English <-> Hindi
@@ -58,7 +53,7 @@ const TRANSLATIONS = {
     navLocator: "KVK / CSC Locator",
     navSaved: "❤️ Saved",
     navCheckEligibility: "Check Eligibility",
-    navLogin: "👤 Login",
+    navLogin: "👤 Login / Sign Up",
     navLogout: "🚪 Logout",
     navMyDashboard: "📊 My Dashboard",
     
@@ -74,29 +69,22 @@ const TRANSLATIONS = {
 
     // Hero Section
     heroBadge: "Single-Window Farmer Welfare Access",
-    heroTitle: "Find & Apply For Every Agricultural Scheme In One Place.",
-    heroSubtitle: "Stop searching across dozens of broken portals. Discover verified central, state, and NGO welfare subsidies with step-by-step application guidance.",
+    heroTitle: "Know which farm schemes are <span class=\"accent\">really built for you.</span>",
+    heroSubtitle: "KrishiSetu turns complex government scheme rules into a clear view of your subsidies, eligibility, and step-by-step application guidance.",
     searchPlaceholder: "Search by scheme name, crop, subsidy, or keyword (e.g. PM-KISAN, drip, KCC, drone)...",
     heroExploreBtn: "Explore 36+ Schemes",
+    heroEligBtn: "Check My Eligibility →",
+    heroBrowseBtn: "Browse All Schemes",
+    hoverBlocksHint: "hover the blocks!",
+    diagLabelScheme: "Scheme Focus",
+    diagLabelSubsidy: "Financial Benefit",
+    diagLabelCategory: "Welfare Pillar",
+    diagLabelStatus: "Scheme Status",
+    diagStatusVerified: "Active & Verified",
+    clickBlockHint: "💡 Hover to inspect · Click any block to open full scheme guide",
     statSchemes: "Verified Schemes",
     statSubsidies: "Subsidy Support",
     statStates: "States Covered",
-    quickCheckTitle: "Instant Scheme Matcher",
-    quickCheckBadge: "2-Minute Check",
-    labelState: "Your State / राज्य",
-    labelLand: "Cultivable Land Holding / भूमि आकार",
-    labelFocus: "Primary Focus / मुख्य फसल या उद्देश्य",
-    optMarginal: "Marginal Farmer (< 2.5 Acres / < 1 Ha)",
-    optSmall: "Small Farmer (2.5 to 5 Acres / 1-2 Ha)",
-    optMedium: "Medium Farmer (5 to 25 Acres / 2-10 Ha)",
-    optLarge: "Large Farmer (> 25 Acres / > 10 Ha)",
-    optIncome: "Direct Income Support & Pension",
-    optInsurance: "Crop Insurance & Weather Protection",
-    optIrrigation: "Drip / Sprinkler & Solar Pump",
-    optMechanization: "Tractor & Farm Machinery Subsidy",
-    optCredit: "Low-Interest Credit / KCC Loan",
-    findEligibleBtn: "Find My Eligible Schemes →",
-    trustStrip: "🏛️ Direct hand-off to official government portals · No middlemen fees",
 
     // How It Works
     howItWorksEyebrow: "A Guided Experience",
@@ -227,6 +215,10 @@ const TRANSLATIONS = {
     colDocsPending: "Documents Pending",
     colApplied: "Applied on Portal",
     colApproved: "Approved / Active",
+    dashGuestTitle: "Guest Farmer",
+    dashGuestMeta: "Sign in or create an account to save your schemes and sync progress across devices.",
+    dashLoginBtn: "👤 Login",
+    dashSignupBtn: "Sign Up →",
 
     // Locator Page
     breadcrumbLocator: "KVK / CSC Locator",
@@ -259,7 +251,7 @@ const TRANSLATIONS = {
     navLocator: "केवीके / सीएससी केंद्र",
     navSaved: "❤️ सहेजे गए",
     navCheckEligibility: "पात्रता जांचें",
-    navLogin: "👤 लॉगिन",
+    navLogin: "👤 लॉगिन / साइन अप",
     navLogout: "🚪 लॉगआउट",
     navMyDashboard: "📊 मेरा डैशबोर्ड",
 
@@ -275,29 +267,22 @@ const TRANSLATIONS = {
 
     // Hero Section
     heroBadge: "एकल खिड़की किसान कल्याण पहुंच",
-    heroTitle: "सभी सरकारी व एनजीओ कृषि योजनाएं <span class=\"accent\">अब एक ही स्थान पर।</span>",
-    heroSubtitle: "दर्जनों अलग-अलग पोर्टलों पर भटकना बंद करें। चरण-दर-चरण आवेदन मार्गदर्शन के साथ सत्यापित केंद्रीय, राज्य और एनजीओ अनुदान खोजें।",
+    heroTitle: "जानें कौन सी कृषि योजनाएं <span class=\"accent\">आपके लिए बनी हैं।</span>",
+    heroSubtitle: "कृषि सेतु जटिल सरकारी नियमों को आपकी सब्सिडी, पात्रता और चरण-दर-चरण आवेदन मार्गदर्शन के स्पष्ट रूप में बदल देता है।",
     searchPlaceholder: "योजना का नाम, फसल, सब्सिडी या कीवर्ड से खोजें (जैसे पीएम-किसान, ड्रिप, केसीसी, ड्रोन)...",
     heroExploreBtn: "36+ योजनाएं देखें",
+    heroEligBtn: "मेरी पात्रता जांचें →",
+    heroBrowseBtn: "सभी योजनाएं देखें",
+    hoverBlocksHint: "ब्लॉक पर होवर करें!",
+    diagLabelScheme: "प्रमुख योजना",
+    diagLabelSubsidy: "वित्तीय लाभ / अनुदान",
+    diagLabelCategory: "कल्याण श्रेणी",
+    diagLabelStatus: "योजना स्थिति",
+    diagStatusVerified: "सक्रिय एवं सत्यापित",
+    clickBlockHint: "💡 विवरण देखने के लिए होवर करें · पूरी गाइड के लिए क्लिक करें",
     statSchemes: "सत्यापित योजनाएं",
     statSubsidies: "सब्सिडी सहायता",
     statStates: "सभी राज्य शामिल",
-    quickCheckTitle: "त्वरित योजना मिलान",
-    quickCheckBadge: "2-मिनट में जांचें",
-    labelState: "आपका राज्य",
-    labelLand: "कृषि योग्य भूमि का आकार",
-    labelFocus: "मुख्य उद्देश्य / प्राथमिकता",
-    optMarginal: "सीमांत किसान (< 2.5 एकड़ / < 1 हे.)",
-    optSmall: "लघु किसान (2.5 से 5 एकड़ / 1-2 हे.)",
-    optMedium: "मध्यम किसान (5 से 25 एकड़ / 2-10 हे.)",
-    optLarge: "बड़े किसान (> 25 एकड़ / > 10 हे.)",
-    optIncome: "प्रत्यक्ष आय सहायता एवं पेंशन",
-    optInsurance: "फसल बीमा एवं मौसम सुरक्षा",
-    optIrrigation: "ड्रिप / स्प्रिंकलर एवं सोलर पंप",
-    optMechanization: "ट्रैक्टर एवं कृषि यंत्र सब्सिडी",
-    optCredit: "कम ब्याज ऋण / केसीसी लोन",
-    findEligibleBtn: "मेरी पात्र योजनाएं खोजें →",
-    trustStrip: "🏛️ आधिकारिक सरकारी पोर्टलों पर सीधा मार्गदर्शन · शून्य बिचौलिया शुल्क",
 
     // How It Works
     howItWorksEyebrow: "एक मार्गदर्शित अनुभव",
@@ -428,6 +413,10 @@ const TRANSLATIONS = {
     colDocsPending: "दस्तावेज़ लंबित",
     colApplied: "पोर्टल पर आवेदन किया",
     colApproved: "स्वीकृत / सक्रिय",
+    dashGuestTitle: "अतिथि किसान",
+    dashGuestMeta: "अपनी योजनाएं सहेजने और प्रगति सिंक करने के लिए लॉगिन करें या नया खाता बनाएं।",
+    dashLoginBtn: "👤 लॉगिन",
+    dashSignupBtn: "साइन अप →",
 
     // Locator Page
     breadcrumbLocator: "केवीके / सीएससी केंद्र",
@@ -663,11 +652,13 @@ document.addEventListener("DOMContentLoaded", async () => {
   renderCategoryChips();
   renderSchemesCatalog();
   renderHeroStats();
+  initIsometricFarmBlocks();
   renderCSCLocations();
   initCompareStickyBar();
   initComparePage();
   initEventListeners();
   updateSavedBadgeCount();
+  renderDashboardUserBanner();
   renderDashboardKanban();
   handleSchemeUrlParam();
 });
@@ -735,7 +726,7 @@ function initAuthNav() {
       profileChip.style.display = 'flex';
       const avatar = document.getElementById('profileAvatar');
       const name = document.getElementById('profileName');
-      const displayName = user.name || user.fullName || 'Farmer';
+      const displayName = (user && (user.fullName || user.name || user.email)) || 'Farmer';
       if (avatar) avatar.textContent = displayName.charAt(0).toUpperCase();
       if (name) name.textContent = displayName;
     }
@@ -771,12 +762,13 @@ async function syncUserDataIfLoggedIn() {
   if (typeof KrishiApi === 'undefined' || !KrishiApi.isLoggedIn()) return;
   try {
     const savedIds = await KrishiApi.getSavedSchemes();
-    if (Array.isArray(savedIds) && savedIds.length > 0) {
+    if (Array.isArray(savedIds)) {
       AppState.savedSchemeIds = savedIds;
       localStorage.setItem('krishi_saved_schemes', JSON.stringify(savedIds));
     }
     const progressList = await KrishiApi.getProgress();
     if (Array.isArray(progressList)) {
+      AppState.applicationTracker = {};
       progressList.forEach(item => {
         if (item.schemeId && item.status) {
           AppState.applicationTracker[item.schemeId] = item.status;
@@ -809,10 +801,12 @@ function toggleLanguage() {
   initLanguage();
   renderCategoryChips();
   renderSchemesCatalog();
+  renderDashboardUserBanner();
   renderDashboardKanban();
   renderCSCLocations();
   renderCompareMatrixPage();
   updateCompareStickyBar();
+  refreshActiveFarmBlockCard();
   if (typeof initAuthNav === 'function') initAuthNav();
 
   // If scheme modal is open, re-render it in new language
@@ -881,24 +875,7 @@ function applyTranslations() {
     sortFilter.options[2].textContent = t.sortClosing;
   }
 
-  // 6. Hero Mini Wizard Options
-  const heroLandSelect = document.getElementById("heroLandSelect");
-  if (heroLandSelect && heroLandSelect.options && heroLandSelect.options.length >= 4) {
-    heroLandSelect.options[0].textContent = t.optMarginal;
-    heroLandSelect.options[1].textContent = t.optSmall;
-    heroLandSelect.options[2].textContent = t.optMedium;
-    heroLandSelect.options[3].textContent = t.optLarge;
-  }
-  const heroFocusSelect = document.getElementById("heroFocusSelect");
-  if (heroFocusSelect && heroFocusSelect.options && heroFocusSelect.options.length >= 5) {
-    heroFocusSelect.options[0].textContent = t.optIncome;
-    heroFocusSelect.options[1].textContent = t.optInsurance;
-    heroFocusSelect.options[2].textContent = t.optIrrigation;
-    heroFocusSelect.options[3].textContent = t.optMechanization;
-    heroFocusSelect.options[4].textContent = t.optCredit;
-  }
-
-  // 7. AI Assistant Quick Chips & Subtitle
+  // 6. AI Assistant Quick Chips & Subtitle
   const aiSubtitle = document.querySelector(".ai-header-text span");
   if (aiSubtitle) aiSubtitle.textContent = t.aiGroundedBadge;
   const aiChips = document.querySelectorAll(".ai-quick-chips .ai-chip");
@@ -1130,7 +1107,9 @@ async function toggleSaveScheme(schemeId, event) {
 function updateSavedBadgeCount() {
   const badge = document.getElementById("savedCountBadge");
   if (badge) {
-    badge.textContent = AppState.savedSchemeIds.length;
+    const count = AppState.savedSchemeIds.length;
+    badge.textContent = count;
+    badge.style.display = count > 0 ? "inline-flex" : "none";
   }
 }
 
@@ -1706,8 +1685,62 @@ function saveAllMatchedSchemes() {
   localStorage.setItem('krishi_saved_schemes', JSON.stringify(AppState.savedSchemeIds));
   localStorage.setItem('krishi_tracker', JSON.stringify(AppState.applicationTracker));
   updateSavedBadgeCount();
+  renderDashboardUserBanner();
   renderDashboardKanban();
   showToast(AppState.currentLang === 'hi' ? "सभी योजनाएं डैशबोर्ड में सहेज ली गईं!" : "All matched schemes saved to your Dashboard!");
+}
+
+// Farmer Dashboard User Banner (Logged-in Profile vs Guest Login/Sign Up)
+function renderDashboardUserBanner() {
+  const avatarEl = document.getElementById("dashAvatar");
+  const nameEl = document.getElementById("dashUserName");
+  const metaEl = document.getElementById("dashUserMeta");
+  const rightEl = document.getElementById("dashBannerRight");
+  if (!nameEl || !metaEl || !rightEl) return;
+
+  const isHi = AppState.currentLang === "hi";
+  const t = TRANSLATIONS[AppState.currentLang] || TRANSLATIONS.en;
+  const loggedIn = typeof KrishiApi !== "undefined" && KrishiApi.isLoggedIn();
+  const user = loggedIn ? KrishiApi.getCurrentUser() : null;
+
+  if (loggedIn && user) {
+    const fullName = user.fullName || user.name || user.email || (isHi ? "किसान" : "Farmer");
+    const initials = fullName
+      .split(/\s+/)
+      .filter(Boolean)
+      .slice(0, 2)
+      .map(part => part.charAt(0).toUpperCase())
+      .join("") || "F";
+
+    const details = [
+      user.farmerCategory || null,
+      user.landSizeAcres ? `${user.landSizeAcres} ${isHi ? "एकड़" : "Acres"}` : null,
+      user.district || null,
+      user.state || null,
+      user.email || user.mobile || null
+    ].filter(Boolean);
+
+    if (avatarEl) avatarEl.textContent = initials;
+    nameEl.textContent = fullName;
+    metaEl.textContent = details.length > 0
+      ? details.join(" · ")
+      : (isHi ? "सत्यापित कृषि सेतु खाता" : "Verified KrishiSetu Farmer Account");
+
+    const memberCode = user.id ? `KS-${user.id}` : (user.mobile || "VERIFIED");
+    rightEl.innerHTML = `
+      <span class="top-bar-badge" style="background: rgba(255,255,255,0.2); color:#FFF; font-size: 0.85rem; padding: 6px 14px;">
+        ${isHi ? "किसान आईडी:" : "Farmer ID:"} <strong>${memberCode}</strong>
+      </span>
+    `;
+  } else {
+    if (avatarEl) avatarEl.textContent = "👤";
+    nameEl.textContent = t.dashGuestTitle || "Guest Farmer";
+    metaEl.textContent = t.dashGuestMeta || "Sign in or create an account to save your schemes and sync progress across devices.";
+    rightEl.innerHTML = `
+      <a href="login.html?next=dashboard.html" class="btn-primary btn-accent" data-i18n="dashLoginBtn">${t.dashLoginBtn || "👤 Login"}</a>
+      <a href="signup.html" class="dash-signup-btn" data-i18n="dashSignupBtn">${t.dashSignupBtn || "Sign Up →"}</a>
+    `;
+  }
 }
 
 // Farmer Dashboard & Kanban Tracker Logic
@@ -2058,6 +2091,96 @@ function renderHeroStats() {
   if (elSubsidies) elSubsidies.textContent = "Up to 80%";
   const elStates = document.getElementById("heroStatStates");
   if (elStates) elStates.textContent = "All 28 States";
+}
+
+// Interactive Isometric Farm Blocks Controller
+const ISO_BLOCK_ANCHORS = {
+  "pm-kisan": { x: 346, y: 180, shortName: "PM-KISAN", shortNameHi: "पीएम-किसान" },
+  "pmfby": { x: 402, y: 212, shortName: "PMFBY", shortNameHi: "पीएमएफबीवाई" },
+  "pm-kusum": { x: 294, y: 210, shortName: "PM-KUSUM", shortNameHi: "पीएम-कुसुम" },
+  "kcc": { x: 350, y: 242, shortName: "KCC Loan", shortNameHi: "केसीसी ऋण" },
+  "smam": { x: 242, y: 240, shortName: "SMAM", shortNameHi: "एसएमएएम" },
+  "pkvy": { x: 298, y: 272, shortName: "PKVY", shortNameHi: "पीकेवीवाई" }
+};
+let activeFarmBlockId = "pm-kisan";
+
+function selectFarmBlock(schemeId) {
+  const blocks = document.querySelectorAll(".iso-scheme-block");
+  if (!blocks.length) return;
+
+  activeFarmBlockId = schemeId;
+  blocks.forEach(block => {
+    block.classList.toggle("active", block.getAttribute("data-scheme-id") === schemeId);
+  });
+
+  refreshActiveFarmBlockCard();
+}
+
+function refreshActiveFarmBlockCard() {
+  const nameEl = document.getElementById("diagSchemeName");
+  const subsidyEl = document.getElementById("diagSchemeSubsidy");
+  const categoryEl = document.getElementById("diagSchemeCategory");
+  const statusEl = document.getElementById("diagStatusText");
+  const pathEl = document.getElementById("voltConnectorPath");
+  const dotEl = document.getElementById("voltConnectorDot");
+
+  if (!nameEl || !subsidyEl || !categoryEl) return;
+
+  const isHi = AppState.currentLang === "hi";
+  const t = TRANSLATIONS[AppState.currentLang] || TRANSLATIONS.en;
+  const scheme = (typeof SCHEMES_DATA !== "undefined")
+    ? SCHEMES_DATA.find(s => s.id === activeFarmBlockId)
+    : null;
+  const meta = ISO_BLOCK_ANCHORS[activeFarmBlockId] || ISO_BLOCK_ANCHORS["pm-kisan"];
+
+  if (scheme) {
+    nameEl.textContent = isHi ? meta.shortNameHi : meta.shortName;
+    subsidyEl.textContent = isHi
+      ? (scheme.subsidyHighlightHi || translateSubsidy(scheme.subsidyHighlight))
+      : scheme.subsidyHighlight;
+    categoryEl.textContent = isHi ? (scheme.categoryHi || scheme.category) : scheme.category;
+  }
+  if (statusEl) {
+    statusEl.textContent = t.diagStatusVerified || "Active & Verified";
+  }
+
+  if (pathEl && dotEl && meta) {
+    const cx = meta.x;
+    const cy = meta.y;
+    pathEl.setAttribute("d", `M${cx},${cy} C${cx + 42},${cy - 85} 450,115 486,52`);
+    dotEl.setAttribute("cx", String(cx));
+    dotEl.setAttribute("cy", String(cy));
+  }
+}
+
+function initIsometricFarmBlocks() {
+  const blocks = document.querySelectorAll(".iso-scheme-block");
+  if (!blocks.length) return;
+
+  blocks.forEach(block => {
+    const schemeId = block.getAttribute("data-scheme-id");
+    if (!schemeId) return;
+
+    block.addEventListener("mouseenter", () => selectFarmBlock(schemeId));
+    block.addEventListener("focus", () => selectFarmBlock(schemeId));
+    block.addEventListener("click", () => {
+      selectFarmBlock(schemeId);
+      if (typeof openSchemeDetail === "function") {
+        openSchemeDetail(schemeId);
+      }
+    });
+    block.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        selectFarmBlock(schemeId);
+        if (typeof openSchemeDetail === "function") {
+          openSchemeDetail(schemeId);
+        }
+      }
+    });
+  });
+
+  selectFarmBlock(activeFarmBlockId);
 }
 
 // Toast Notifications

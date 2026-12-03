@@ -3,7 +3,7 @@
    Color Tokens, Editorial Typography, Transitions.dev Micro-Interactions
    ========================================================================== */
 
-@import url('https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,400&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Rozha+One&family=Tiro+Devanagari+Hindi:ital@0;1&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,400&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Rozha+One&family=Tiro+Devanagari+Hindi:ital@0;1&display=swap');
 
 :root {
   /* Color Palette Tokens */
@@ -163,7 +163,8 @@ img, svg {
   padding: 14px 32px;
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  justify-content: flex-start;
+  gap: 14px;
   transition: box-shadow var(--transition-normal);
 }
 
@@ -212,6 +213,7 @@ img, svg {
   display: flex;
   align-items: center;
   gap: 14px;
+  margin-left: auto;
 }
 
 /* ==========================================================================
@@ -488,6 +490,268 @@ img, svg {
   display: none;
   font-size: 1.5rem;
   color: var(--color-primary);
+}
+
+/* ==========================================================================
+   VoltSense-Inspired Interactive Isometric Hero Section
+   ========================================================================== */
+
+.volt-hero-section {
+  position: relative;
+  padding: 52px 32px 60px;
+  background: #FAF9F5;
+  border-bottom: 1px solid var(--color-surface-border);
+  overflow: hidden;
+}
+
+.volt-blob {
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.volt-blob-mint {
+  width: 680px;
+  height: 680px;
+  right: -110px;
+  top: 8px;
+  background: radial-gradient(circle at 45% 45%, rgba(190, 233, 206, 0.56) 0%, rgba(209, 240, 221, 0.34) 58%, transparent 74%);
+}
+
+.volt-blob-blue {
+  width: 340px;
+  height: 340px;
+  left: 33%;
+  bottom: -95px;
+  background: radial-gradient(circle, rgba(178, 214, 248, 0.5) 0%, rgba(178, 214, 248, 0.12) 64%, transparent 74%);
+}
+
+.volt-blob-gold {
+  width: 240px;
+  height: 240px;
+  right: -45px;
+  top: -45px;
+  background: radial-gradient(circle, rgba(252, 224, 146, 0.6) 0%, rgba(252, 224, 146, 0.14) 64%, transparent 74%);
+}
+
+.volt-hero-container {
+  position: relative;
+  z-index: 1;
+  max-width: 1240px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1.02fr 1.18fr;
+  gap: 36px;
+  align-items: center;
+}
+
+.volt-hero-title {
+  font-family: var(--font-serif);
+  font-size: 3.15rem;
+  font-weight: 700;
+  color: var(--color-ink);
+  line-height: 1.12;
+  letter-spacing: -0.025em;
+  margin-bottom: 18px;
+}
+
+.volt-hero-title span.accent {
+  color: var(--color-primary);
+  font-style: italic;
+  font-weight: 600;
+}
+
+.volt-hero-subtitle {
+  font-size: 1.0625rem;
+  color: var(--color-ink-muted);
+  line-height: 1.65;
+  margin-bottom: 24px;
+  max-width: 530px;
+}
+
+.volt-hero-cta-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 24px;
+}
+
+.volt-visual-stage {
+  position: relative;
+  min-height: 490px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+}
+
+.volt-pointer-callout {
+  position: absolute;
+  top: 48px;
+  left: 6%;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  z-index: 4;
+  pointer-events: none;
+}
+
+.volt-spark-icon {
+  font-size: 1.45rem;
+  transform: rotate(-10deg);
+  filter: drop-shadow(0 2px 4px rgba(217, 164, 65, 0.35));
+}
+
+.volt-hover-hint {
+  font-family: 'Caveat', cursive;
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--color-primary-dark);
+  transform: rotate(-7deg);
+  white-space: nowrap;
+}
+
+.volt-pointer-arrow {
+  width: 54px;
+  height: 38px;
+  margin-top: 14px;
+}
+
+.volt-status-card {
+  position: absolute;
+  top: -8px;
+  right: 0;
+  width: 238px;
+  background: rgba(255, 255, 255, 0.97);
+  backdrop-filter: blur(8px);
+  border: 1.5px solid #CEDAD2;
+  border-radius: 16px;
+  padding: 12px 15px;
+  box-shadow: 4px 5px 0 rgba(217, 164, 65, 0.34), 0 12px 28px rgba(20, 40, 30, 0.1);
+  z-index: 5;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.volt-metric-row {
+  padding: 7px 0;
+  border-bottom: 1px solid #EAECE9;
+}
+
+.volt-metric-row-last {
+  border-bottom: none;
+  padding-bottom: 2px;
+}
+
+.volt-metric-label {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: #6B7280;
+  margin-bottom: 2px;
+}
+
+.volt-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.dot-green {
+  background: #22C55E;
+}
+
+.dot-blue {
+  background: #3B82F6;
+}
+
+.dot-purple {
+  background: #6366F1;
+}
+
+.volt-metric-value {
+  font-family: var(--font-sans);
+  font-size: 1.02rem;
+  font-weight: 700;
+  color: var(--color-ink);
+  line-height: 1.25;
+  padding-left: 14px;
+}
+
+.volt-metric-sub {
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--color-primary);
+}
+
+.volt-status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-left: 14px;
+  margin-top: 2px;
+  padding: 3px 10px;
+  border-radius: 9999px;
+  background: #EAF7EE;
+  border: 1px solid #86EFAC;
+  color: #15803D;
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+.volt-pill-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #22C55E;
+}
+
+.volt-iso-svg {
+  width: 100%;
+  max-width: 590px;
+  height: auto;
+  margin-top: 98px;
+  overflow: visible;
+  position: relative;
+  z-index: 2;
+}
+
+.iso-scheme-block {
+  cursor: pointer;
+  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), filter 0.25s ease;
+  outline: none;
+}
+
+.iso-scheme-block:hover,
+.iso-scheme-block:focus-visible,
+.iso-scheme-block.active {
+  transform: translateY(-7px);
+  filter: url(#blockGlow);
+}
+
+.iso-scheme-block .block-label {
+  font-family: var(--font-mono);
+  font-size: 8.5px;
+  font-weight: 700;
+  fill: #1A1A17;
+  pointer-events: none;
+  letter-spacing: 0.03em;
+}
+
+.volt-click-hint {
+  margin-top: 6px;
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: var(--color-ink-muted);
+  background: rgba(255, 255, 255, 0.78);
+  padding: 4px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--color-surface-border);
+  z-index: 3;
 }
 
 /* ==========================================================================
@@ -1648,8 +1912,37 @@ img, svg {
   display: flex;
   align-items: center;
   justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
   margin-bottom: 32px;
   box-shadow: var(--shadow-lg);
+}
+
+.dash-auth-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.dash-signup-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 10px 18px;
+  border-radius: var(--radius-sm);
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  background: rgba(255, 255, 255, 0.12);
+  color: var(--color-white);
+  font-weight: 600;
+  font-size: 0.9rem;
+  transition: all var(--transition-fast);
+}
+
+.dash-signup-btn:hover {
+  background: rgba(255, 255, 255, 0.22);
+  border-color: var(--color-white);
 }
 
 .user-banner-profile {
@@ -2740,6 +3033,12 @@ img, svg {
    ========================================================================== */
 
 @media (max-width: 1024px) {
+  .volt-hero-container {
+    grid-template-columns: 1fr;
+  }
+  .volt-visual-stage {
+    min-height: 410px;
+  }
   .hero-container {
     grid-template-columns: 1fr;
   }
@@ -2763,6 +3062,30 @@ img, svg {
   }
   .page-title {
     font-size: 1.85rem;
+  }
+  .volt-hero-section {
+    padding: 36px 18px 44px;
+  }
+  .volt-hero-title {
+    font-size: 2.25rem;
+  }
+  .volt-visual-stage {
+    min-height: auto;
+    padding-top: 12px;
+  }
+  .volt-pointer-callout {
+    position: static;
+    align-self: flex-start;
+    margin-bottom: 10px;
+  }
+  .volt-status-card {
+    position: static;
+    width: 100%;
+    max-width: 340px;
+    margin-bottom: 12px;
+  }
+  .volt-iso-svg {
+    margin-top: 0;
   }
   .hero-title {
     font-size: 2.35rem;

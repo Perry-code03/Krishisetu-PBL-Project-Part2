@@ -116,6 +116,20 @@ function sendJson(res, statusCode, payload) {
   res.end(JSON.stringify(payload));
 }
 
+// Helper to record authentication events in auth_audit_log
+async function logAuthEvent(p, userId, event, req) {
+  try {
+    const ip = (req.headers['x-forwarded-for'] || req.socket?.remoteAddress || '').toString().slice(0, 64);
+    const ua = (req.headers['user-agent'] || '').toString().slice(0, 256);
+    await p.query(
+      'INSERT INTO auth_audit_log (user_id, event, ip, user_agent) VALUES (?, ?, ?, ?);',
+      [userId || null, event, ip, ua]
+    );
+  } catch (err) {
+    // Non-blocking audit log
+  }
+}
+
 // Helper to parse JSON fields from MySQL scheme row
 function formatScheme(s) {
   if (!s) return null;
@@ -367,6 +381,7 @@ async function handleApiRequest(req, res, pathname, queryParams) {
       };
 
       const token = jwt.sign({ id: userId, email, mobile, role: 'FARMER' }, JWT_SECRET, { expiresIn: '24h' });
+      await logAuthEvent(p, userId, 'REGISTER', req);
 
       sendJson(res, 200, {
         success: true,
@@ -407,6 +422,7 @@ async function handleApiRequest(req, res, pathname, queryParams) {
       const user = users[0];
       const validPass = await bcrypt.compare(rawPassword, user.password_hash);
       if (!validPass) {
+        await logAuthEvent(p, user.id, 'LOGIN_FAIL', req);
         sendJson(res, 401, {
           success: false,
           error: { message: 'Invalid credentials. Incorrect password.' }
@@ -414,8 +430,9 @@ async function handleApiRequest(req, res, pathname, queryParams) {
         return true;
       }
 
-      // Update last_login_at
+      // Update last_login_at and record audit log
       await p.query('UPDATE users SET last_login_at = NOW() WHERE id = ?;', [user.id]);
+      await logAuthEvent(p, user.id, 'LOGIN_OK', req);
 
       // Fetch profile
       const [profiles] = await p.query('SELECT * FROM user_profiles WHERE user_id = ?;', [user.id]);
@@ -489,6 +506,10 @@ async function handleApiRequest(req, res, pathname, queryParams) {
     // 9. Auth: Logout POST /api/auth/logout
     // ---------------------------------------------------------
     if (pathname === '/api/auth/logout' && req.method === 'POST') {
+      const decoded = authenticateToken(req);
+      if (decoded && decoded.id) {
+        await logAuthEvent(p, decoded.id, 'LOGOUT', req);
+      }
       sendJson(res, 200, { success: true, data: { message: 'Logged out successfully' } });
       return true;
     }

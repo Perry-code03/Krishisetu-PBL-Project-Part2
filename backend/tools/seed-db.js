@@ -117,34 +117,13 @@ SCHEMES_DATA.forEach((s) => {
   }
 });
 
-// 3. Admin User & Demo Farmer User
+// 3. Admin User
 const adminHash = bcrypt.hashSync(adminPassword, 10);
-const farmerHash = bcrypt.hashSync(demoFarmerPassword, 10);
 
 statements.push(`-- Seed Admin User`);
 statements.push(`INSERT INTO users (id, full_name, email, mobile, password_hash, role, preferred_language, is_active, email_verified) VALUES (
   1, 'KrishiSetu Admin', ${esc(adminEmail)}, ${esc(adminMobile)}, ${esc(adminHash)}, 'ADMIN', 'en', 1, 1
 );`);
-
-statements.push(`-- Seed Demo Farmer User (Ramesh Patel)`);
-statements.push(`INSERT INTO users (id, full_name, email, mobile, password_hash, role, preferred_language, is_active, email_verified) VALUES (
-  2, 'Ramesh Patel', 'farmer@krishisetu.in', '9876543211', ${esc(farmerHash)}, 'FARMER', 'hi', 1, 1
-);`);
-
-statements.push(`INSERT INTO user_profiles (user_id, state, district, land_size_acres, farmer_category, primary_crops, annual_income_band, gender, social_category, is_fpo_member, avatar_url) VALUES (
-  2, 'Madhya Pradesh', 'Ujjain', 2.50, 'Small Farmer', 'Wheat, Soybean, Gram', 'below_2lakh', 'Male', 'OBC', 1, 'RP'
-);`);
-
-// 4. Demo Farmer Bookmarks & Progress
-statements.push(`-- Demo Farmer Bookmarks`);
-statements.push(`INSERT INTO saved_schemes (user_id, scheme_id) VALUES (2, 'pm-kisan'), (2, 'pmfby'), (2, 'kcc');`);
-
-statements.push(`-- Demo Farmer Kanban Application Progress`);
-statements.push(`INSERT INTO application_progress (user_id, scheme_id, status, notes) VALUES
-  (2, 'pm-kisan', 'APPROVED', 'Received 17th installment. Aadhaar eKYC fully verified.'),
-  (2, 'pmfby', 'APPLIED', 'Application submitted for Kharif Soybean crop insurance. Policy doc pending.'),
-  (2, 'kcc', 'DOCUMENTS_PENDING', 'Aadhaar and Khasra copies gathered. Bank land valuation pending.'),
-  (2, 'pmksy', 'NOT_STARTED', 'Evaluating drip irrigation setup for 2.5 acres.');`);
 
 // Write seed.sql
 const seedSql = statements.join('\n');
