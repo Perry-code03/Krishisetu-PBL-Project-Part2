@@ -1528,28 +1528,23 @@ const SCHEMES_DATA = [
     "procedure": [
       {
         "step": 1,
-        "title": "Register on Farmech Portal",
-        "desc": "Visit agrimachinery.nic.in → Click 'Registration' → 'Farmer Registration'."
+        "title": "Register on agrimachinery.nic.in",
+        "desc": "Create your farmer profile on agrimachinery.nic.in (or your state agriculture mechanization portal) using Aadhaar and bank details."
       },
       {
         "step": 2,
-        "title": "Select Implement & Dealer",
-        "desc": "Select desired machinery model and authorized dealer in your district."
+        "title": "Select Machinery & Approved Dealer",
+        "desc": "Choose the tractor, rotavator, or seeder you need, upload your land Khasra and caste certificate (if SC/ST), and select an authorized dealer."
       },
       {
         "step": 3,
-        "title": "Lottery / Priority Approval",
-        "desc": "District Agricultural Engineer issues administrative sanction letter."
+        "title": "District Approval & Purchase",
+        "desc": "Once your District Agriculture Officer issues the sanction token, purchase the machine and upload the GST invoice and RC/bill."
       },
       {
         "step": 4,
-        "title": "Purchase & Physical Verification",
-        "desc": "Purchase equipment. Department inspector verifies serial number and geo-tags equipment."
-      },
-      {
-        "step": 5,
-        "title": "DBT Release",
-        "desc": "Subsidy amount directly credited to farmer bank account."
+        "title": "Physical Verification & DBT Subsidy",
+        "desc": "After field verification of the machine serial number, 40%–50% subsidy is credited directly to your bank account."
       }
     ],
     "applyUrl": "https://agrimachinery.nic.in",
@@ -1586,28 +1581,23 @@ const SCHEMES_DATA = [
     "procedureHi": [
       {
         "step": 1,
-        "title": "फार्मटेक पोर्टल पर पंजीकरण",
-        "desc": "agrimachinery.nic.in पर जाएं → 'Registration' → 'Farmer Registration' पर क्लिक करें।"
+        "title": "agrimachinery.nic.in पर पंजीकरण",
+        "desc": "agrimachinery.nic.in या राज्य कृषि यंत्रीकरण पोर्टल पर आधार व बैंक विवरण से किसान प्रोफ़ाइल बनाएं।"
       },
       {
         "step": 2,
-        "title": "यंत्र एवं डीलर का चयन",
-        "desc": "वांछित कृषि यंत्र मॉडल और अपने जिले में अधिकृत डीलर का चयन करें।"
+        "title": "कृषि यंत्र एवं अधिकृत डीलर चुनें",
+        "desc": "आवश्यक यंत्र (ट्रैक्टर/रोटावेटर/सीडर) चुनें, भूमि खसरा अपलोड करें और पंजीकृत डीलर का चयन करें।"
       },
       {
         "step": 3,
-        "title": "लॉटरी / प्राथमिकता स्वीकृति",
-        "desc": "जिला कृषि अभियंता प्रशासनिक स्वीकृति पत्र (Administrative Sanction) जारी करता है।"
+        "title": "जिला स्वीकृति एवं मशीन खरीद",
+        "desc": "जिला कृषि अधिकारी से स्वीकृति टोकन मिलने के बाद मशीन खरीदें और जीएसटी बिल पोर्टल पर अपलोड करें।"
       },
       {
         "step": 4,
-        "title": "खरीद व भौतिक सत्यापन",
-        "desc": "उपकरण खरीदें। विभागीय निरीक्षक सीरियल नंबर सत्यापित कर जीपीएस टैग करता है।"
-      },
-      {
-        "step": 5,
-        "title": "डीबीटी राशि जारी",
-        "desc": "सब्सिडी राशि सीधे किसान के बैंक खाते में जमा की जाती है।"
+        "title": "भौतिक सत्यापन एवं डीबीटी अनुदान",
+        "desc": "मशीन के सीरियल नंबर के सत्यापन के बाद 40%–50% अनुदान सीधे आपके बैंक खाते में आता है।"
       }
     ],
     "documentsHi": [
@@ -1660,18 +1650,18 @@ const SCHEMES_DATA = [
     "procedure": [
       {
         "step": 1,
-        "title": "SHG Resolution",
-        "desc": "Pass resolution in SHG meeting and apply through Block Mission Management Unit (BMMU)."
+        "title": "Apply Through DAY-NRLM Women SHG",
+        "desc": "Nominate an eligible woman member (age 18+, 10th pass) through your active DAY-NRLM Self Help Group at the Block Mission Management Unit."
       },
       {
         "step": 2,
-        "title": "Pilot Training",
-        "desc": "Selected Didi attends 15 days residential DGCA drone flying and maintenance course."
+        "title": "Complete DGCA Drone Pilot Training",
+        "desc": "The selected SHG member completes a 15-day DGCA-certified drone pilot and agricultural spraying course at an approved RPTO."
       },
       {
         "step": 3,
-        "title": "Drone Handover",
-        "desc": "Fertilizer company / Lead agency delivers certified agri-drone with 1 year warranty."
+        "title": "Receive Drone Package with 80% Grant",
+        "desc": "The SHG receives the agri-drone kit with 80% Central grant (up to ₹8 Lakh) and commences paid spraying services via Lead Fertilizer Companies."
       }
     ],
     "applyUrl": "https://agriwelfare.gov.in",
@@ -1707,18 +1697,18 @@ const SCHEMES_DATA = [
     "procedureHi": [
       {
         "step": 1,
-        "title": "एसएचजी प्रस्ताव",
-        "desc": "एसएचजी बैठक में प्रस्ताव पारित करें और ब्लॉक मिशन प्रबंधन इकाई (BMMU) के माध्यम से आवेदन करें।"
+        "title": "DAY-NRLM महिला समूह से नामांकन",
+        "desc": "अपने सक्रिय महिला स्वयं सहायता समूह (SHG) और ब्लॉक मिशन इकाई के माध्यम से पात्र सदस्य का नाम भेजें।"
       },
       {
         "step": 2,
-        "title": "पायलट प्रशिक्षण",
-        "desc": "चयनित दीदी 15 दिनों के आवासीय डीजीसीए ड्रोन उड़ान एवं रखरखाव कोर्स में भाग लेती हैं।"
+        "title": "DGCA प्रमाणित ड्रोन पायलट प्रशिक्षण",
+        "desc": "चयनित महिला सदस्य अनुमोदित प्रशिक्षण केंद्र पर 15-दिवसीय ड्रोन पायलट और उर्वरक छिड़काव प्रशिक्षण पूरा करती है।"
       },
       {
         "step": 3,
-        "title": "ड्रोन हस्तांतरण",
-        "desc": "उर्वरक कंपनी/नोडल एजेंसी 1 वर्ष की वारंटी के साथ प्रमाणित कृषि ड्रोन सौंपती है।"
+        "title": "80% अनुदान पर ड्रोन प्राप्ति",
+        "desc": "SHG को 80% अनुदान (अधिकतम ₹8 लाख) पर कृषि ड्रोन मिलता है जिससे किराये पर छिड़काव सेवा शुरू की जा सकती है।"
       }
     ],
     "documentsHi": [
@@ -1768,8 +1758,18 @@ const SCHEMES_DATA = [
     "procedure": [
       {
         "step": 1,
-        "title": "Digital Farmer Registry",
-        "desc": "Enroll during village digital registry camp or via state farmer portal."
+        "title": "Enroll at Local Revenue / CSC Camp",
+        "desc": "Attend your village AgriStack Farmer Registry camp or visit a CSC with Aadhaar and land Khasra/Khatauni records."
+      },
+      {
+        "step": 2,
+        "title": "Generate Your 11-Digit Farmer ID",
+        "desc": "Complete Aadhaar OTP verification and land-parcel linking to receive your digital Kisan Pehchaan Patra (Farmer ID)."
+      },
+      {
+        "step": 3,
+        "title": "Use Farmer ID for Instant Benefits",
+        "desc": "Present your Farmer ID at banks, mandis, or portals for paperless KCC loans, PM-KISAN checks, and crop insurance."
       }
     ],
     "applyUrl": "https://agristack.gov.in",
@@ -1799,8 +1799,18 @@ const SCHEMES_DATA = [
     "procedureHi": [
       {
         "step": 1,
-        "title": "डिजिटल किसान रजिस्ट्री",
-        "desc": "गांव में आयोजित डिजिटल रजिस्ट्री शिविर में या राज्य किसान पोर्टल के माध्यम से अपना नामांकन कराएं।"
+        "title": "राजस्व / सीएससी शिविर में पंजीकरण",
+        "desc": "अपने गांव के एग्रीस्टैक किसान रजिस्ट्री शिविर या सीएससी केंद्र पर आधार और खसरा/खतौनी लेकर जाएं।"
+      },
+      {
+        "step": 2,
+        "title": "11-अंकीय डिजिटल किसान आईडी प्राप्त करें",
+        "desc": "आधार ओटीपी सत्यापन और भूमि भू-खंड लिंकिंग पूरी कर अपना डिजिटल किसान पहचान पत्र (Farmer ID) प्राप्त करें।"
+      },
+      {
+        "step": 3,
+        "title": "कागज-रहित योजनाओं का लाभ लें",
+        "desc": "बैंकों, मंडियों और पोर्टलों पर केसीसी ऋण, पीएम-किसान और फसल बीमा के लिए अपनी किसान आईडी का उपयोग करें।"
       }
     ],
     "documentsHi": [
@@ -1851,18 +1861,18 @@ const SCHEMES_DATA = [
     "procedure": [
       {
         "step": 1,
-        "title": "Submit DPR to District Horticulture Officer",
-        "desc": "Prepare project estimate and submit through state horticulture portal."
+        "title": "Submit Horticulture Proposal at District Office",
+        "desc": "Apply through your state horticulture portal (or District Horticulture Officer) for orchards, polyhouses, shade-nets, or pack houses."
       },
       {
         "step": 2,
-        "title": "Work Order Issuance",
-        "desc": "Receive technical sanction and work order before starting construction."
+        "title": "Technical Inspection & Work Sanction",
+        "desc": "A horticulture specialist inspects your site and issues formal administrative approval for the project."
       },
       {
         "step": 3,
-        "title": "Verification & Release",
-        "desc": "Geo-tagged verification by department committee and release of back-ended subsidy."
+        "title": "Execute Work & Claim 40%–50% Subsidy",
+        "desc": "Complete plantation or polyhouse setup with approved materials; subsidy is released via DBT after joint verification."
       }
     ],
     "applyUrl": "https://midh.gov.in",
@@ -1899,18 +1909,18 @@ const SCHEMES_DATA = [
     "procedureHi": [
       {
         "step": 1,
-        "title": "जिला उद्यानिकी अधिकारी को डीपीआर प्रस्तुत करें",
-        "desc": "परियोजना का प्राक्कलन तैयार करें और राज्य उद्यानिकी पोर्टल के माध्यम से जमा करें।"
+        "title": "जिला बागवानी पोर्टल/कार्यालय में आवेदन",
+        "desc": "बगीचा स्थापना, पॉलीहाउस, शेडनेट या पैक-हाउस हेतु राज्य बागवानी पोर्टल या जिला अधिकारी के पास आवेदन करें।"
       },
       {
         "step": 2,
-        "title": "कार्य आदेश जारी होना",
-        "desc": "निर्माण कार्य शुरू करने से पहले तकनीकी स्वीकृति एवं वर्क ऑर्डर प्राप्त करें।"
+        "title": "तकनीकी निरीक्षण एवं स्वीकृति",
+        "desc": "बागवानी विशेषज्ञ खेत का निरीक्षण कर परियोजना की औपचारिक प्रशासनिक स्वीकृति जारी करते हैं।"
       },
       {
         "step": 3,
-        "title": "सत्यापन एवं अनुदान जारी",
-        "desc": "विभागीय समिति द्वारा जीपीएस-टैग्ड सत्यापन के बाद बैक-एंडेड सब्सिडी जारी की जाती है।"
+        "title": "निर्माण पूर्ण कर 40%–50% अनुदान पाएं",
+        "desc": "मानक सामग्री से कार्य पूरा करने और संयुक्त सत्यापन के बाद अनुदान सीधे खाते में अंतरित होता है।"
       }
     ],
     "documentsHi": [
@@ -1961,18 +1971,18 @@ const SCHEMES_DATA = [
     "procedure": [
       {
         "step": 1,
-        "title": "Complete NBB Training",
-        "desc": "Attend certified beekeeping training at your local Krishi Vigyan Kendra (KVK)."
+        "title": "Register on Madhukranti Portal",
+        "desc": "Sign up as an individual beekeeper, SHG, or FPO on madhukranti.in with Aadhaar and bank account details."
       },
       {
         "step": 2,
-        "title": "Register on Madhukranti Portal",
-        "desc": "Register as beekeeper on madhukranti.in for source traceability."
+        "title": "Complete Scientific Beekeeping Training",
+        "desc": "Finish certified training at a KVK or National Bee Board (NBB) institute and submit a bee-box / honey-processing proposal."
       },
       {
         "step": 3,
-        "title": "Apply for Equipment Subsidy",
-        "desc": "Submit application to District Horticulture Officer for bee boxes and colonies."
+        "title": "Receive Equipment Grant & Traceability ID",
+        "desc": "Obtain subsidized bee colonies, extractors, and a digital Madhukranti traceability ID for higher honey market prices."
       }
     ],
     "applyUrl": "https://agriwelfare.gov.in/en/nbhm",
@@ -2006,18 +2016,18 @@ const SCHEMES_DATA = [
     "procedureHi": [
       {
         "step": 1,
-        "title": "प्रशिक्षण पूर्ण करें",
-        "desc": "अपने स्थानीय कृषि विज्ञान केंद्र (KVK) में प्रमाणित मधुमक्खी पालन प्रशिक्षण में भाग लें।"
+        "title": "मधुक्रांति पोर्टल पर पंजीकरण",
+        "desc": "व्यक्तिगत मधुमक्खी पालक, SHG या FPO के रूप में madhukranti.in पर आधार व बैंक विवरण से पंजीकरण करें।"
       },
       {
         "step": 2,
-        "title": "मधुक्रांति पोर्टल पर पंजीकरण",
-        "desc": "शहद ट्रेसिबिलिटी हेतु madhukranti.in पोर्टल पर मधुमक्खी पालक के रूप में पंजीकरण करें।"
+        "title": "वैज्ञानिक मधुमक्खी पालन प्रशिक्षण",
+        "desc": "केवीके या राष्ट्रीय मधुमक्खी बोर्ड (NBB) से प्रमाणित प्रशिक्षण पूरा कर उपकरण अनुदान प्रस्ताव जमा करें।"
       },
       {
         "step": 3,
-        "title": "उपकरण सब्सिडी हेतु आवेदन",
-        "desc": "मधुमक्खी के बक्से और कॉलोनियां प्राप्त करने हेतु जिला उद्यानिकी अधिकारी को आवेदन प्रस्तुत करें।"
+        "title": "उपकरण अनुदान व ट्रेसेबिलिटी आईडी",
+        "desc": "रियायती मधुमक्खी बक्से, एक्सट्रैक्टर और शुद्ध शहद बिक्री हेतु मधुक्रांति डिजिटल आईडी प्राप्त करें।"
       }
     ],
     "documentsHi": [
@@ -2069,13 +2079,18 @@ const SCHEMES_DATA = [
     "procedure": [
       {
         "step": 1,
-        "title": "Doorstep AI Request",
-        "desc": "Contact local MAITRI worker or Veterinary Hospital for free artificial insemination."
+        "title": "Contact Block Veterinary Officer / Livestock Board",
+        "desc": "Visit your Block Veterinary Hospital or State Livestock Development Board with Aadhaar and cattle health details."
       },
       {
         "step": 2,
-        "title": "Commercial Farm Subsidy",
-        "desc": "Apply on dahd.nic.in along with detailed project proposal and bank appraisal."
+        "title": "Apply for Breed Farm or AI Support",
+        "desc": "Submit an application for indigenous cattle breed farms (up to 50% capital subsidy), sex-sorted semen AI, or IVF services."
+      },
+      {
+        "step": 3,
+        "title": "Verification & Grant Disbursal",
+        "desc": "After shed and veterinary verification, subsidy is released in tranches against project milestones."
       }
     ],
     "applyUrl": "https://dahd.gov.in",
@@ -2104,18 +2119,18 @@ const SCHEMES_DATA = [
     "procedureHi": [
       {
         "step": 1,
-        "title": "मैत्री कार्यकर्ता से संपर्क",
-        "desc": "अपने नजदीकी पशु चिकित्सालय या मैत्री (MAITRI) तकनीशियन से कृत्रिम गर्भाधान हेतु संपर्क करें।"
+        "title": "प्रखंड पशु चिकित्सा अधिकारी से संपर्क",
+        "desc": "आधार व पशुधन विवरण के साथ अपने नजदीकी पशु चिकित्सालय या राज्य पशुधन विकास बोर्ड से संपर्क करें।"
       },
       {
         "step": 2,
-        "title": "पशु का ईयर-टैगिंग (INAPH)",
-        "desc": "12 अंकों के विशिष्ट यूआईडी टैग के साथ अपने पशु को राष्ट्रीय डेटाबेस में पंजीकृत कराएं।"
+        "title": "नस्ल सुधार या डेयरी फार्म आवेदन",
+        "desc": "स्वदेशी गोवंश फार्म (50% तक पूंजी अनुदान), सेक्स-सॉर्टेड सीमेन या आईवीएफ सेवा हेतु आवेदन जमा करें।"
       },
       {
         "step": 3,
-        "title": "नस्ल सुधार इकाई हेतु आवेदन",
-        "desc": "उद्यम इकाई स्थापित करने हेतु dahd.gov.in पोर्टल पर परियोजना रिपोर्ट प्रस्तुत करें।"
+        "title": "सत्यापन एवं अनुदान वितरण",
+        "desc": "शेड एवं पशु चिकित्सा सत्यापन के बाद परियोजना चरणों के अनुसार अनुदान राशि जारी की जाती है।"
       }
     ],
     "documentsHi": [
@@ -2167,18 +2182,18 @@ const SCHEMES_DATA = [
     "procedure": [
       {
         "step": 1,
-        "title": "Register on NLM Portal",
-        "desc": "Visit nlm.udyamimitra.in and submit project proposal."
+        "title": "Prepare DPR & Apply on nlm.udyamimitra.in",
+        "desc": "Register on nlm.udyamimitra.in, select your poultry, goat/sheep, piggery, or fodder module, and upload land lease/title and DPR."
       },
       {
         "step": 2,
-        "title": "State Level Committee Approval",
-        "desc": "State Level Executive Committee (SLEC) reviews and forwards to SIDBI."
+        "title": "Secure Bank Loan Sanction",
+        "desc": "State Implementing Agency scrutinizes the proposal and forwards it to your chosen bank for term loan sanction."
       },
       {
         "step": 3,
-        "title": "Subsidy in 2 Tranches",
-        "desc": "First 50% subsidy released upon bank disbursement; second 50% upon physical completion."
+        "title": "Receive 50% Subsidy in Two Instalments",
+        "desc": "Once the bank loan is disbursed, 50% capital subsidy (up to ₹25L–₹50L) is credited in two equal tranches via SIDBI."
       }
     ],
     "applyUrl": "https://udyamimitra.in",
@@ -2214,18 +2229,18 @@ const SCHEMES_DATA = [
     "procedureHi": [
       {
         "step": 1,
-        "title": "डीपीआर तैयार करें",
-        "desc": "पशुपालन विशेषज्ञ से विस्तृत परियोजना रिपोर्ट (DPR) तैयार करवाएं।"
+        "title": "nlm.udyamimitra.in पर डीपीआर अपलोड करें",
+        "desc": "पोल्ट्री, बकरी/भेड़, सूअर पालन या चारा इकाई चुनें और भूमि दस्तावेज़ व डीपीआर ऑनलाइन जमा करें।"
       },
       {
         "step": 2,
-        "title": "उद्यमी मित्र पोर्टल पर आवेदन",
-        "desc": "udyamimitra.in पोर्टल पर जाकर NLM योजना के तहत ऑनलाइन आवेदन करें।"
+        "title": "बैंक सावधि ऋण स्वीकृति प्राप्त करें",
+        "desc": "राज्य एजेंसी तकनीकी जांच कर प्रस्ताव को ऋण स्वीकृति हेतु आपके चयनित बैंक को भेजती है।"
       },
       {
         "step": 3,
-        "title": "राज्य स्तरीय समिति से अनुमोदन",
-        "desc": "राज्य नोडल एजेंसी और बैंक द्वारा डीपीआर जांच के बाद स्वीकृति पत्र जारी होता है।"
+        "title": "दो किस्तों में 50% पूंजी अनुदान",
+        "desc": "बैंक ऋण वितरण के बाद सिडबी के माध्यम से दो समान किस्तों में 50% सब्सिडी (₹25–₹50 लाख तक) मिलती है।"
       }
     ],
     "documentsHi": [
@@ -2277,18 +2292,18 @@ const SCHEMES_DATA = [
     "procedure": [
       {
         "step": 1,
-        "title": "Online Application",
-        "desc": "Apply via pmmsy.dof.gov.in or submit DPR to District Fisheries Development Officer (DFDO)."
+        "title": "Submit Fisheries Proposal at District Office",
+        "desc": "Apply with your pond lease/title, Aadhaar, and DPR for fish ponds, biofloc, cages, or ice boxes at the District Fisheries Office or state portal."
       },
       {
         "step": 2,
-        "title": "Site Inspection & Sanction",
-        "desc": "Fisheries inspector inspects soil permeability and water table."
+        "title": "District Committee Approval",
+        "desc": "The District Level Committee evaluates site water quality and approves 40% (General) or 60% (Women/SC/ST) subsidy."
       },
       {
         "step": 3,
-        "title": "Direct Benefit Transfer",
-        "desc": "Subsidy released stage-wise in sync with pond excavation and fingerling stocking."
+        "title": "Execute Work & Receive DBT Instalments",
+        "desc": "Complete pond/unit construction as per guidelines and receive subsidy instalments directly in your bank account after inspection."
       }
     ],
     "applyUrl": "https://pmmsy.dof.gov.in",
@@ -2325,18 +2340,18 @@ const SCHEMES_DATA = [
     "procedureHi": [
       {
         "step": 1,
-        "title": "मत्स्य पोर्टल पर आवेदन",
-        "desc": "pmmsy.dof.gov.in पर जाकर ऑनलाइन पंजीकरण करें और जिला मत्स्य अधिकारी को आवेदन प्रस्तुत करें।"
+        "title": "जिला मत्स्य कार्यालय में प्रस्ताव जमा करें",
+        "desc": "तालाब पट्टा/स्वामित्व, आधार व डीपीआर के साथ तालाब निर्माण, बायोफ्लॉक या केज कल्चर हेतु आवेदन करें।"
       },
       {
         "step": 2,
-        "title": "जिला स्तरीय समिति (DLC) अनुमोदन",
-        "desc": "जिला कलेक्टर की अध्यक्षता में गठित डीएलसी समिति परियोजना की तकनीकी व्यवहार्यता स्वीकृत करती है।"
+        "title": "जिला स्तरीय समिति से स्वीकृति",
+        "desc": "समिति जल गुणवत्ता व स्थल की जांच कर सामान्य वर्ग हेतु 40% व महिला/SC/ST हेतु 60% अनुदान मंजूर करती है।"
       },
       {
         "step": 3,
-        "title": "निर्माण एवं सब्सिडी संवितरण",
-        "desc": "तालाब निर्माण के बाद जीपीएस सत्यापन होता है और सब्सिडी 3 किस्तों में बैंक खाते में अंतरित होती है।"
+        "title": "निर्माण पूर्ण कर डीबीटी किस्त पाएं",
+        "desc": "मानकों के अनुसार निर्माण पूरा होने और भौतिक निरीक्षण के बाद अनुदान सीधे बैंक खाते में आता है।"
       }
     ],
     "documentsHi": [
@@ -2387,13 +2402,18 @@ const SCHEMES_DATA = [
     "procedure": [
       {
         "step": 1,
-        "title": "Submit Application to Bank",
-        "desc": "Submit loan application for dairy project to your nearest commercial or rural bank."
+        "title": "Submit Dairy Project to Participating Bank",
+        "desc": "Prepare a project report for a small dairy unit (2–10 milch animals), calf rearing, or milk chilling unit and apply at a PSB/RRB/Cooperative bank."
       },
       {
         "step": 2,
-        "title": "Bank Sanction & Upload to NABARD",
-        "desc": "Bank inspects shed, sanctions loan, and claims subsidy through NABARD portal."
+        "title": "Bank Appraisal & NABARD Subsidy Claim",
+        "desc": "After sanctioning the term loan, the bank uploads your claim to NABARD for 25% (33.33% for SC/ST) back-ended capital subsidy."
+      },
+      {
+        "step": 3,
+        "title": "Unit Setup & Subsidy Adjustment",
+        "desc": "Purchase animals/equipment and complete inspection so NABARD locks the subsidy against your loan principal."
       }
     ],
     "applyUrl": "https://www.nabard.org",
@@ -2423,13 +2443,18 @@ const SCHEMES_DATA = [
     "procedureHi": [
       {
         "step": 1,
-        "title": "बैंक शाखा में आवेदन",
-        "desc": "अपनी नजदीकी बैंक शाखा में जाकर डीईडीएस / नाबार्ड डेयरी योजना हेतु फॉर्म भरें।"
+        "title": "बैंक में डेयरी परियोजना प्रस्ताव दें",
+        "desc": "2–10 दुधारू पशुओं की डेयरी या मिल्क चिलिंग यूनिट का डीपीआर तैयार कर नजदीकी बैंक में ऋण आवेदन करें।"
       },
       {
         "step": 2,
-        "title": "नाबार्ड सब्सिडी पोर्टल पर दावा",
-        "desc": "ऋण संवितरण के बाद बैंक नाबार्ड पोर्टल पर सब्सिडी राशि का दावा करता है जो किसान के सब्सिडी रिजर्व फंड में जमा होती है।"
+        "title": "बैंक स्वीकृति व नाबार्ड अनुदान दावा",
+        "desc": "बैंक ऋण स्वीकृत करने के बाद 25% (SC/ST हेतु 33.33%) बैक-एंडेड अनुदान के लिए नाबार्ड को दावा भेजता है।"
+      },
+      {
+        "step": 3,
+        "title": "इकाई स्थापना एवं अनुदान समायोजन",
+        "desc": "पशु/उपकरण खरीद और निरीक्षण के बाद नाबार्ड अनुदान राशि आपके ऋण खाते में समायोजित करता है।"
       }
     ],
     "documentsHi": [
