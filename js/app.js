@@ -148,7 +148,7 @@ const TRANSLATIONS = {
     modalTargetGroup: "Target Group:",
     modalDocsTitle: "📋 Required Documents Checklist",
     modalPrintBtn: "🖨️ Print / Download Checklist",
-    modalProcedureTitle: "🚀 Step-by-Step Application Procedure (How to Apply)",
+    modalProcedureTitle: "How to Apply — Step-by-Step Guide",
     modalOfficialDocsTitle: "📄 Official Documents & Proof Guidelines",
     modalProofDocBtn: "Proof Guidelines ↗",
     cardProofBtn: "Guidelines ↗",
@@ -351,7 +351,7 @@ const TRANSLATIONS = {
     modalTargetGroup: "लक्षित समूह:",
     modalDocsTitle: "📋 आवश्यक दस्तावेज़ चेकलिस्ट",
     modalPrintBtn: "🖨️ चेकलिस्ट प्रिंट / डाउनलोड करें",
-    modalProcedureTitle: "🚀 चरण-दर-चरण आवेदन प्रक्रिया (आवेदन कैसे करें)",
+    modalProcedureTitle: "आवेदन करने की चरण-दर-चरण प्रक्रिया",
     modalOfficialDocsTitle: "📄 आधिकारिक दस्तावेज़ एवं दिशानिर्देश",
     modalProofDocBtn: "प्रमाण दिशानिर्देश ↗",
     cardProofBtn: "दिशानिर्देश ↗",
@@ -1279,7 +1279,7 @@ function openSchemeDetail(schemeId) {
     sectionTitles[0].textContent = isHi ? "✨ मुख्य लाभ" : "✨ Key Benefits";
     sectionTitles[1].textContent = isHi ? "🎯 कौन पात्र है? (पात्रता आवश्यकताएं)" : "🎯 Who is Eligible? (Requirements)";
     sectionTitles[2].textContent = isHi ? "📋 आवश्यक दस्तावेज़ चेकलिस्ट" : "📋 Required Documents Checklist";
-    sectionTitles[3].textContent = isHi ? "🚀 चरण-दर-चरण आवेदन प्रक्रिया (आवेदन कैसे करें)" : "🚀 Step-by-Step Application Procedure (How to Apply)";
+    sectionTitles[3].textContent = isHi ? "आवेदन करने की चरण-दर-चरण प्रक्रिया" : "How to Apply — Step-by-Step Guide";
     if (sectionTitles[4]) sectionTitles[4].textContent = isHi ? "📄 आधिकारिक दस्तावेज़ एवं दिशानिर्देश" : "📄 Official Documents & Proof Guidelines";
   }
 
