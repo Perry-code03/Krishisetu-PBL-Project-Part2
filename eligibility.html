@@ -164,8 +164,8 @@
           <span class="breadcrumb-sep">/</span>
           <span class="breadcrumb-current" data-i18n="breadcrumbEligibility">Eligibility Checker</span>
         </nav>
-        <h1 class="page-title">Rules-Based Scheme Eligibility Engine</h1>
-        <p class="page-desc" data-i18n="eligibilityPageDesc">Complete this simple 4-step assessment to receive ranked scheme recommendations with transparent "Why you match" explanations based on your state, land holding, crops, and social category.</p>
+        <h1 class="page-title" data-i18n="eligibilityPageTitle">Unified Schemes &amp; Loans Eligibility Checker</h1>
+        <p class="page-desc" data-i18n="eligibilityPageDesc">Complete this simple 4-step assessment once to receive ranked Government Schemes AND Agricultural Loans with transparent "Why you match" explanations.</p>
       </section>
 
       <!-- Eligibility Wizard Section -->
@@ -219,9 +219,20 @@
                 </select>
               </div>
               <div>
-                <label class="form-label" data-i18n="wizLandLabel">Total Cultivable Land (in Hectares)</label>
-                <input type="number" class="form-input" id="wizLand" value="1.5" min="0" step="0.1" placeholder="e.g. 1.5">
+                <label class="form-label" data-i18n="wizLandLabel">Total Cultivable Land (in Hectares, enter 0 for landless/agri-startup)</label>
+                <input type="number" class="form-input" id="wizLand" value="1.5" min="0" step="0.1" placeholder="e.g. 1.5 or 0">
                 <span style="font-size: 0.75rem; color: var(--color-ink-faint);" data-i18n="wizLandNote">Note: 1 Hectare ≈ 2.47 Acres</span>
+              </div>
+            </div>
+            <div class="form-grid-2" style="margin-top: 14px;">
+              <div>
+                <label class="form-label" data-i18n="wizTenureLabel">Land Tenure / Applicant Type</label>
+                <select class="form-select" id="wizTenure">
+                  <option value="owner" selected>Owner-Cultivator (Own Land Title)</option>
+                  <option value="tenant_sharecropper">Tenant Farmer / Sharecropper / Oral Lessee</option>
+                  <option value="fpo_shg">FPO / SHG / Cooperative Society</option>
+                  <option value="agri_graduate">Agriculture / Allied Graduate Entrepreneur</option>
+                </select>
               </div>
             </div>
             <div class="wizard-nav-buttons">
@@ -251,6 +262,30 @@
                   <option value="diesel">Diesel Pump (Off-Grid)</option>
                   <option value="canal">Canal / Surface Irrigation</option>
                   <option value="rainfed" selected>Rainfed / No Assured Source</option>
+                </select>
+              </div>
+            </div>
+            <div class="form-grid-2" style="margin-top: 14px;">
+              <div>
+                <label class="form-label" data-i18n="wizPurposeLabel">Primary Loan / Credit Goal</label>
+                <select class="form-select" id="wizPurpose">
+                  <option value="crop_cultivation" selected>Crop Cultivation &amp; Working Capital (KCC / JLG)</option>
+                  <option value="livestock_dairy_fisheries">Livestock, Dairy, Poultry &amp; Fisheries</option>
+                  <option value="warehouse_storage">Warehouse, Cold Storage &amp; e-NWR Pledge Loan</option>
+                  <option value="tractor_machinery">Tractor &amp; Farm Mechanization</option>
+                  <option value="food_processing">Micro Food Processing &amp; Value Addition</option>
+                  <option value="solar_irrigation">Solar Pump &amp; Solar Irrigation</option>
+                  <option value="agri_clinic_business">Agri-Clinic, Agri-Business &amp; Micro-Enterprise</option>
+                  <option value="emergency_offseason">Emergency / Off-Season Short-Term Credit</option>
+                </select>
+              </div>
+              <div>
+                <label class="form-label" data-i18n="wizLoanAmountLabel">Estimated Credit Requirement</label>
+                <select class="form-select" id="wizLoanAmount">
+                  <option value="below_2lakh" selected>Up to ₹2 Lakh (Collateral-Free Priority)</option>
+                  <option value="2_to_10lakh">₹2 Lakh to ₹10 Lakh</option>
+                  <option value="10lakh_to_2cr">₹10 Lakh to ₹2 Crore (Infra / Processing)</option>
+                  <option value="above_2cr">Above ₹2 Crore (FPO / Commercial Agri)</option>
                 </select>
               </div>
             </div>
@@ -291,13 +326,30 @@
                   <option value="woman">Woman Farmer / SHG Member</option>
                   <option value="sc_st">SC / ST Community Member</option>
                   <option value="fpo">Registered FPO / Cooperative Member</option>
+                  <option value="agri_graduate">Agriculture / Allied Graduate</option>
                 </select>
               </div>
               <div>
-                <label class="form-label" data-i18n="wizEnrollmentLabel">Existing Central Enrollments</label>
+                <label class="form-label" data-i18n="wizEnrollmentLabel">Existing PM-KISAN Status</label>
                 <select class="form-select" id="wizExisting">
                   <option value="pmkisan_yes">Already enrolled in PM-KISAN</option>
                   <option value="pmkisan_no">Not enrolled in PM-KISAN</option>
+                </select>
+              </div>
+            </div>
+            <div class="form-grid-2" style="margin-top: 14px;">
+              <div>
+                <label class="form-label" data-i18n="wizKccLabel">Existing Kisan Credit Card (KCC) Holder?</label>
+                <select class="form-select" id="wizKcc">
+                  <option value="no" selected>No, Applying Fresh</option>
+                  <option value="yes">Yes, Existing KCC Holder</option>
+                </select>
+              </div>
+              <div>
+                <label class="form-label" data-i18n="wizCollateralLabel">Collateral Preference</label>
+                <select class="form-select" id="wizCollateral">
+                  <option value="collateral_free_preferred" selected>Collateral-Free Preferred (No Land Mortgage)</option>
+                  <option value="land_or_asset_available">Land or Asset Security Available</option>
                 </select>
               </div>
             </div>
