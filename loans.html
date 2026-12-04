@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Explore Verified Agri Loans – KrishiSetu (कृषि सेतु)</title>
+  <meta name="description" content="Compare 17+ verified Central Govt, NABARD, RBI, and PSU Bank agricultural loans with interest subvention rates, collateral-free limits, step-by-step guidance, and official portal links.">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🌾</text></svg>">
+</head>
+<body>
+
+  <!-- Top Information Bar -->
+  <header class="top-bar">
+    <div class="top-bar-left">
+      <span data-i18n="topBarTitle">National Agricultural Welfare Information &amp; Application Guidance Platform</span>
+    </div>
+    <div class="top-bar-right">
+      <span data-i18n="topBarVerified">🛡️ Verified Data · Updated December 2026</span>
+      <button class="lang-toggle-btn" id="langToggleBtn" onclick="toggleLanguage()" title="Switch Language / भाषा बदलें">
+        <span>🌐 English</span>
+        <span class="lang-active-tag">EN</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Sticky Navigation Bar -->
+  <nav class="top-nav" id="topNav">
+    <button class="hamburger-btn" id="hamburgerBtn" aria-expanded="false" aria-controls="sideNavPanel" aria-label="Open navigation menu">
+      <span class="hamburger-line"></span>
+      <span class="hamburger-line"></span>
+      <span class="hamburger-line"></span>
+    </button>
+
+    <div class="nav-brand">
+      <a href="index.html" style="display:flex; align-items:center; gap:12px; text-decoration:none;">
+        <div class="brand-emblem">🌾</div>
+        <div class="brand-text">
+          <h1 data-i18n="appTitle">KrishiSetu</h1>
+        </div>
+      </a>
+    </div>
+
+    <div class="nav-actions">
+      <a href="dashboard.html" class="btn-outline" title="View Saved Schemes & Loans">
+        <span data-i18n="navSaved">❤️ Saved</span>
+        <span class="saved-count-badge" id="savedCountBadge" style="display: none;">0</span>
+      </a>
+      <a href="loan-eligibility.html" class="btn-primary">
+        <span data-loan-i18n="navLoanEligibility">Loan Eligibility</span>
+      </a>
+      <a href="login.html" class="btn-outline auth-login-btn" id="navLoginBtn">
+        <span data-i18n="navLogin">👤 Login / Sign Up</span>
+      </a>
+      <div class="auth-profile-chip" id="navProfileChip" style="display: none;">
+        <button class="profile-chip-btn" id="profileChipBtn" title="Farmer Profile">
+          <span class="profile-avatar" id="profileAvatar">F</span>
+          <span class="profile-name" id="profileName">Farmer</span>
+          <span class="chip-arrow">▾</span>
+        </button>
+        <div class="profile-dropdown" id="profileDropdown">
+          <a href="dashboard.html" class="dropdown-item" data-i18n="navMyDashboard">📊 My Dashboard</a>
+          <a href="#" class="dropdown-item" id="logoutBtn" data-i18n="navLogout">🚪 Logout</a>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Main App Layout -->
+  <div class="app-layout">
+
+    <!-- Side Navigation Menu -->
+    <aside class="side-nav" id="sideNavPanel">
+      <div>
+        <div class="side-nav-header" data-i18n="sideNavHeader">Navigation</div>
+        <ul class="side-nav-links">
+          <li class="side-nav-item" data-page="home">
+            <a href="index.html">
+              <span class="nav-icon">🏠</span>
+              <span class="nav-label" data-i18n="navHome">Home</span>
+            </a>
+          </li>
+          <li class="side-nav-item" data-page="schemes">
+            <a href="schemes.html">
+              <span class="nav-icon">🌾</span>
+              <span class="nav-label" data-i18n="navCatalog">Explore Schemes</span>
+              <span class="side-nav-badge">36+</span>
+            </a>
+          </li>
+          <li class="side-nav-item active" data-page="loans">
+            <a href="loans.html">
+              <span class="nav-icon">🏦</span>
+              <span class="nav-label" data-loan-i18n="navExploreLoans">Explore Loans</span>
+              <span class="side-nav-badge">17+</span>
+            </a>
+          </li>
+          <li class="side-nav-item" data-page="loan-eligibility">
+            <a href="loan-eligibility.html">
+              <span class="nav-icon">💳</span>
+              <span class="nav-label" data-loan-i18n="navLoanEligibility">Loan Eligibility</span>
+            </a>
+          </li>
+          <li class="side-nav-item" data-page="loan-compare">
+            <a href="loan-compare.html">
+              <span class="nav-icon">📊</span>
+              <span class="nav-label" data-loan-i18n="navLoanCompare">Compare Loans</span>
+            </a>
+          </li>
+          <li class="side-nav-item" data-page="eligibility">
+            <a href="eligibility.html">
+              <span class="nav-icon">✅</span>
+              <span class="nav-label" data-i18n="navEligibility">Eligibility Checker</span>
+            </a>
+          </li>
+          <li class="side-nav-item" data-page="compare">
+            <a href="compare.html">
+              <span class="nav-icon">⚖️</span>
+              <span class="nav-label" data-i18n="navCompare">Compare Schemes</span>
+            </a>
+          </li>
+          <li class="side-nav-item" data-page="dashboard">
+            <a href="dashboard.html">
+              <span class="nav-icon">📋</span>
+              <span class="nav-label" data-i18n="navDashboard">My Dashboard</span>
+            </a>
+          </li>
+          <li class="side-nav-item" data-page="locator">
+            <a href="locator.html">
+              <span class="nav-icon">📍</span>
+              <span class="nav-label" data-i18n="navLocator">KVK / CSC Locator</span>
+            </a>
+          </li>
+        </ul>
+      </div>
+
+      <div class="side-nav-footer">
+        <div class="side-nav-help-card">
+          <span style="font-size: 1.25rem;">🤖</span>
+          <div>
+            <div style="font-weight: 600; color: var(--color-primary); font-size: 0.8125rem;" data-i18n="aiAssistantTitle">Krishi Mitra AI</div>
+            <div style="font-size: 0.72rem; color: var(--color-ink-faint);" data-i18n="aiAssistantSubtitle">24/7 Scheme Assistant</div>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <div class="nav-overlay" id="navOverlay"></div>
+
+    <!-- Main Content Area -->
+    <main class="main-content">
+
+      <!-- Page Header Banner -->
+      <section class="page-header-banner">
+        <nav class="breadcrumb-nav" aria-label="Breadcrumb">
+          <a href="index.html" data-i18n="breadcrumbHome">Home</a>
+          <span class="breadcrumb-sep">/</span>
+          <span class="breadcrumb-current" data-loan-i18n="breadcrumbLoans">Explore Loans</span>
+        </nav>
+        <h1 class="page-title" data-loan-i18n="loansPageTitle">Verified Farmer &amp; Agricultural Loans</h1>
+        <p class="page-desc" data-loan-i18n="loansPageDesc">Compare 17+ verified central, NABARD, RBI, and PSU bank agricultural loans with interest subvention rates, collateral-free limits, step-by-step application procedures, and official portal links.</p>
+      </section>
+
+      <!-- Loans Catalog & Filter Section -->
+      <section class="catalog-section" id="loansCatalogSection" style="padding: 24px 32px 48px;">
+        <div class="catalog-controls">
+          <div class="category-chips-wrapper">
+            <ul class="category-chips-list" id="loanCategoryChips"></ul>
+          </div>
+
+          <div class="filter-sub-bar">
+            <div class="sub-search-wrapper">
+              <span class="sub-search-icon">🔍</span>
+              <input type="text" class="sub-search-input" id="loanSearchInput" placeholder="Filter by loan name, bank, purpose, keyword..." autocomplete="off" data-loan-i18n-placeholder="loanSearchPlaceholder">
+            </div>
+
+            <div class="results-count-text" id="loanResultsCount">
+              Showing <strong>17</strong> verified agricultural loans
+            </div>
+
+            <div class="filter-group-right">
+              <select class="filter-select" id="loanAuthorityFilter">
+                <option value="all" data-loan-i18n="lenderAll">All Lenders</option>
+                <option value="central" data-loan-i18n="lenderCentral">Central Govt / JanSamarth</option>
+                <option value="nabard" data-loan-i18n="lenderNabard">NABARD / RBI</option>
+                <option value="psu" data-loan-i18n="lenderPsu">Public Sector Banks</option>
+              </select>
+
+              <select class="filter-select" id="loanSortBy">
+                <option value="relevant" data-loan-i18n="sortRelevant">Most Relevant</option>
+                <option value="interest" data-loan-i18n="sortInterest">Lowest Interest / Subsidized First</option>
+                <option value="collateral" data-loan-i18n="sortCollateral">Collateral-Free First</option>
+                <option value="alpha" data-loan-i18n="sortAlpha">Alphabetical (A-Z)</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <div class="schemes-grid" id="loansGrid"></div>
+      </section>
+
+      <!-- Footer -->
+      <footer class="app-footer">
+        <div class="footer-container">
+          <div class="footer-brand">
+            <h2>KrishiSetu (कृषि सेतु)</h2>
+            <p data-i18n="footerBrandDesc">A centralized digital bridge helping Indian farmers navigate agricultural welfare schemes and credit with clarity, step-by-step guidance, and grounded AI assistance.</p>
+            <p style="margin-top: 14px; font-size: 0.775rem; color: #8EAE9D;" data-i18n="footerProject">Academic PBL Engineering Project · Designed &amp; Developed for Indian Farmers.</p>
+          </div>
+          <div class="footer-col">
+            <h4 data-i18n="footerPortals">Key Portals</h4>
+            <ul class="footer-links">
+              <li><a href="https://www.jansamarth.in/home" target="_blank" rel="noopener">JanSamarth Portal</a></li>
+              <li><a href="https://agriinfra.dac.gov.in/" target="_blank" rel="noopener">Agri Infra Fund (AIF)</a></li>
+              <li><a href="https://pmfme.mofpi.gov.in/pmfme/" target="_blank" rel="noopener">PMFME Portal</a></li>
+              <li><a href="https://pmkusum.mnre.gov.in/" target="_blank" rel="noopener">PM-KUSUM Solar</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h4 data-i18n="footerPages">Platform Pages</h4>
+            <ul class="footer-links">
+              <li><a href="schemes.html">Explore 36+ Schemes</a></li>
+              <li><a href="loans.html">Explore 17+ Agri Loans</a></li>
+              <li><a href="loan-eligibility.html">Loan Eligibility</a></li>
+              <li><a href="loan-compare.html">Compare Loans</a></li>
+              <li><a href="dashboard.html">My Dashboard</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h4 data-i18n="footerSources">Official Sources</h4>
+            <ul class="footer-links">
+              <li><a href="https://www.rbi.org.in" target="_blank" rel="noopener">Reserve Bank of India</a></li>
+              <li><a href="https://www.nabard.org" target="_blank" rel="noopener">NABARD</a></li>
+              <li><a href="https://agriwelfare.gov.in" target="_blank" rel="noopener">Ministry of Agriculture</a></li>
+              <li><a href="https://www.myscheme.gov.in" target="_blank" rel="noopener">myScheme (GoI)</a></li>
+            </ul>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <div><span>© 2026 KrishiSetu Platform. Verified against JanSamarth, RBI, NABARD, and Ministry releases.</span></div>
+          <div><span>Direct Hand-Off to Official Portals · Zero Middlemen · English &amp; हिन्दी</span></div>
+        </div>
+      </footer>
+    </main>
+  </div>
+
+  <!-- Loan Detail Modal -->
+  <div class="modal-backdrop" id="loanDetailModal">
+    <div class="modal-container">
+      <div class="modal-header">
+        <div>
+          <span class="scheme-code-badge" id="loanModalCode">LN-KCC-001</span>
+          <h3 style="font-family: var(--font-serif); font-size: 1.45rem; color: var(--color-primary); margin-top: 6px;" id="loanModalTitle">Loan Title</h3>
+          <div style="font-size: 0.8125rem; color: var(--color-secondary); font-weight: 600;" id="loanModalAuthority">Issuing Lender</div>
+        </div>
+        <button class="modal-close-btn" onclick="closeLoanModal()" title="Close">✕</button>
+      </div>
+
+      <div class="modal-body">
+        <div>
+          <p style="font-size: 1rem; color: var(--color-ink-muted); margin-bottom: 14px;" id="loanModalTagline"></p>
+          <div class="subsidy-box" style="margin-bottom: 0;">
+            <div class="subsidy-label" data-loan-i18n="loanSnapInterest">Interest Rate / Subsidy Highlight</div>
+            <div class="subsidy-value" style="font-size: 1.15rem;" id="loanModalSubsidyHighlight"></div>
+          </div>
+
+          <!-- 4-Cell Loan Snapshot Bar -->
+          <div class="loan-snapshot-grid">
+            <div class="loan-snapshot-cell">
+              <div class="loan-snapshot-label" data-loan-i18n="loanSnapInterest">Interest Rate</div>
+              <div class="loan-snapshot-value" id="loanModalInterest"></div>
+            </div>
+            <div class="loan-snapshot-cell">
+              <div class="loan-snapshot-label" data-loan-i18n="loanSnapMax">Max Loan Amount</div>
+              <div class="loan-snapshot-value" id="loanModalMaxAmount"></div>
+            </div>
+            <div class="loan-snapshot-cell">
+              <div class="loan-snapshot-label" data-loan-i18n="loanSnapCollateral">Collateral</div>
+              <div class="loan-snapshot-value" id="loanModalCollateral"></div>
+            </div>
+            <div class="loan-snapshot-cell">
+              <div class="loan-snapshot-label" data-loan-i18n="loanSnapTenure">Repayment Tenure</div>
+              <div class="loan-snapshot-value" id="loanModalTenure"></div>
+            </div>
+          </div>
+        </div>
+
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 24px;">
+          <div>
+            <h4 class="detail-section-title" data-i18n="modalBenefitsTitle">✨ Key Benefits</h4>
+            <ul id="loanModalBenefitsList" style="list-style: none; padding: 0;"></ul>
+          </div>
+          <div>
+            <h4 class="detail-section-title" data-i18n="modalEligTitle">🎯 Who is Eligible?</h4>
+            <ul id="loanModalEligibilityList" style="list-style: none; padding: 0;"></ul>
+            <div style="margin-top: 8px; font-size: 0.8125rem; color: var(--color-secondary);">
+              <strong data-i18n="modalTargetGroup">Target Group:</strong> <span id="loanModalTargetBeneficiary"></span>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px;">
+            <h4 class="detail-section-title" style="margin-bottom: 0; border: none;" data-i18n="modalDocsTitle">📋 Required Documents Checklist</h4>
+            <button class="btn-outline" id="loanModalPrintChecklistBtn" style="font-size: 0.775rem; padding: 5px 12px;" data-i18n="modalPrintBtn">🖨️ Print / Download Checklist</button>
+          </div>
+          <div class="documents-checklist" id="loanModalDocumentsList"></div>
+        </div>
+
+        <div>
+          <h4 class="detail-section-title" data-i18n="modalProcedureTitle">🚀 Step-by-Step Application Procedure (How to Apply)</h4>
+          <div class="procedure-timeline" id="loanModalProcedureTimeline"></div>
+        </div>
+
+        <div id="loanModalOfficialDocsSection" style="display: none;">
+          <h4 class="detail-section-title" data-i18n="modalOfficialDocsTitle">📄 Official Documents &amp; Proof Guidelines</h4>
+          <div class="official-docs-grid" id="loanModalOfficialDocsList"></div>
+        </div>
+
+        <div class="modal-actions-bar">
+          <div style="display: flex; align-items: center; gap: 14px;">
+            <span style="font-size: 0.775rem; color: var(--color-ink-faint);" id="loanModalLastVerified">Verified: 2026-12</span>
+            <button class="tts-btn" id="loanModalTtsBtn">🔊 <span>Read Loan Aloud</span></button>
+            <button class="btn-outline" id="loanModalSaveBtn" style="font-size: 0.8125rem; padding: 7px 14px;">🤍 Save Loan</button>
+          </div>
+
+          <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
+            <a href="#" target="_blank" rel="noopener noreferrer" class="btn-outline" id="loanModalProofDocLink" style="font-size: 0.8125rem; padding: 8px 14px; display: inline-flex; align-items: center; gap: 6px; border-color: var(--color-primary); color: var(--color-primary); font-weight: 600;">📄 <span data-i18n="modalProofDocBtn">Proof Guidelines ↗</span></a>
+            <button class="btn-outline" id="loanModalAskAiBtn" style="font-size: 0.8125rem; padding: 8px 14px;" data-i18n="modalAskAiBtn">🤖 Ask AI Assistant</button>
+            <a href="#" target="_blank" rel="noopener noreferrer" class="btn-primary" id="loanModalOfficialLink">Apply on Official Portal ↗</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Sticky Compare Loans Bar -->
+  <div class="compare-sticky-bar" id="loanCompareStickyBar">
+    <div style="font-size: 0.875rem; font-weight: 600;">
+      <span data-loan-i18n="loanCompareBarLabel">Compare Loans</span>:
+    </div>
+    <div class="compare-bar-schemes" id="loanComparePillsContainer"></div>
+    <a href="loan-compare.html" class="btn-primary btn-accent" style="padding: 7px 16px; font-size: 0.8125rem;">
+      <span data-loan-i18n="loanCompareBarBtn">Compare Side-by-Side →</span>
+    </a>
+  </div>
+
+  <!-- Persistent AI Assistant Widget -->
+  <div class="ai-widget-wrapper">
+    <button class="ai-launcher-btn" id="aiLauncherBtn" title="Ask Krishi Mitra AI Assistant">
+      <span>🌾</span>
+      <div class="ai-launcher-badge"></div>
+    </button>
+    <div class="ai-chat-card" id="aiChatCard">
+      <div class="ai-card-header">
+        <div class="ai-header-profile">
+          <div class="ai-avatar">KM</div>
+          <div class="ai-header-text">
+            <h4>Krishi Mitra AI</h4>
+            <span data-i18n="aiGroundedBadge">● 100% Grounded in Scheme DB</span>
+          </div>
+        </div>
+        <button class="ai-header-close" id="aiCloseBtn" title="Minimize Chat">✕</button>
+      </div>
+      <div class="ai-messages-container" id="aiMessagesContainer"></div>
+      <div style="padding: 8px 14px; background: #FAF8F2; border-top: 1px solid var(--color-surface-border);">
+        <div class="ai-quick-chips">
+          <button class="ai-chip" data-query="KCC loan interest rate" data-i18n="aiChipKcc">KCC 4% Interest?</button>
+          <button class="ai-chip" data-query="PM-KISAN eligibility and documents" data-i18n="aiChipPmkisan">PM-KISAN Documents?</button>
+          <button class="ai-chip" data-query="Solar pump subsidy in PM-KUSUM" data-i18n="aiChipSolar">Solar Pump Subsidy?</button>
+          <button class="ai-chip" data-query="Check my saved schemes progress" data-i18n="aiChipSaved">My Saved Schemes</button>
+        </div>
+      </div>
+      <div class="ai-input-bar">
+        <input type="text" class="ai-input" id="aiInputField" placeholder="Ask about any scheme, documents, steps..." autocomplete="off" data-i18n-placeholder="aiPlaceholder">
+        <button class="ai-send-btn" id="aiSendBtn" title="Send message">➤</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="js/schemes-data.js"></script>
+  <script src="js/loans-data.js"></script>
+  <script src="js/config.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/loans-app.js"></script>
+  <script src="js/ai-assistant.js"></script>
+</body>
+</html>
