@@ -52,17 +52,26 @@ async function readFirst2KB(response) {
   return buf.slice(0, 2048).toString('utf8');
 }
 
-async function checkSingleUrl(url, attempt = 1) {
+async function checkSingleUrl(url, attempt = 1, useRange = true) {
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), 15000);
+  const headers = useRange ? BROWSER_HEADERS : (() => {
+    const { Range, ...rest } = BROWSER_HEADERS;
+    return rest;
+  })();
   try {
     const res = await fetch(url, {
       method: 'GET',
-      headers: BROWSER_HEADERS,
+      headers,
       redirect: 'follow',
       signal: controller.signal
     });
     clearTimeout(timer);
+
+    if (res.status === 416 && useRange) {
+      try { await res.body?.cancel(); } catch (e) {}
+      return checkSingleUrl(url, attempt, false);
+    }
 
     const status = res.status;
     const contentType = (res.headers.get('content-type') || '').toLowerCase();

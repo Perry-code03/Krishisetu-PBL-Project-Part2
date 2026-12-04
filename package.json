@@ -9,7 +9,7 @@
     "serve": "node backend/server.js",
     "db:setup": "node backend/setup-mysql.js",
     "db:verify": "node backend/tools/verify-db.js",
-    "check-links": "node backend/tools/check-doc-links.js"
+    "check-links": "node --use-system-ca backend/tools/check-doc-links.js"
   },
   "keywords": [
     "krishisetu",
