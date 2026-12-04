@@ -42,8 +42,8 @@ const AppState = {
 const TRANSLATIONS = {
   en: {
     appTitle: "KrishiSetu",
-    topBarTitle: "National Agricultural Welfare Information & Application Guidance Platform",
-    topBarVerified: "🛡️ Verified Data · Updated September 2026",
+    topBarTitle: "KrishiSetu — Independent Academic PBL Project · Farmer Scheme & Loan Guidance Directory (Not an Official Government Portal)",
+    topBarVerified: "Directory Data · Updated December 2026",
     sideNavHeader: "Navigation",
     navHome: "Home",
     navCatalog: "Explore Schemes",
@@ -245,8 +245,8 @@ const TRANSLATIONS = {
   },
   hi: {
     appTitle: "कृषि सेतु",
-    topBarTitle: "राष्ट्रीय कृषि कल्याण सूचना एवं आवेदन मार्गदर्शन मंच",
-    topBarVerified: "🛡️ सत्यापित डेटा · अपडेटेड सितंबर 2026",
+    topBarTitle: "कृषि सेतु — स्वतंत्र शैक्षणिक पीबीएल प्रोजेक्ट · किसान योजना व ऋण मार्गदर्शन निर्देशिका (आधिकारिक सरकारी पोर्टल नहीं)",
+    topBarVerified: "निर्देशिका डेटा · अपडेटेड दिसंबर 2026",
     sideNavHeader: "मंच नेविगेशन",
     navHome: "होम",
     navCatalog: "योजनाएं खोजें",
