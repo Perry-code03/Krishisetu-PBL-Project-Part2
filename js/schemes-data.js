@@ -763,28 +763,23 @@ const SCHEMES_DATA = [
     "procedure": [
       {
         "step": 1,
-        "title": "State Horticulture / Agri Portal",
-        "desc": "Register on your state micro-irrigation portal (e.g., e-Udyan, MahaDBT, TNHORT)."
+        "title": "Register on State Micro-Irrigation Portal",
+        "desc": "Apply on your state horticulture or agriculture DBT portal (such as MPFSTS, MahaDBT, or UP Agriculture) with Aadhaar and land Khasra records."
       },
       {
         "step": 2,
-        "title": "Field Inspection by Department",
-        "desc": "Block Horticulture Officer visits your plot to assess water source, crop, and pipeline layout."
+        "title": "Select Empanelled Drip/Sprinkler Vendor",
+        "desc": "Choose an approved irrigation supplier from the portal list and get a field layout quotation for your plot size."
       },
       {
         "step": 3,
-        "title": "Select Empanelled Vendor",
-        "desc": "Choose from government-empanelled drip manufacturers (Jain, Netafim, EPC, etc.)."
+        "title": "District Verification & Work Order",
+        "desc": "The Block Agriculture or Horticulture Officer verifies water availability and issues a formal installation work order."
       },
       {
         "step": 4,
-        "title": "Installation & Verification",
-        "desc": "Vendor installs system. Joint inspection & geo-tagged photo uploaded on PMKSY app."
-      },
-      {
-        "step": 5,
-        "title": "Subsidy Release",
-        "desc": "Subsidy amount credited via DBT or directly adjusted in manufacturer bill."
+        "title": "Installation & Geo-Tagged Subsidy Release",
+        "desc": "After system installation and geo-tagged physical inspection, 45%–55% subsidy is released directly to the farmer or vendor."
       }
     ],
     "applyUrl": "https://pmksy.gov.in",
@@ -814,23 +809,23 @@ const SCHEMES_DATA = [
     "procedureHi": [
       {
         "step": 1,
-        "title": "राज्य सूक्ष्म सिंचाई पोर्टल पर पंजीकरण",
-        "desc": "अपने राज्य के उद्यानिकी/कृषि पोर्टल पर पंजीकरण करें।"
+        "title": "राज्य सूक्ष्म-सिंचाई पोर्टल पर पंजीकरण",
+        "desc": "अपने राज्य के कृषि/बागवानी डीबीटी पोर्टल (जैसे MahaDBT, MPFSTS) पर आधार व खसरा विवरण के साथ आवेदन करें।"
       },
       {
         "step": 2,
-        "title": "पंजीकृत डीलर का चयन",
-        "desc": "सूचीबद्ध आईएसआई-चिह्नित ड्रिप/स्प्रिंकलर निर्माता का चयन करें। तकनीकी दल सर्वेक्षण करेगा।"
+        "title": "सूचीबद्ध ड्रिप/स्प्रिंकलर विक्रेता चुनें",
+        "desc": "पोर्टल पर पंजीकृत विक्रेता का चयन कर अपने खेत के आकार के अनुसार कोटेशन प्राप्त करें।"
       },
       {
         "step": 3,
-        "title": "प्रशासनिक स्वीकृति",
-        "desc": "जिला उद्यानिकी अधिकारी लागत अनुमान स्वीकृत करता है।"
+        "title": "ब्लॉक सत्यापन एवं कार्य आदेश",
+        "desc": "प्रखंड कृषि/बागवानी अधिकारी जल स्रोत की जांच कर स्थापना हेतु स्वीकृति आदेश जारी करते हैं।"
       },
       {
         "step": 4,
-        "title": "स्थापना एवं भौतिक सत्यापन",
-        "desc": "उपकरण स्थापित होने के बाद, कृषि अधिकारी जीपीएस से सत्यापन कर डीबीटी सब्सिडी जारी करता है।"
+        "title": "स्थापना एवं जियो-टैग अनुदान भुगतान",
+        "desc": "सिंचाई प्रणाली लगने और जियो-टैग निरीक्षण के बाद 45%–55% सब्सिडी जारी की जाती है।"
       }
     ],
     "documentsHi": [
@@ -883,23 +878,18 @@ const SCHEMES_DATA = [
     "procedure": [
       {
         "step": 1,
-        "title": "Apply on State Renewable Energy Portal",
-        "desc": "Visit your state nodal agency portal (e.g., UPNEDA, HAREDA, MEDA, RREC)."
+        "title": "Apply via State Renewable Energy Portal",
+        "desc": "Register on pmkusum.mnre.gov.in or your State Nodal Agency (like MPNRED, MEDA, or UPNEDA) for Component B standalone solar pumps."
       },
       {
         "step": 2,
-        "title": "Choose Pump Capacity",
-        "desc": "Select 3 HP, 5 HP, or 7.5 HP AC/DC submersible or surface solar pump based on water depth."
+        "title": "Deposit Farmer Share (10%–40%)",
+        "desc": "After provisional selection, deposit your 10%–40% beneficiary share (or link a bank term loan); Central and State subsidies cover 60%."
       },
       {
         "step": 3,
-        "title": "Deposit Beneficiary Share",
-        "desc": "Deposit farmer share (approx 10-40% of total cost) into the nodal agency escrow account."
-      },
-      {
-        "step": 4,
-        "title": "Site Survey & Installation",
-        "desc": "Empanelled vendor installs solar panels, controller, and pump within 60 days."
+        "title": "Vendor Installation & Net-Metering",
+        "desc": "An empanelled vendor installs the 3HP–7.5HP solar pump on your field with a 5-year maintenance warranty."
       }
     ],
     "applyUrl": "https://pmkusum.mnre.gov.in",
@@ -934,23 +924,18 @@ const SCHEMES_DATA = [
     "procedureHi": [
       {
         "step": 1,
-        "title": "राज्य नोडल एजेंसी (SNA) पोर्टल पर आवेदन",
-        "desc": "अपने राज्य की रिन्यूएबल एनर्जी विकास एजेंसी (जैसे MPUVNL, MEDA, RRECL) पोर्टल पर जाएं।"
+        "title": "राज्य नवीकरणीय ऊर्जा पोर्टल पर आवेदन",
+        "desc": "pmkusum.mnre.gov.in या राज्य नोडल एजेंसी (जैसे UPNEDA, MEDA, MPNRED) पर सोलर पंप हेतु पंजीकरण करें।"
       },
       {
         "step": 2,
-        "title": "पंप क्षमता का चयन",
-        "desc": "भूमि रकबे और जल स्तर के अनुसार 3 HP, 5 HP, या 7.5 HP सोलर पंप चुनें।"
+        "title": "किसान अंश (10%–40%) जमा करें",
+        "desc": "अनंतिम चयन के बाद अपना 10%–40% हिस्सा जमा करें या बैंक ऋण से जोड़ें; शेष 60% केंद्र व राज्य अनुदान मिलता है।"
       },
       {
         "step": 3,
-        "title": "10% किसान अंशदान जमा करें",
-        "desc": "प्रशासनिक स्वीकृति मिलने पर 10% अंशदान चालान या ऑनलाइन माध्यम से जमा करें।"
-      },
-      {
-        "step": 4,
-        "title": "स्थापना व चालू करना",
-        "desc": "अधिकृत वेंडर खेत पर सोलर पैनल व पंप स्थापित करता है। निरीक्षण के बाद कमीशनिंग रिपोर्ट जारी होती है।"
+        "title": "पंप स्थापना एवं 5-वर्षीय वारंटी",
+        "desc": "सूचीबद्ध विक्रेता खेत पर 3HP–7.5HP सोलर पंप स्थापित कर 5 वर्ष की निःशुल्क रखरखाव गारंटी देता है।"
       }
     ],
     "documentsHi": [
@@ -1000,18 +985,18 @@ const SCHEMES_DATA = [
     "procedure": [
       {
         "step": 1,
-        "title": "Soil Sample Collection",
-        "desc": "Agri department extension staff collects grid samples from field (0-15 cm depth) using GPS coordinates."
+        "title": "Request Soil Sampling at Gram Panchayat / KVK",
+        "desc": "Contact your village Agriculture Assistant, Krishi Vigyan Kendra (KVK), or Soil Testing Lab to collect soil samples from your plot."
       },
       {
         "step": 2,
-        "title": "Laboratory Analysis",
-        "desc": "Sample tested in district Soil Testing Laboratory (STL) or mobile van."
+        "title": "Laboratory Testing of 12 Parameters",
+        "desc": "The lab tests N, P, K, pH, EC, organic carbon, and micronutrients and uploads the report to soilhealth.dac.gov.in."
       },
       {
         "step": 3,
-        "title": "Card Delivery / Download",
-        "desc": "Download digital Soil Health Card directly from soilhealth.dac.gov.in by entering state and village."
+        "title": "Download Card & Follow Fertilizer Dose",
+        "desc": "Collect your printed Soil Health Card or download it via mobile number to apply exact recommended fertilizer quantities."
       }
     ],
     "applyUrl": "https://soilhealth.dac.gov.in",
@@ -1041,18 +1026,18 @@ const SCHEMES_DATA = [
     "procedureHi": [
       {
         "step": 1,
-        "title": "मृदा नमूना संग्रह",
-        "desc": "कृषि विभाग का प्रसार कार्यकर्ता जीपीएस निर्देशांक का उपयोग कर खेत से नमूना एकत्र करता है।"
+        "title": "मिट्टी नमूना संग्रह का अनुरोध करें",
+        "desc": "अपने गांव के कृषि सहायक, केवीके (KVK) या मृदा परीक्षण प्रयोगशाला से खेत की मिट्टी का नमूना जांच हेतु दें।"
       },
       {
         "step": 2,
-        "title": "प्रयोगशाला विश्लेषण",
-        "desc": "नमूने का परीक्षण जिला मृदा परीक्षण प्रयोगशाला (STL) या मोबाइल वैन में किया जाता है।"
+        "title": "12 पोषक तत्वों की प्रयोगशाला जांच",
+        "desc": "लैब N, P, K, pH, जैविक कार्बन और सूक्ष्म पोषक तत्वों की जांच कर रिपोर्ट soilhealth.dac.gov.in पर अपलोड करती है।"
       },
       {
         "step": 3,
-        "title": "कार्ड डाउनलोड",
-        "desc": "soilhealth.dac.gov.in से अपना राज्य और गांव चुनकर डिजिटल सॉइल हेल्थ कार्ड डाउनलोड करें।"
+        "title": "कार्ड डाउनलोड कर संतुलित खाद डालें",
+        "desc": "मुद्रित मृदा स्वास्थ्य कार्ड प्राप्त करें या पोर्टल से डाउनलोड कर अनुशंसित उर्वरक मात्रा का उपयोग करें।"
       }
     ],
     "documentsHi": [
@@ -1102,18 +1087,18 @@ const SCHEMES_DATA = [
     "procedure": [
       {
         "step": 1,
-        "title": "Form Farmers Group",
-        "desc": "Gather 20-50 farmers in your village with adjacent fields totaling at least 20-50 ha."
+        "title": "Form a 20-Hectare Farmer Cluster",
+        "desc": "Join or form a cluster of local farmers (minimum 20 hectares contiguous land) through your District Agriculture Office or Regional Council."
       },
       {
         "step": 2,
-        "title": "Register with Block Agri Officer",
-        "desc": "Submit cluster application to Regional Council under PGS-India."
+        "title": "Register on Jaivik Kheti Portal",
+        "desc": "Submit member Aadhaar and land records on pgsindia-ncof.gov.in / jaivikkheti.in for PGS-India organic certification."
       },
       {
         "step": 3,
-        "title": "DBT Disbursement",
-        "desc": "Funds credited over 3 years directly to farmer bank accounts in milestone tranches."
+        "title": "Receive DBT Input Support & Certification",
+        "desc": "Receive ₹31,500–₹50,000/ha over 3 years via DBT for bio-inputs and market your certified organic produce."
       }
     ],
     "applyUrl": "https://pgsindia-ncof.gov.in",
@@ -1148,18 +1133,18 @@ const SCHEMES_DATA = [
     "procedureHi": [
       {
         "step": 1,
-        "title": "किसान समूह गठन",
-        "desc": "अपने गांव में 20-50 किसानों को एकत्रित कर 20-50 हेक्टेयर का क्लस्टर बनाएं।"
+        "title": "20 हेक्टेयर का किसान क्लस्टर बनाएं",
+        "desc": "जिला कृषि कार्यालय या क्षेत्रीय परिषद के माध्यम से कम से कम 20 हेक्टेयर भूमि वाले स्थानीय किसानों का समूह बनाएं।"
       },
       {
         "step": 2,
-        "title": "प्रखंड कृषि अधिकारी के पास पंजीकरण",
-        "desc": "पीजीएस-इंडिया के अंतर्गत क्षेत्रीय परिषद को क्लस्टर आवेदन प्रस्तुत करें।"
+        "title": "जैविक खेती पोर्टल पर पंजीकरण",
+        "desc": "PGS-India जैविक प्रमाणीकरण हेतु pgsindia-ncof.gov.in पर सदस्यों के आधार व भूमि अभिलेख दर्ज करें।"
       },
       {
         "step": 3,
-        "title": "डीबीटी राशि अंतरण",
-        "desc": "3 वर्षों में निर्धारित चरणों के अनुसार राशि सीधे किसान बैंक खातों में जमा की जाती है।"
+        "title": "डीबीटी सहायता एवं जैविक प्रमाणपत्र",
+        "desc": "3 वर्षों में ₹31,500–₹50,000/हेक्टेयर डीबीटी सहायता प्राप्त करें और प्रमाणित जैविक उपज बेचें।"
       }
     ],
     "documentsHi": [
@@ -1209,13 +1194,18 @@ const SCHEMES_DATA = [
     "procedure": [
       {
         "step": 1,
-        "title": "Enroll in Village Gram Sabha",
-        "desc": "Register your name during Gram Sabha natural farming drive."
+        "title": "Enroll via Gram Panchayat & Krishi Sakhi",
+        "desc": "Register your willingness for chemical-free natural farming with your local ATMA office or village Krishi Sakhi."
       },
       {
         "step": 2,
-        "title": "Attend 3-Day KVK Workshop",
-        "desc": "Complete mandatory practical training on preparation of Beejamrit and Jeevamrit."
+        "title": "Complete Field Training on Bio-Inputs",
+        "desc": "Attend practical training at the cluster Bio-Input Resource Centre (BRC) on preparing Beejamrit and Jeevamrit."
+      },
+      {
+        "step": 3,
+        "title": "Adopt Natural Practices & Claim Support",
+        "desc": "Transition up to 1 acre under certified natural farming and receive ₹4,000/acre/year input & handholding support."
       }
     ],
     "applyUrl": "https://naturalfarming.dac.gov.in",
@@ -1250,13 +1240,18 @@ const SCHEMES_DATA = [
     "procedureHi": [
       {
         "step": 1,
-        "title": "ग्राम सभा में नामांकन",
-        "desc": "प्राकृतिक खेती अभियान के दौरान ग्राम सभा में अपना नाम दर्ज करवाएं।"
+        "title": "ग्राम पंचायत व कृषि सखी के पास नामांकन",
+        "desc": "रसायन-मुक्त प्राकृतिक खेती अपनाने के लिए स्थानीय ATMA कार्यालय या कृषि सखी के पास पंजीकरण कराएं।"
       },
       {
         "step": 2,
-        "title": "केवीके प्रशिक्षण",
-        "desc": "बीजामृत और जीवामृत तैयार करने के व्यावहारिक 3-दिवसीय प्रशिक्षण को पूर्ण करें।"
+        "title": "जीवामृत व बीजामृत का व्यावहारिक प्रशिक्षण",
+        "desc": "क्लस्टर बायो-इनपुट संसाधन केंद्र (BRC) में प्राकृतिक आदान तैयार करने का प्रशिक्षण प्राप्त करें।"
+      },
+      {
+        "step": 3,
+        "title": "प्राकृतिक खेती अपनाकर सहायता पाएं",
+        "desc": "प्रमाणित प्राकृतिक खेती अपनाने पर ₹4,000/एकड़/वर्ष आदान एवं मार्गदर्शन सहायता प्राप्त करें।"
       }
     ],
     "documentsHi": [
@@ -1307,23 +1302,23 @@ const SCHEMES_DATA = [
     "procedure": [
       {
         "step": 1,
-        "title": "Register on e-NAM App",
-        "desc": "Download e-NAM Mobile App or visit enam.gov.in → Select 'Farmer Registration'."
+        "title": "Register Online or at APMC Mandi Desk",
+        "desc": "Create a free seller account on enam.gov.in or visit the e-NAM helpdesk at your nearest APMC mandi with Aadhaar and bank passbook."
       },
       {
         "step": 2,
-        "title": "Gate Entry at Mandi",
-        "desc": "Take produce to nearest e-NAM enabled APMC mandi. Gate staff generates digital lot number."
+        "title": "Bring Produce for Quality Assaying",
+        "desc": "Deliver your graded crop lot to the mandi gate where the assaying lab tests moisture and quality parameters digitally."
       },
       {
         "step": 3,
-        "title": "Assaying & Electronic Bidding",
-        "desc": "Produce sample is tested for moisture and grade. Live transparent bidding starts on portal."
+        "title": "Accept Highest e-Auction Bid",
+        "desc": "Review live transparent bids from interstate buyers on the e-NAM app and approve the winning price."
       },
       {
         "step": 4,
-        "title": "Accept Bid & Online Settlement",
-        "desc": "Accept best bid online. Payment settled directly into bank account via payment gateway."
+        "title": "Receive Direct Online Payment",
+        "desc": "Sale proceeds are settled directly into your linked bank account without unauthorized deductions."
       }
     ],
     "applyUrl": "https://enam.gov.in",
@@ -1361,23 +1356,23 @@ const SCHEMES_DATA = [
     "procedureHi": [
       {
         "step": 1,
-        "title": "ई-नाम ऐप पर पंजीकरण",
-        "desc": "e-NAM मोबाइल ऐप डाउनलोड करें या enam.gov.in पर जाकर 'Farmer Registration' चुनें।"
+        "title": "ई-नाम पोर्टल या मंडी हेल्पडेस्क पर पंजीकरण",
+        "desc": "enam.gov.in पर या नजदीकी कृषि उपज मंडी के ई-नाम डेस्क पर आधार व बैंक पासबुक से निःशुल्क पंजीकरण करें।"
       },
       {
         "step": 2,
-        "title": "मंडी में गेट एंट्री",
-        "desc": "उपज को नजदीकी ई-नाम सक्षम एपीएमसी मंडी ले जाएं। गेट स्टाफ डिजिटल लॉट नंबर बनाएगा।"
+        "title": "उपज की डिजिटल गुणवत्ता जांच (Assaying)",
+        "desc": "मंडी गेट पर अपनी उपज लाएं जहां लैब द्वारा नमी व गुणवत्ता की पारदर्शी जांच की जाती है।"
       },
       {
         "step": 3,
-        "title": "गुणवत्ता जांच एवं इलेक्ट्रॉनिक बोली",
-        "desc": "नमूने की नमी और ग्रेड की जांच होती है। पोर्टल पर पारदर्शी लाइव बोली शुरू होती है।"
+        "title": "सर्वश्रेष्ठ ई-नीलामी बोली स्वीकार करें",
+        "desc": "ई-नाम ऐप पर देशभर के खरीदारों की लाइव बोलियां देखें और उच्चतम मूल्य स्वीकार करें।"
       },
       {
         "step": 4,
-        "title": "बोली स्वीकारें एवं भुगतान",
-        "desc": "सर्वोत्तम बोली ऑनलाइन स्वीकार करें। भुगतान गेटवे से सीधे बैंक खाते में राशि जमा होगी।"
+        "title": "सीधे बैंक खाते में भुगतान",
+        "desc": "बिक्री राशि बिना किसी अनुचित कटौती के सीधे आपके लिंक बैंक खाते में जमा होती है।"
       }
     ],
     "documentsHi": [
@@ -1428,18 +1423,18 @@ const SCHEMES_DATA = [
     "procedure": [
       {
         "step": 1,
-        "title": "Pre-Harvest Registration",
-        "desc": "Register on state procurement portal (e.g., e-Uparjan, Meri Fasal Mera Byora) during sowing."
+        "title": "Register Crop Sowing on State Procurement Portal",
+        "desc": "Before harvest, register your Aadhaar, bank account, and sown oilseed/pulse acreage on your state e-procurement portal (e.g., e-Uparjan, Meri Fasal Mera Byora)."
       },
       {
         "step": 2,
-        "title": "Procurement Slot Booking",
-        "desc": "Book an appointment slot at nearest NAFED / State warehouse procurement center."
+        "title": "Await Patwari Verification & SMS Slot",
+        "desc": "Once land records are verified, receive an SMS with your designated mandi and procurement date."
       },
       {
         "step": 3,
-        "title": "Weighment & DBT Settlement",
-        "desc": "Deliver produce adhering to Fair Average Quality (FAQ) standards. Payment credited within 72 hrs."
+        "title": "Sell at MSP or Claim Price Deficiency",
+        "desc": "Deliver FAQ-grade produce to receive full MSP, or sell in the notified mandi under PDPS to receive the MSP-to-market price difference via DBT."
       }
     ],
     "applyUrl": "https://agriwelfare.gov.in",
@@ -1469,18 +1464,18 @@ const SCHEMES_DATA = [
     "procedureHi": [
       {
         "step": 1,
-        "title": "बुवाई पूर्व पंजीकरण",
-        "desc": "राज्य खरीद पोर्टल (जैसे ई-उपार्जन, मेरी फसल मेरा ब्योरा) पर बुवाई के समय पंजीकरण कराएं।"
+        "title": "राज्य ई-उपार्जन पोर्टल पर बुवाई पंजीकरण",
+        "desc": "कटाई से पहले राज्य पोर्टल (जैसे ई-उपार्जन, मेरी फसल मेरा ब्यौरा) पर आधार, बैंक व दलहन/तिलहन रकबा दर्ज करें।"
       },
       {
         "step": 2,
-        "title": "खरीद स्लॉट बुकिंग",
-        "desc": "नजदीकी नेफेड/राज्य वेयरहाउस खरीद केंद्र पर अपनी सुविधानुसार समय स्लॉट बुक करें।"
+        "title": "पटवारी सत्यापन एवं एसएमएस स्लॉट",
+        "desc": "भूमि सत्यापन के बाद आपको मंडी केंद्र व खरीद तिथि का एसएमएस प्राप्त होगा।"
       },
       {
         "step": 3,
-        "title": "तौल एवं डीबीटी भुगतान",
-        "desc": "एफएक्यू (FAQ) गुणवत्ता मानकों की उपज लाएं। तौल के 72 घंटे के भीतर बैंक खाते में भुगतान जमा होगा।"
+        "title": "MSP बिक्री या भावांतर डीबीटी भुगतान",
+        "desc": "सरकारी केंद्र पर MSP पर उपज बेचें अथवा PDPS के तहत बाजार मूल्य व MSP के अंतर की राशि सीधे खाते में पाएं।"
       }
     ],
     "documentsHi": [
@@ -3722,23 +3717,18 @@ const SCHEMES_DATA = [
     "procedure": [
       {
         "step": 1,
-        "title": "Soil Nutrient Assessment",
-        "desc": "Obtain Soil Health Card recommendation from your local Agriculture Extension Officer or KVK."
+        "title": "Check District Alternative Fertilizer Drive",
+        "desc": "Verify with your District Agriculture Officer or local PACS whether your block is running a PM-PRANAM bio-fertilizer campaign."
       },
       {
         "step": 2,
-        "title": "Register with Gram Panchayat / FPO",
-        "desc": "Enroll in the village alternate nutrient cluster managed under the State Agriculture Directorate."
+        "title": "Adopt Nano-Urea & Bio-Fertilizers",
+        "desc": "Replace excess chemical urea/DAP with subsidized Nano-Urea, Nano-DAP, and organic manure from PACS/KVK outlets."
       },
       {
         "step": 3,
-        "title": "Adopt Nano & Bio Inputs",
-        "desc": "Procure subsidized Nano Urea / Nano DAP from PACS or registered cooperatives."
-      },
-      {
-        "step": 4,
-        "title": "Incentive Disbursal",
-        "desc": "Panchayats and farmer clusters achieving target fertilizer reduction receive infrastructure assistance."
+        "title": "Benefit from State Subsidy Savings Grants",
+        "desc": "States that cut chemical fertilizer usage receive 50% of saved subsidy as grants for local soil-health and FPO assets."
       }
     ],
     "officialDocuments": [
@@ -3774,23 +3764,18 @@ const SCHEMES_DATA = [
     "procedureHi": [
       {
         "step": 1,
-        "title": "मृदा पोषण मूल्यांकन",
-        "desc": "अपने स्थानीय कृषि प्रसार अधिकारी या केवीके से सॉइल हेल्थ कार्ड की सिफारिश प्राप्त करें।"
+        "title": "जिले में वैकल्पिक उर्वरक अभियान जांचें",
+        "desc": "अपने जिला कृषि अधिकारी या पैक्स (PACS) से जानें कि आपके ब्लॉक में पीएम-प्रणाम अभियान सक्रिय है या नहीं।"
       },
       {
         "step": 2,
-        "title": "ग्राम पंचायत / एफपीओ के पास पंजीकरण",
-        "desc": "राज्य कृषि निदेशालय के तहत संचालित वैकल्पिक पोषक तत्व क्लस्टर में नामांकन कराएं।"
+        "title": "नैनो-यूरिया व जैव उर्वरक अपनाएं",
+        "desc": "अतिरिक्त रासायनिक यूरिया/डीएपी की जगह पैक्स/केवीके से उपलब्ध नैनो-यूरिया और जैविक खाद का उपयोग करें।"
       },
       {
         "step": 3,
-        "title": "नैनो एवं जैव इनपुट अपनाना",
-        "desc": "पैक्स (PACS) या पंजीकृत सहकारी समितियों से रियायती नैनो यूरिया / नैनो डीएपी प्राप्त करें।"
-      },
-      {
-        "step": 4,
-        "title": "प्रोत्साहन संवितरण",
-        "desc": "लक्ष्य अनुसार उर्वरक घटाने वाली पंचायतों और किसान क्लस्टरों को अधोसंरचना विकास सहायता मिलती है।"
+        "title": "बचत अनुदान से स्थानीय कृषि परिसंपत्तियां",
+        "desc": "रासायनिक खाद कम करने वाले राज्यों को बचे अनुदान का 50% हिस्सा स्थानीय मृदा व एफपीओ विकास हेतु मिलता है।"
       }
     ],
     "documentsHi": [
