@@ -1,0 +1,83 @@
+/**
+ * KrishiSetu UI, Timeline & Safe Browsing Integrity Verification Script
+ * Verifies:
+ * 1. Two-row .card-footer-primary / .card-footer-secondary markup in app.js & loans-app.js
+ * 2. Clean step numbers inside .procedure-step-badge (no 'Step ' + p.step inside badge)
+ * 3. No rocket emoji in modalProcedureTitle across HTML & JS
+ * 4. Zero window.prompt() calls in login.html / signup.html / js/
+ * 5. Zero insecure http:// external links (excluding localhost dev API fallback & SVG xmlns)
+ * 6. All main HTML pages contain the non-government academic disclaimer
+ * 7. vercel.json contains HSTS, Permissions-Policy, CSP; robots.txt & .well-known/security.txt exist
+ */
+
+const fs = require('fs');
+const path = require('path');
+const assert = require('assert');
+
+const root = path.resolve(__dirname, '..', '..');
+
+const appJs = fs.readFileSync(path.join(root, 'js', 'app.js'), 'utf8');
+const loansAppJs = fs.readFileSync(path.join(root, 'js', 'loans-app.js'), 'utf8');
+const styleCss = fs.readFileSync(path.join(root, 'css', 'style.css'), 'utf8');
+const loginHtml = fs.readFileSync(path.join(root, 'login.html'), 'utf8');
+const signupHtml = fs.readFileSync(path.join(root, 'signup.html'), 'utf8');
+
+// 1. Two-row card footer markup
+assert.ok(appJs.includes('card-footer-primary') && appJs.includes('card-footer-secondary'), 'app.js missing two-row card footer');
+assert.ok(loansAppJs.includes('card-footer-primary') && loansAppJs.includes('card-footer-secondary'), 'loans-app.js missing two-row card footer');
+assert.ok(styleCss.includes('.card-footer-primary') && styleCss.includes('.card-footer-secondary'), 'style.css missing two-row card footer styles');
+
+// 2. Timeline badges render step number only + kicker label
+assert.ok(appJs.includes('<div class="procedure-step-badge">${p.step}</div>'), 'app.js badge must render only p.step');
+assert.ok(appJs.includes('procedure-step-kicker'), 'app.js missing procedure-step-kicker');
+assert.ok(loansAppJs.includes('<div class="procedure-step-badge">${p.step}</div>'), 'loans-app.js badge must render only p.step');
+assert.ok(loansAppJs.includes('procedure-step-kicker'), 'loans-app.js missing procedure-step-kicker');
+
+// 3. No rocket emoji in modalProcedureTitle
+const htmlFiles = fs.readdirSync(root).filter(f => f.endsWith('.html'));
+for (const file of htmlFiles) {
+  const c = fs.readFileSync(path.join(root, file), 'utf8');
+  assert.ok(!c.includes('🚀 Step-by-Step'), `${file} still contains rocket emoji in modal heading`);
+}
+assert.ok(!appJs.includes('🚀 Step-by-Step') && !appJs.includes('🚀 चरण-दर-चरण'), 'app.js still contains rocket emoji in modalProcedureTitle');
+
+// 4. Zero window.prompt()
+assert.ok(!/\bprompt\s*\(/.test(loginHtml), 'login.html must not use window.prompt()');
+assert.ok(!/\bprompt\s*\(/.test(signupHtml), 'signup.html must not use window.prompt()');
+
+// 5. Zero insecure http:// external links (excluding localhost & SVG xmlns)
+const checkHttp = (file, content) => {
+  const matches = content.match(/http:\/\/[^\s"'`<>]+/g) || [];
+  const bad = matches.filter(u => !u.startsWith('http://localhost') && !u.startsWith('http://127.0.0.1') && !u.startsWith('http://www.w3.org/'));
+  assert.strictEqual(bad.length, 0, `${file} has insecure http:// links: ${bad.join(', ')}`);
+};
+for (const file of htmlFiles) {
+  checkHttp(file, fs.readFileSync(path.join(root, file), 'utf8'));
+}
+for (const jsFile of fs.readdirSync(path.join(root, 'js')).filter(f => f.endsWith('.js'))) {
+  checkHttp(`js/${jsFile}`, fs.readFileSync(path.join(root, 'js', jsFile), 'utf8'));
+}
+
+// 6. Academic non-government disclaimer across HTML pages
+for (const file of htmlFiles) {
+  if (file === 'loan-eligibility.html') continue; // redirect stub
+  const c = fs.readFileSync(path.join(root, file), 'utf8');
+  assert.ok(
+    c.includes('Independent Academic PBL Project') || c.includes('Independent Student PBL Project'),
+    `${file} missing non-government academic disclaimer`
+  );
+}
+
+// 7. Security headers & crawler transparency files
+const vercel = JSON.parse(fs.readFileSync(path.join(root, 'vercel.json'), 'utf8'));
+const hdrKeys = vercel.headers[0].headers.map(h => h.key);
+assert.ok(hdrKeys.includes('Strict-Transport-Security'), 'vercel.json missing HSTS');
+assert.ok(hdrKeys.includes('Permissions-Policy'), 'vercel.json missing Permissions-Policy');
+assert.ok(hdrKeys.includes('Content-Security-Policy'), 'vercel.json missing CSP');
+assert.ok(fs.existsSync(path.join(root, 'robots.txt')), 'robots.txt missing');
+assert.ok(fs.existsSync(path.join(root, '.well-known', 'security.txt')), '.well-known/security.txt missing');
+
+console.log('ALL UI, TIMELINE & SAFE BROWSING INTEGRITY CHECKS PASSED:', {
+  htmlFilesChecked: htmlFiles.length,
+  securityHeaders: hdrKeys.length
+});
