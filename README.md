@@ -164,9 +164,17 @@ Run the automated backend test suite:
 cd backend
 mvn test
 ```
-**Test Results:** 9 passed, 0 failed, 0 errors.
-* `AuthServiceTest`: Successful registration, duplicate mobile rejection, login success, bad password lockout, IP rate limiting (5 attempts per 15 minutes).
-* `SchemeControllerTest`: Catalog retrieval, slug lookup with `applyUrl` and `officialDocuments`, category filtering, and keyword search.
+**Test Results:** 13 passed, 0 failed, 0 errors (`AuthServiceTest`, `SchemeControllerTest`, `LoanControllerTest`).
+
+Run frontend UI, unified eligibility, and Safe Browsing integrity checks:
+```bash
+node backend/tools/verify-unified-eligibility.js
+node backend/tools/verify-ui-integrity.js
+```
+
+### Security Hardening & Non-Government Disclaimer
+* **Academic PBL Scope:** KrishiSetu is an independent student PBL directory and is **not** affiliated with the Government of India or any bank. Auth pages (`login.html`, `signup.html`) are demo-only workspaces with explicit non-government disclaimers.
+* **Vercel Security Headers:** `vercel.json` enforces HSTS, CSP, `Permissions-Policy`, `X-Content-Type-Options`, `X-Frame-Options`, and `Referrer-Policy`, alongside `robots.txt` and `.well-known/security.txt`. See `docs/SAFE_BROWSING_REVIEW.md` for details.
 
 AI Assistant test suite:
 * View `docs/ai-assistant-test-queries.md` for 45 verified evaluation queries covering irrigation, solar, crop insurance, credit, mechanization, and Hindi natural language queries.
