@@ -2541,7 +2541,7 @@ const SCHEMES_DATA = [
     "officialDocuments": [
       {
         "title": "PMFME Scheme Guidelines & One District One Product (ODOP) Framework",
-        "url": "https://mofpi.gov.in/sites/default/files/pmfme_guidelines.pdf",
+        "url": "https://www.mofpi.gov.in/api/documents/file/pmfme_guidelines_english-2.pdf",
         "type": "pdf",
         "source": "Ministry of Food Processing Industries",
         "year": "2024"
@@ -2608,7 +2608,7 @@ const SCHEMES_DATA = [
     "badge": "Agri Innovation",
     "lastVerified": "September 2026",
     "officialUrl": "https://rkvy.da.gov.in",
-    "sourceUrl": "https://agriwelfare.gov.in/en/Major",
+    "sourceUrl": "https://rkvy.da.gov.in",
     "minLand": 0,
     "maxLand": 999,
     "farmerTypes": [
@@ -2821,7 +2821,7 @@ const SCHEMES_DATA = [
     "badge": "100% Centrally Funded",
     "lastVerified": "September 2026",
     "officialUrl": "https://nrega.nic.in",
-    "sourceUrl": "https://agriwelfare.gov.in/en/Major",
+    "sourceUrl": "https://nrega.nic.in",
     "minLand": 0.2,
     "maxLand": 5,
     "farmerTypes": [
@@ -2870,9 +2870,9 @@ const SCHEMES_DATA = [
     "applyUrl": "https://nrega.nic.in",
     "officialDocuments": [
       {
-        "title": "MGNREGA - Individual Farm Pond & Well Scheme Official Overview",
-        "url": "https://agriwelfare.gov.in/en/Major",
-        "type": "page",
+        "title": "MGNREGA Official Portal & Rural Works Guidelines",
+        "url": "https://nrega.nic.in",
+        "type": "Official Portal",
         "source": "Ministry of Rural Development (MoRD)",
         "year": "2024"
       }
@@ -2935,8 +2935,8 @@ const SCHEMES_DATA = [
     "subsidyHighlight": "₹1,20,000 - ₹1,30,000 Direct Grant",
     "badge": "Rural Housing",
     "lastVerified": "September 2026",
-    "officialUrl": "https://pmayg.nic.in",
-    "sourceUrl": "https://agriwelfare.gov.in/en/Major",
+    "officialUrl": "https://pmayg.dord.gov.in",
+    "sourceUrl": "https://pmayg.dord.gov.in",
     "minLand": 0,
     "maxLand": 2,
     "farmerTypes": [
@@ -2975,11 +2975,11 @@ const SCHEMES_DATA = [
         "desc": "Upload geo-tagged photos at plinth, lintel, and roof stages to receive direct DBT instalments plus 90–95 days MGNREGA wage support."
       }
     ],
-    "applyUrl": "https://pmayg.nic.in",
+    "applyUrl": "https://pmayg.dord.gov.in",
     "officialDocuments": [
       {
         "title": "Pradhan Mantri Awaas Yojana - Gramin Framework for Implementation",
-        "url": "https://pmayg.nic.in/netiay/PMAY-G_Framework_for_Implementation.pdf",
+        "url": "https://pmayg.dord.gov.in/netiayHome/Uploaded/Guidelines-English_Book_Final.pdf",
         "type": "pdf",
         "source": "Ministry of Rural Development",
         "year": "2024"
@@ -3044,7 +3044,7 @@ const SCHEMES_DATA = [
     "badge": "Free Skill Training",
     "lastVerified": "September 2026",
     "officialUrl": "https://agriwelfare.gov.in",
-    "sourceUrl": "https://agriwelfare.gov.in/en/Major",
+    "sourceUrl": "https://extensionreforms.da.gov.in",
     "minLand": 0,
     "maxLand": 999,
     "farmerTypes": [
@@ -3152,7 +3152,7 @@ const SCHEMES_DATA = [
     "badge": "ICAR Certified",
     "lastVerified": "September 2026",
     "officialUrl": "https://icar.org.in",
-    "sourceUrl": "https://agriwelfare.gov.in/en/Major",
+    "sourceUrl": "https://icar.org.in",
     "minLand": 0,
     "maxLand": 999,
     "farmerTypes": [
@@ -3597,8 +3597,8 @@ const SCHEMES_DATA = [
     "officialDocuments": [
       {
         "title": "BAIF Wadi Agro-Horti-Forestry Model Guidelines",
-        "url": "https://baif.org.in/wadi-programme",
-        "type": "page",
+        "url": "https://baif.org.in/what-we-do/Agro-biodiversity-Conservation",
+        "type": "Official Portal",
         "source": "BAIF Development Research Foundation",
         "year": "2024"
       }
