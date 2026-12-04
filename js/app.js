@@ -160,28 +160,33 @@ const TRANSLATIONS = {
 
     // Eligibility Page
     breadcrumbEligibility: "Eligibility Checker",
-    eligibilityPageTitle: "Multi-Factor Agricultural Eligibility Checker",
-    eligibilityPageDesc: "Complete this simple 4-step assessment to receive ranked scheme recommendations with transparent \"Why you match\" explanations based on your state, land holding, crops, and social category.",
+    eligibilityPageTitle: "Unified Schemes & Loans Eligibility Checker",
+    eligibilityPageDesc: "Complete this simple 4-step assessment once to receive ranked Government Schemes AND Agricultural Loans with transparent \"Why you match\" explanations.",
     stepNode1: "Location & Land",
     stepNode2: "Crops & Farming",
     stepNode3: "Farmer Category",
     stepNode4: "Results",
     wizStep1Heading: "Step 1: Location & Landholding Size",
     wizStateLabel: "State / Union Territory",
-    wizLandLabel: "Total Cultivable Land (in Hectares)",
+    wizLandLabel: "Total Cultivable Land (in Hectares, enter 0 for landless/agri-startup)",
     wizLandNote: "Note: 1 Hectare ≈ 2.47 Acres",
+    wizTenureLabel: "Land Tenure / Applicant Type",
     wizStep1Next: "Next: Farming Type →",
-    wizStep2Heading: "Step 2: Crops & Agriculture Practice",
+    wizStep2Heading: "Step 2: Crops, Farming & Credit Goal",
     wizCropLabel: "Primary Crop Category",
     wizIrrigationLabel: "Existing Water / Irrigation Source",
+    wizPurposeLabel: "Primary Loan / Credit Goal",
+    wizLoanAmountLabel: "Estimated Credit Requirement",
     wizPrevBtn: "← Previous",
     wizStep2Next: "Next: Category & Income →",
-    wizStep3Heading: "Step 3: Social Category & Income Band",
+    wizStep3Heading: "Step 3: Social Category, Income & Credit Profile",
     wizScaleLabel: "Farmer Scale / Land Classification",
     wizIncomeLabel: "Annual Household Income",
     wizSpecialLabel: "Special Eligibility Group",
-    wizEnrollmentLabel: "Existing Central Enrollments",
-    wizCalcBtn: "Calculate Matches Now →",
+    wizEnrollmentLabel: "Existing PM-KISAN Status",
+    wizKccLabel: "Existing Kisan Credit Card (KCC) Holder?",
+    wizCollateralLabel: "Collateral Preference",
+    wizCalcBtn: "Calculate Unified Matches →",
     wizRerunBtn: "↻ Re-run Eligibility Check",
     wizViewDashboardBtn: "View in My Dashboard →",
 
@@ -358,28 +363,33 @@ const TRANSLATIONS = {
 
     // Eligibility Page
     breadcrumbEligibility: "पात्रता जांचकर्ता",
-    eligibilityPageTitle: "बहु-कारक कृषि पात्रता जांचकर्ता",
-    eligibilityPageDesc: "अपने राज्य, भूमि, फसल और सामाजिक श्रेणी के आधार पर पारदर्शी \"आप क्यों पात्र हैं\" विवरण के साथ सर्वोत्तम योजनाएं प्राप्त करने के लिए यह आसान 4-चरणीय मूल्यांकन पूरा करें।",
+    eligibilityPageTitle: "एकीकृत योजनाएं एवं कृषि ऋण पात्रता जांचकर्ता",
+    eligibilityPageDesc: "एक ही 4-चरणीय मूल्यांकन पूरा करें और पारदर्शी \"आप क्यों पात्र हैं\" विवरण के साथ उपयुक्त सरकारी योजनाएं और कृषि ऋण दोनों एक साथ प्राप्त करें।",
     stepNode1: "स्थान एवं भूमि",
-    stepNode2: "फसल एवं खेती",
-    stepNode3: "किसान श्रेणी",
-    stepNode4: "परिणाम",
-    wizStep1Heading: "चरण 1: स्थान एवं भूमि का आकार",
+    stepNode2: "फसल एवं ऋण उद्देश्य",
+    stepNode3: "किसान प्रोफ़ाइल",
+    stepNode4: "एकीकृत परिणाम",
+    wizStep1Heading: "चरण 1: स्थान, भूमि आकार एवं स्वामित्व",
     wizStateLabel: "राज्य / केंद्र शासित प्रदेश",
-    wizLandLabel: "कुल कृषि योग्य भूमि (हेक्टेयर में)",
+    wizLandLabel: "कुल कृषि योग्य भूमि (हेक्टेयर में, भूमिहीन/स्टार्टअप हेतु 0 लिखें)",
     wizLandNote: "नोट: 1 हेक्टेयर ≈ 2.47 एकड़",
-    wizStep1Next: "अगला: खेती का प्रकार →",
-    wizStep2Heading: "चरण 2: फसलें एवं कृषि पद्धति",
+    wizTenureLabel: "भूमि स्वामित्व / आवेदक प्रकार",
+    wizStep1Next: "अगला: खेती व ऋण उद्देश्य →",
+    wizStep2Heading: "चरण 2: फसलें, सिंचाई एवं ऋण आवश्यकता",
     wizCropLabel: "प्राथमिक फसल श्रेणी",
     wizIrrigationLabel: "मौजूदा जल / सिंचाई स्रोत",
+    wizPurposeLabel: "प्राथमिक ऋण / क्रेडिट उद्देश्य",
+    wizLoanAmountLabel: "अनुमानित ऋण राशि आवश्यकता",
     wizPrevBtn: "← पिछला",
-    wizStep2Next: "अगला: श्रेणी एवं आय →",
-    wizStep3Heading: "चरण 3: सामाजिक श्रेणी एवं आय वर्ग",
+    wizStep2Next: "अगला: श्रेणी एवं क्रेडिट प्रोफ़ाइल →",
+    wizStep3Heading: "चरण 3: सामाजिक श्रेणी, आय एवं क्रेडिट प्राथमिकता",
     wizScaleLabel: "किसान वर्ग / भूमि वर्गीकरण",
     wizIncomeLabel: "वार्षिक पारिवारिक आय",
     wizSpecialLabel: "विशेष पात्रता समूह",
-    wizEnrollmentLabel: "मौजूदा केंद्रीय योजना नामांकन",
-    wizCalcBtn: "पात्र योजनाएं खोजें →",
+    wizEnrollmentLabel: "मौजूदा पीएम-किसान स्थिति",
+    wizKccLabel: "क्या आपके पास पहले से किसान क्रेडिट कार्ड (KCC) है?",
+    wizCollateralLabel: "गारंटी / संपार्श्विक प्राथमिकता",
+    wizCalcBtn: "योजनाएं व ऋण दोनों खोजें →",
     wizRerunBtn: "↻ पुनः पात्रता जांचें",
     wizViewDashboardBtn: "मेरे डैशबोर्ड में देखें →",
 
@@ -817,6 +827,11 @@ function toggleLanguage() {
       const currentScheme = SCHEMES_DATA.find(x => x.code === codeEl.textContent.trim());
       if (currentScheme) openSchemeDetail(currentScheme.id);
     }
+  }
+
+  // If Step 4 unified results are currently visible, re-render in new language
+  if (typeof wizardCurrentStep !== 'undefined' && wizardCurrentStep === 4 && document.getElementById("eligibilityResultsList")) {
+    calculateEligibilityResults();
   }
 }
 
@@ -1530,15 +1545,22 @@ function printSchemeChecklist(scheme) {
   printWindow.document.close();
 }
 
-// Multi-Step Eligibility Checker Logic
+// Multi-Step Unified Eligibility Checker Logic (Schemes + Loans)
 let wizardCurrentStep = 1;
 const wizardAnswers = {
   state: "Madhya Pradesh",
-  landSize: 2.0,
+  landSize: 1.5,
+  tenure: "owner",
   cropType: "grains",
+  irrigation: "rainfed",
+  purpose: "crop_cultivation",
+  loanAmount: "below_2lakh",
   category: "small",
   income: "below_2lakh",
-  specialCategory: "none"
+  specialCategory: "none",
+  existingPmKisan: "pmkisan_yes",
+  hasKcc: "no",
+  collateralPref: "collateral_free_preferred"
 };
 
 function setWizardStep(step) {
@@ -1563,16 +1585,35 @@ function nextWizardStep() {
   if (wizardCurrentStep === 1) {
     const st = document.getElementById("wizState");
     const land = document.getElementById("wizLand");
+    const tenure = document.getElementById("wizTenure");
     if (st) wizardAnswers.state = st.value;
-    if (land) wizardAnswers.landSize = parseFloat(land.value) || 1.0;
+    if (land) {
+      const parsedLand = parseFloat(land.value);
+      wizardAnswers.landSize = Number.isNaN(parsedLand) ? 0 : Math.max(0, parsedLand);
+    }
+    if (tenure) wizardAnswers.tenure = tenure.value;
   } else if (wizardCurrentStep === 2) {
     const crop = document.getElementById("wizCrop");
+    const irrig = document.getElementById("wizIrrigation");
+    const purp = document.getElementById("wizPurpose");
+    const lAmt = document.getElementById("wizLoanAmount");
     if (crop) wizardAnswers.cropType = crop.value;
+    if (irrig) wizardAnswers.irrigation = irrig.value;
+    if (purp) wizardAnswers.purpose = purp.value;
+    if (lAmt) wizardAnswers.loanAmount = lAmt.value;
   } else if (wizardCurrentStep === 3) {
     const cat = document.getElementById("wizCategory");
     const inc = document.getElementById("wizIncome");
+    const spec = document.getElementById("wizSpecial");
+    const exist = document.getElementById("wizExisting");
+    const kcc = document.getElementById("wizKcc");
+    const col = document.getElementById("wizCollateral");
     if (cat) wizardAnswers.category = cat.value;
     if (inc) wizardAnswers.income = inc.value;
+    if (spec) wizardAnswers.specialCategory = spec.value;
+    if (exist) wizardAnswers.existingPmKisan = exist.value;
+    if (kcc) wizardAnswers.hasKcc = kcc.value;
+    if (col) wizardAnswers.collateralPref = col.value;
   }
 
   if (wizardCurrentStep < 4) {
@@ -1589,75 +1630,102 @@ function prevWizardStep() {
   }
 }
 
+function scoreSchemesForProfile(ans, isHi) {
+  const land = ans.landSize;
+  const scoredSchemes = SCHEMES_DATA.map(s => {
+    let score = 48;
+    const matchReasons = [];
+
+    if (land >= s.minLand && land <= s.maxLand) {
+      score += 24;
+      matchReasons.push(isHi ? `भूमि (${land} हे.) पात्र है` : `Land (${land} ha) fits criteria`);
+    }
+
+    if ((ans.category === 'marginal' || ans.category === 'small') && s.farmerTypes.includes(ans.category)) {
+      score += 14;
+      matchReasons.push(isHi ? "लघु व सीमांत किसान प्राथमिकता" : "Small & marginal priority");
+    }
+
+    if (ans.cropType === 'horticulture' && s.category === 'Horticulture') {
+      score += 12;
+      matchReasons.push(isHi ? "बागवानी फसल के अनुकूल" : "Horticulture crop match");
+    } else if (ans.cropType === 'allied' && (s.category === 'Dairy & Animal Husbandry' || s.category === 'Fisheries')) {
+      score += 14;
+      matchReasons.push(isHi ? "पशुपालन/मत्स्य गतिविधि अनुकूल" : "Allied livestock/fishery match");
+    } else if (s.category === 'Income Support & Pension') {
+      score += 8;
+    }
+
+    if ((ans.irrigation === 'diesel' || ans.irrigation === 'rainfed') && (s.id === 'pm-kusum' || s.id === 'pmksy' || s.category.includes('Irrigation'))) {
+      score += 14;
+      matchReasons.push(isHi ? "सौर पंप / सिंचाई सुधार हेतु उपयुक्त" : "Solar/irrigation upgrade match");
+    }
+
+    if (ans.specialCategory === 'woman' && (s.id === 'namo-drone-didi' || (s.targetBeneficiary || '').toLowerCase().includes('women'))) {
+      score += 12;
+      matchReasons.push(isHi ? "महिला किसान विशेष प्राथमिकता" : "Women farmer priority");
+    } else if (ans.specialCategory === 'sc_st' && (s.targetBeneficiary || '').toLowerCase().includes('sc')) {
+      score += 10;
+      matchReasons.push(isHi ? "SC/ST विशेष अनुदान पात्रता" : "SC/ST higher subsidy");
+    } else if (ans.specialCategory === 'fpo' && (s.id === 'aif' || s.id === 'enam' || (s.targetBeneficiary || '').toLowerCase().includes('fpo'))) {
+      score += 12;
+      matchReasons.push(isHi ? "FPO / सहकारी संस्था पात्रता" : "FPO / Cooperative eligible");
+    }
+
+    if (ans.existingPmKisan === 'pmkisan_no' && s.id === 'pm-kisan') {
+      score += 18;
+      matchReasons.push(isHi ? "नए पीएम-किसान नामांकन हेतु अनुशंसित" : "Recommended for fresh PM-KISAN enrollment");
+    }
+
+    if (matchReasons.length === 0) {
+      matchReasons.push(isHi ? "सामान्य किसान कल्याण पात्रता" : "Meets general welfare eligibility");
+    }
+
+    score = Math.min(score, 98);
+    return { scheme: s, score, reasons: matchReasons };
+  });
+
+  scoredSchemes.sort((a, b) => b.score - a.score);
+  return scoredSchemes.slice(0, 6);
+}
+
 function calculateEligibilityResults() {
   const container = document.getElementById("eligibilityResultsList");
   if (!container) return;
 
   const isHi = AppState.currentLang === 'hi';
-  const land = wizardAnswers.landSize;
+  const topSchemes = scoreSchemesForProfile(wizardAnswers, isHi);
+  window._lastMatchedSchemeIds = topSchemes.map(m => m.scheme.id);
 
-  // Rank schemes based on criteria
-  const scoredSchemes = SCHEMES_DATA.map(s => {
-    let score = 50;
-    let matchReasons = [];
+  const topLoans = typeof window.scoreLoansForProfile === 'function'
+    ? window.scoreLoansForProfile({
+        state: wizardAnswers.state,
+        landSize: wizardAnswers.landSize,
+        tenure: wizardAnswers.tenure,
+        purpose: wizardAnswers.purpose,
+        amount: wizardAnswers.loanAmount,
+        farmerCategory: wizardAnswers.category,
+        specialCategory: wizardAnswers.specialCategory,
+        collateralPref: wizardAnswers.collateralPref,
+        hasKcc: wizardAnswers.hasKcc
+      }, isHi ? 'hi' : 'en')
+    : [];
 
-    // Land holding criteria check
-    if (land >= s.minLand && land <= s.maxLand) {
-      score += 30;
-      matchReasons.push(isHi ? `आपकी भूमि (${land} हे.) इस योजना के अनुकूल है` : `Your land (${land} ha) satisfies scheme size criteria`);
-    }
+  const urlParams = new URLSearchParams(window.location.search);
+  const defaultTab = window._unifiedActiveTab || (urlParams.get('focus') === 'loans' ? 'loans' : 'all');
+  window._unifiedActiveTab = defaultTab;
 
-    // Small / Marginal match
-    if ((wizardAnswers.category === 'marginal' || wizardAnswers.category === 'small') && s.farmerTypes.includes(wizardAnswers.category)) {
-      score += 15;
-      matchReasons.push(isHi ? "लघु व सीमांत किसान प्राथमिकता" : "Prioritized for small & marginal farmers");
-    }
-
-    // Crop match
-    if (wizardAnswers.cropType === 'horticulture' && s.category === 'Horticulture') {
-      score += 10;
-      matchReasons.push(isHi ? "आपकी फल/सब्जी फसल के अनुकूल है" : "Matches your fruit/vegetable crop type");
-    } else if (s.category === 'Income Support & Pension') {
-      score += 10;
-    }
-
-    score = Math.min(score, 98);
-
-    return {
-      scheme: s,
-      score,
-      reasons: matchReasons
-    };
-  });
-
-  scoredSchemes.sort((a, b) => b.score - a.score);
-  const topMatches = scoredSchemes.slice(0, 6);
-
-  container.innerHTML = `
-    <div class="match-summary-badge">
-      <div>
-        <h4 style="color: var(--color-primary); font-size: 1.1rem; margin-bottom: 4px;">
-          ${isHi ? "पात्रता विश्लेषण पूर्ण!" : "Eligibility Analysis Complete!"}
-        </h4>
-        <p style="font-size: 0.875rem; color: var(--color-ink-muted);">
-          ${isHi ? `आपके विवरण के आधार पर ${topMatches.length} शीर्ष योजनाएं उपयुक्त पाई गईं।` : `Based on your profile, you qualify with high probability for ${topMatches.length} schemes.`}
-        </p>
-      </div>
-      <button class="btn-primary btn-accent" onclick="saveAllMatchedSchemes()">
-        ${isHi ? "सभी मिलान सहेजें" : "Save All Matches"}
-      </button>
-    </div>
-
-    ${topMatches.map(m => `
+  const schemesHtml = topSchemes.map(m => {
+    const isSaved = AppState.savedSchemeIds.includes(m.scheme.id);
+    const reasonsHtml = m.reasons.map(r => `<span class="match-reason-pill">✓ ${r}</span>`).join('');
+    return `
       <div class="match-scheme-row">
-        <div>
+        <div style="flex: 1; min-width: 220px;">
           <span class="scheme-code-badge" style="margin-bottom: 4px; display: inline-block;">${m.scheme.code}</span>
           <h4 style="color: var(--color-primary); font-size: 1.05rem;">
             ${isHi ? m.scheme.nameHi : m.scheme.name}
           </h4>
-          <p style="font-size: 0.8125rem; color: var(--color-ink-muted); margin-top: 4px;">
-            <strong>${isHi ? "पात्रता कारण: " : "Why you match: "}</strong> ${m.reasons.join(", ")}
-          </p>
+          <div class="match-reason-tags">${reasonsHtml}</div>
         </div>
         <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
           <div class="match-pct-badge">${m.score}% Match</div>
@@ -1666,20 +1734,99 @@ function calculateEligibilityResults() {
               📄 ${isHi ? 'दिशानिर्देश ↗' : 'Guidelines ↗'}
             </a>
           ` : ''}
+          <button class="btn-outline" style="font-size: 0.8rem; padding: 6px 10px;" onclick="toggleSaveScheme('${m.scheme.id}'); calculateEligibilityResults();">
+            ${isSaved ? '❤️' : '🤍'} ${isHi ? (isSaved ? 'सहेजा गया' : 'सहेजें') : (isSaved ? 'Saved' : 'Save')}
+          </button>
           <button class="card-view-btn" onclick="openSchemeDetail('${m.scheme.id}')">
-            ${isHi ? "देखें" : "View"}
+            ${isHi ? "विवरण देखें" : "View Details"}
           </button>
         </div>
       </div>
-    `).join('')}
+    `;
+  }).join('');
+
+  const loansHtml = typeof window.renderMatchedLoanCardHtml === 'function'
+    ? topLoans.map(m => window.renderMatchedLoanCardHtml(m, isHi ? 'hi' : 'en')).join('')
+    : '';
+
+  container.innerHTML = `
+    <div class="unified-match-summary">
+      <div>
+        <h4 style="color: var(--color-primary); font-size: 1.15rem; margin-bottom: 4px;">
+          ${isHi ? "एकीकृत पात्रता विश्लेषण पूर्ण!" : "Unified Eligibility Analysis Complete!"}
+        </h4>
+        <p style="font-size: 0.9rem; color: var(--color-ink-muted); margin: 0;">
+          ${isHi
+            ? `आपकी प्रोफ़ाइल के लिए <strong>${topSchemes.length} सरकारी योजनाएं</strong> + <strong>${topLoans.length} कृषि ऋण</strong> उपयुक्त पाए गए।`
+            : `<strong>${topSchemes.length} Matching Government Schemes</strong> + <strong>${topLoans.length} Matching Agricultural Loans</strong> for your profile.`}
+        </p>
+      </div>
+      <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+        <button class="btn-primary btn-accent" onclick="saveAllMatchedSchemes()">
+          ${isHi ? "सभी योजनाएं सहेजें" : "Save All Matched Schemes"}
+        </button>
+        <button class="btn-primary" onclick="if(typeof saveAllMatchedLoans==='function') saveAllMatchedLoans()">
+          ${isHi ? "सभी ऋण सहेजें" : "Save All Matched Loans"}
+        </button>
+        <button class="btn-outline" onclick="setWizardStep(1)">
+          ${isHi ? "प्रोफ़ाइल संपादित करें" : "Edit Profile"}
+        </button>
+      </div>
+    </div>
+
+    <div class="unified-results-tabs" id="unifiedResultsTabs" role="tablist">
+      <button class="unified-tab-btn ${defaultTab === 'all' ? 'active' : ''}" onclick="setUnifiedResultTab('all')" role="tab">
+        ${isHi ? `सभी परिणाम (${topSchemes.length + topLoans.length})` : `All Matches (${topSchemes.length} + ${topLoans.length})`}
+      </button>
+      <button class="unified-tab-btn ${defaultTab === 'schemes' ? 'active' : ''}" onclick="setUnifiedResultTab('schemes')" role="tab">
+        🌾 ${isHi ? `सरकारी योजनाएं (${topSchemes.length})` : `Government Schemes (${topSchemes.length})`}
+      </button>
+      <button class="unified-tab-btn ${defaultTab === 'loans' ? 'active' : ''}" onclick="setUnifiedResultTab('loans')" role="tab">
+        🏦 ${isHi ? `कृषि ऋण (${topLoans.length})` : `Agricultural Loans (${topLoans.length})`}
+      </button>
+    </div>
+
+    <div class="unified-results-section" id="unifiedSchemesSection" style="display: ${defaultTab === 'loans' ? 'none' : 'block'};">
+      <div class="unified-section-header">
+        <h3>🌾 ${isHi ? 'अनुशंसित सरकारी योजनाएं' : 'Recommended Government Schemes'}</h3>
+        <a href="schemes.html" class="btn-outline" style="font-size: 0.78rem; padding: 5px 12px;">${isHi ? 'सभी योजनाएं →' : 'Browse All Schemes →'}</a>
+      </div>
+      <div style="display: flex; flex-direction: column; gap: 12px;">
+        ${schemesHtml}
+      </div>
+    </div>
+
+    <div class="unified-results-section" id="unifiedLoansSection" style="display: ${defaultTab === 'schemes' ? 'none' : 'block'};">
+      <div class="unified-section-header">
+        <h3>🏦 ${isHi ? 'अनुशंसित कृषि ऋण' : 'Recommended Agricultural Loans'}</h3>
+        <a href="loans.html" class="btn-outline" style="font-size: 0.78rem; padding: 5px 12px;">${isHi ? 'सभी ऋण →' : 'Browse All Loans →'}</a>
+      </div>
+      <div style="display: flex; flex-direction: column; gap: 12px;">
+        ${loansHtml}
+      </div>
+    </div>
   `;
 }
 
+function setUnifiedResultTab(tab) {
+  window._unifiedActiveTab = tab;
+  const tabs = document.querySelectorAll('#unifiedResultsTabs .unified-tab-btn');
+  const order = ['all', 'schemes', 'loans'];
+  tabs.forEach((btn, idx) => {
+    btn.classList.toggle('active', order[idx] === tab);
+  });
+  const schemesSec = document.getElementById('unifiedSchemesSection');
+  const loansSec = document.getElementById('unifiedLoansSection');
+  if (schemesSec) schemesSec.style.display = tab === 'loans' ? 'none' : 'block';
+  if (loansSec) loansSec.style.display = tab === 'schemes' ? 'none' : 'block';
+}
+
 function saveAllMatchedSchemes() {
-  SCHEMES_DATA.slice(0, 6).forEach(s => {
-    if (!AppState.savedSchemeIds.includes(s.id)) {
-      AppState.savedSchemeIds.push(s.id);
-      AppState.applicationTracker[s.id] = "not_started";
+  const ids = window._lastMatchedSchemeIds || SCHEMES_DATA.slice(0, 6).map(s => s.id);
+  ids.forEach(id => {
+    if (!AppState.savedSchemeIds.includes(id)) {
+      AppState.savedSchemeIds.push(id);
+      AppState.applicationTracker[id] = "not_started";
     }
   });
   localStorage.setItem('krishi_saved_schemes', JSON.stringify(AppState.savedSchemeIds));
@@ -1687,6 +1834,9 @@ function saveAllMatchedSchemes() {
   updateSavedBadgeCount();
   renderDashboardUserBanner();
   renderDashboardKanban();
+  if (wizardCurrentStep === 4 && document.getElementById("eligibilityResultsList")) {
+    calculateEligibilityResults();
+  }
   showToast(AppState.currentLang === 'hi' ? "सभी योजनाएं डैशबोर्ड में सहेज ली गईं!" : "All matched schemes saved to your Dashboard!");
 }
 
@@ -2299,6 +2449,9 @@ window.toggleLanguage = toggleLanguage;
 window.nextWizardStep = nextWizardStep;
 window.prevWizardStep = prevWizardStep;
 window.setWizardStep = setWizardStep;
+window.setUnifiedResultTab = setUnifiedResultTab;
+window.scoreSchemesForProfile = scoreSchemesForProfile;
+window.calculateEligibilityResults = calculateEligibilityResults;
 window.saveAllMatchedSchemes = saveAllMatchedSchemes;
 window.updateSchemeKanbanStatus = updateSchemeKanbanStatus;
 window.resetFilters = resetFilters;
