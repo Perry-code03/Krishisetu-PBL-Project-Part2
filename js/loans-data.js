@@ -694,7 +694,7 @@ const LOANS_DATA = [
     badge: "DAHD 50% Subsidy",
     lastVerified: "2026-12",
     officialUrl: "https://www.dahd.gov.in/offerings/schemes-and-services/details/national-livestock-mission-nlm-EzMwQTMtQWa",
-    sourceUrl: "https://dahd.maharashtra.gov.in/en/scheme/national-livestock-mission/",
+    sourceUrl: "https://nlm.udyamimitra.in",
     applyUrl: "https://www.dahd.gov.in/offerings/schemes-and-services/details/national-livestock-mission-nlm-EzMwQTMtQWa",
     minLand: 0,
     maxLand: 100,
@@ -747,7 +747,7 @@ const LOANS_DATA = [
     ],
     officialDocuments: [
       { title: "DAHD National Livestock Mission (NLM) Official Details", url: "https://www.dahd.gov.in/offerings/schemes-and-services/details/national-livestock-mission-nlm-EzMwQTMtQWa", type: "Guidelines", source: "DAHD / GoI", year: "2026" },
-      { title: "Maharashtra DAHD NLM Implementation Guide", url: "https://dahd.maharashtra.gov.in/en/scheme/national-livestock-mission/", type: "Guidelines", source: "DAHD Maharashtra", year: "2026" }
+      { title: "NLM Udyami Mitra Official Application & Guidelines Portal", url: "https://nlm.udyamimitra.in", type: "Official Portal", source: "DAHD / SIDBI Udyami Mitra", year: "2026" }
     ],
     keywords: ["nlm", "national livestock mission", "goat", "sheep", "poultry", "piggery", "50 percent", "subsidy loan"]
   },
