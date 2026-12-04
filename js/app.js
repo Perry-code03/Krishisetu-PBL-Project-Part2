@@ -1042,20 +1042,25 @@ function renderSchemesCatalog() {
         </div>
 
         <div class="card-footer">
-          <button class="card-view-btn" onclick="openSchemeDetail('${scheme.id}')">
-            <span>${isHi ? "विवरण व प्रक्रिया" : "View Steps"}</span> →
-          </button>
-          <a href="${primaryDoc.url}" target="_blank" rel="noopener noreferrer" class="card-proof-btn" onclick="event.stopPropagation()" title="${isHi ? 'आधिकारिक प्रमाण दिशानिर्देश देखें: ' + primaryDoc.title : 'View Official Proof Guidelines: ' + primaryDoc.title}">
-            <span>📄 ${isHi ? 'दिशानिर्देश ↗' : 'Guidelines ↗'}</span>
-          </a>
-          <a href="${targetUrl}" target="_blank" rel="noopener noreferrer" class="card-apply-btn" onclick="event.stopPropagation()" title="${isHi ? 'आधिकारिक पोर्टल पर सीधे आवेदन करें' : 'Apply Directly on Official Portal'}">
-            <span>${isHi ? 'आवेदन ↗' : 'Apply ↗'}</span>
-          </a>
-          <label class="card-compare-chk" title="${isHi ? 'आमने-सामने तुलना करें' : 'Compare side by side'}">
-            <input type="checkbox" ${isCompared ? 'checked' : ''} 
-                   onchange="toggleCompareScheme('${scheme.id}', this.checked)">
-            <span>${isHi ? "तुलना" : "Compare"}</span>
-          </label>
+          <div class="card-footer-primary">
+            <button class="card-view-btn" onclick="openSchemeDetail('${scheme.id}')">
+              <span>${isHi ? "विवरण व प्रक्रिया" : "View Steps"}</span> →
+            </button>
+            <a href="${targetUrl}" target="_blank" rel="noopener noreferrer" class="card-apply-btn" onclick="event.stopPropagation()" title="${isHi ? 'आधिकारिक पोर्टल पर सीधे आवेदन करें' : 'Apply Directly on Official Portal'}">
+              <span>${isHi ? 'आवेदन ↗' : 'Apply ↗'}</span>
+            </a>
+          </div>
+          <div class="card-footer-secondary">
+            <a href="${primaryDoc.url}" target="_blank" rel="noopener noreferrer" class="card-proof-btn" onclick="event.stopPropagation()" title="${isHi ? 'आधिकारिक प्रमाण दिशानिर्देश देखें: ' + primaryDoc.title : 'View Official Proof Guidelines: ' + primaryDoc.title}">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+              <span>${isHi ? 'दिशानिर्देश ↗' : 'Guidelines ↗'}</span>
+            </a>
+            <label class="card-compare-chk" title="${isHi ? 'आमने-सामने तुलना करें' : 'Compare side by side'}">
+              <input type="checkbox" ${isCompared ? 'checked' : ''} 
+                     onchange="toggleCompareScheme('${scheme.id}', this.checked)">
+              <span>${isHi ? "तुलना" : "Compare"}</span>
+            </label>
+          </div>
         </div>
       </div>
     `;
