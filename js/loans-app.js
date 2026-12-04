@@ -268,18 +268,27 @@ function renderLoansCatalog() {
         </div>
 
         <div class="card-footer">
-          <button class="card-view-btn" onclick="openLoanDetail('${loan.id}')">
-            <span>${isHi ? 'विवरण व चरण' : 'View Steps & Guide'}</span> →
-          </button>
-          <a href="${loan.applyUrl || loan.officialUrl}" target="_blank" rel="noopener noreferrer"
-             class="card-apply-btn" onclick="event.stopPropagation()">
-            <span>${isHi ? 'आवेदन करें ↗' : 'Apply Now ↗'}</span>
-          </a>
-          <label class="card-compare-chk" title="${isHi ? 'तुलना करें' : 'Compare side by side'}">
-            <input type="checkbox" ${isCompared ? 'checked' : ''}
-                   onchange="toggleCompareLoan('${loan.id}', this.checked)">
-            <span>${isHi ? 'तुलना' : 'Compare'}</span>
-          </label>
+          <div class="card-footer-primary">
+            <button class="card-view-btn" onclick="openLoanDetail('${loan.id}')">
+              <span>${isHi ? 'विवरण व चरण' : 'View Steps'}</span> →
+            </button>
+            <a href="${loan.applyUrl || loan.officialUrl}" target="_blank" rel="noopener noreferrer"
+               class="card-apply-btn" onclick="event.stopPropagation()">
+              <span>${isHi ? 'आवेदन ↗' : 'Apply ↗'}</span>
+            </a>
+          </div>
+          <div class="card-footer-secondary">
+            <a href="${loan.sourceUrl || loan.officialUrl}" target="_blank" rel="noopener noreferrer"
+               class="card-proof-btn" onclick="event.stopPropagation()">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+              <span>${isHi ? 'दिशानिर्देश ↗' : 'Guidelines ↗'}</span>
+            </a>
+            <label class="card-compare-chk" title="${isHi ? 'तुलना करें' : 'Compare side by side'}">
+              <input type="checkbox" ${isCompared ? 'checked' : ''}
+                     onchange="toggleCompareLoan('${loan.id}', this.checked)">
+              <span>${isHi ? 'तुलना' : 'Compare'}</span>
+            </label>
+          </div>
         </div>
       </div>
     `;
