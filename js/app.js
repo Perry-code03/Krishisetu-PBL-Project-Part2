@@ -1335,8 +1335,9 @@ function openSchemeDetail(schemeId) {
     const procSteps = (isHi && scheme.procedureHi && scheme.procedureHi.length) ? scheme.procedureHi : scheme.procedure;
     procTimeline.innerHTML = procSteps.map(p => `
       <div class="procedure-step-item">
-        <div class="procedure-step-badge">${isHi ? 'चरण ' + p.step : 'Step ' + p.step}</div>
+        <div class="procedure-step-badge">${p.step}</div>
         <div class="procedure-step-content">
+          <span class="procedure-step-kicker">${isHi ? 'चरण ' + p.step : 'STEP ' + p.step}</span>
           <h5>${p.title}</h5>
           <p style="line-height: 1.55;">${p.desc}</p>
         </div>
