@@ -405,6 +405,7 @@ function openLoanDetail(loanId) {
     <div class="procedure-step-item">
       <div class="procedure-step-badge">${p.step}</div>
       <div class="procedure-step-content">
+        <span class="procedure-step-kicker">${isHi ? 'चरण ' + p.step : 'STEP ' + p.step}</span>
         <h5>${p.title}</h5>
         <p>${p.desc}</p>
       </div>
