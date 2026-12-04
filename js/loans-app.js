@@ -805,12 +805,27 @@ function prevLoanWizardStep() {
   }
 }
 
-function calculateLoanEligibilityResults() {
-  const container = document.getElementById('loanEligibilityResultsList');
-  if (!container || typeof LOANS_DATA === 'undefined') return;
+/**
+ * Reusable Loan Scoring Helper for Unified Eligibility Checker
+ * Accepts { state, landSize, tenure, purpose, amount, farmerCategory, specialCategory, collateralPref, hasKcc }
+ * Returns ranked top 6 loans with score (30-99) and bilingual reasons[].
+ */
+function scoreLoansForProfile(profile = {}, langOverride = null) {
+  if (typeof LOANS_DATA === 'undefined') return [];
+  const lang = langOverride || getLoanLang();
+  const isHi = lang === 'hi';
 
-  const isHi = getLoanLang() === 'hi';
-  const a = loanWizardAnswers;
+  const a = {
+    state: profile.state || 'Madhya Pradesh',
+    landSize: Number.isFinite(Number(profile.landSize)) ? Number(profile.landSize) : 1.5,
+    tenure: profile.tenure || 'owner',
+    purpose: profile.purpose || 'crop_cultivation',
+    amount: profile.amount || profile.amountBand || 'below_2lakh',
+    farmerCategory: profile.farmerCategory || 'small',
+    specialCategory: profile.specialCategory || 'none',
+    collateralPref: profile.collateralPref || 'collateral_free_preferred',
+    hasKcc: profile.hasKcc || 'no'
+  };
 
   const purposeCategoryMap = {
     crop_cultivation: ['Crop & Working Capital', 'Tenant & Group Credit'],
@@ -834,6 +849,14 @@ function calculateLoanEligibilityResults() {
       reasons.push(isHi ? 'आपके ऋण उद्देश्य से पूर्ण मेल' : 'Matches your primary credit purpose');
     }
 
+    // Amount band alignment
+    if (a.amount === 'below_2lakh' && isCollateralFreeLoan(loan)) {
+      score += 8;
+    } else if ((a.amount === '10lakh_to_2cr' || a.amount === 'above_2cr') && (loan.id === 'agri-infra-fund' || loan.id === 'sbi-agri-food-enterprises-fpo' || loan.id === 'sbi-kisan-samriddhi-rin' || loan.id === 'ahidf-infrastructure-loan')) {
+      score += 12;
+      reasons.push(isHi ? 'उच्च ऋण सीमा के अनुकूल' : 'Fits higher project credit requirement');
+    }
+
     // Tenant / landless / JLG match
     if (a.tenure === 'tenant_sharecropper' && (loan.id === 'nabard-jlg-tenant-credit' || loan.id === 'kcc-crop-loan')) {
       score += 22;
@@ -851,25 +874,29 @@ function calculateLoanEligibilityResults() {
     // Collateral preference
     if (a.collateralPref === 'collateral_free_preferred' && isCollateralFreeLoan(loan)) {
       score += 15;
-      reasons.push(isHi ? 'बिना गारंटी (Collateral-free) पात्र' : 'Collateral-free eligible');
+      reasons.push(isHi ? 'बिना गारंटी (Collateral-free) पात्र' : 'Collateral-free match');
     }
 
     // Interest subvention
     if (isSubsidizedLoan(loan)) {
       score += 10;
-      reasons.push(isHi ? 'ब्याज अनुदान / पूंजीगत सब्सिडी उपलब्ध' : 'Interest subvention / capital subsidy eligible');
+      reasons.push(isHi ? 'ब्याज अनुदान / पूंजीगत सब्सिडी उपलब्ध' : 'Interest subvention eligible');
     }
 
     // Existing KCC holder -> Tatkal or e-NWR or MISS
     if (a.hasKcc === 'yes' && (loan.id === 'baroda-kisan-tatkal-loan' || loan.id === 'miss-short-term-credit' || loan.id === 'e-kisan-upaj-nidhi')) {
       score += 15;
-      reasons.push(isHi ? 'मौजूदा केसीसी धारकों के लिए अतिरिक्त लाभ' : 'Additional benefit for existing KCC holders');
+      reasons.push(isHi ? 'मौजूदा केसीसी धारकों के लिए अतिरिक्त लाभ' : 'KCC holder boost');
     }
 
-    // Special category subsidy (Women / SC-ST)
+    // Special category subsidy (Women / SC-ST / FPO / Agri Graduate)
     if ((a.specialCategory === 'woman' || a.specialCategory === 'sc_st') && (loan.id === 'acabc-agri-clinics' || loan.id === 'ami-storage-godown-loan' || loan.id === 'pmfme-micro-food-processing')) {
       score += 12;
-      reasons.push(isHi ? 'महिला / SC-ST विशेष उच्च अनुदान पात्रता' : 'Special higher subsidy for Women / SC-ST');
+      reasons.push(isHi ? 'महिला / SC-ST विशेष उच्च अनुदान पात्रता' : 'Special-category subsidy');
+    }
+    if (a.specialCategory === 'agri_graduate' && loan.id === 'acabc-agri-clinics') {
+      score += 20;
+      reasons.push(isHi ? 'कृषि स्नातक विशेष पात्रता' : 'Agri graduate priority');
     }
 
     // Land criteria penalty if large-only loan for 0 land
@@ -887,7 +914,53 @@ function calculateLoanEligibilityResults() {
 
   scored.sort((a, b) => b.score - a.score);
   const topMatches = scored.slice(0, 6);
-  window._lastMatchedLoanIds = topMatches.map(m => m.loan.id);
+  if (typeof window !== 'undefined') {
+    window._lastMatchedLoanIds = topMatches.map(m => m.loan.id);
+  }
+  return topMatches;
+}
+
+function renderMatchedLoanCardHtml(matchObj, langOverride = null) {
+  const m = matchObj && matchObj.loan ? matchObj : { loan: matchObj, score: matchObj.score || 85, reasons: matchObj.reasons || [] };
+  const lang = langOverride || getLoanLang();
+  const isHi = lang === 'hi';
+  const isSaved = LoanAppState.savedLoanIds.includes(m.loan.id);
+  const reasonsHtml = (m.reasons || []).map(r => `<span class="match-reason-pill">✓ ${r}</span>`).join('');
+
+  return `
+    <div class="match-scheme-row">
+      <div style="flex: 1; min-width: 220px;">
+        <span class="scheme-code-badge" style="margin-bottom: 4px; display: inline-block;">${m.loan.code}</span>
+        <h4 style="color: var(--color-primary); font-size: 1.05rem;">
+          ${isHi ? m.loan.nameHi : m.loan.name}
+        </h4>
+        <div class="match-reason-tags">${reasonsHtml}</div>
+        <p style="font-size: 0.78rem; color: var(--color-secondary); margin-top: 6px; font-weight: 600;">
+          💰 ${isHi ? (m.loan.subsidyHighlightHi || m.loan.subsidyHighlight) : m.loan.subsidyHighlight}
+        </p>
+      </div>
+      <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
+        <div class="match-pct-badge">${m.score}% Match</div>
+        <a href="loans.html?loan=${encodeURIComponent(m.loan.id)}" class="card-view-btn" style="text-decoration: none;">
+          ${isHi ? 'ऋण गाइड देखें →' : 'View Loan Guide →'}
+        </a>
+        <button class="btn-outline" style="font-size: 0.8rem; padding: 6px 10px;" onclick="toggleSaveLoan('${m.loan.id}'); if (typeof window.calculateEligibilityResults === 'function' && document.getElementById('eligibilityResultsList')) window.calculateEligibilityResults();">
+          ${isSaved ? '❤️' : '🤍'} ${isHi ? (isSaved ? 'सहेजा गया' : 'सहेजें') : (isSaved ? 'Saved' : 'Save Loan')}
+        </button>
+        <a href="${m.loan.applyUrl || m.loan.officialUrl}" target="_blank" rel="noopener noreferrer" class="btn-primary" style="font-size: 0.8rem; padding: 7px 12px;">
+          ${isHi ? 'आधिकारिक आवेदन ↗' : 'Apply Officially ↗'}
+        </a>
+      </div>
+    </div>
+  `;
+}
+
+function calculateLoanEligibilityResults() {
+  const container = document.getElementById('loanEligibilityResultsList');
+  if (!container || typeof LOANS_DATA === 'undefined') return;
+
+  const isHi = getLoanLang() === 'hi';
+  const topMatches = scoreLoansForProfile(loanWizardAnswers, isHi ? 'hi' : 'en');
 
   container.innerHTML = `
     <div class="match-summary-badge">
@@ -904,34 +977,7 @@ function calculateLoanEligibilityResults() {
       </button>
     </div>
 
-    ${topMatches.map(m => `
-      <div class="match-scheme-row">
-        <div>
-          <span class="scheme-code-badge" style="margin-bottom: 4px; display: inline-block;">${m.loan.code}</span>
-          <h4 style="color: var(--color-primary); font-size: 1.05rem;">
-            ${isHi ? m.loan.nameHi : m.loan.name}
-          </h4>
-          <p style="font-size: 0.8125rem; color: var(--color-ink-muted); margin-top: 4px;">
-            <strong>${isHi ? 'पात्रता कारण: ' : 'Why you match: '}</strong> ${m.reasons.join(' · ')}
-          </p>
-          <p style="font-size: 0.78rem; color: var(--color-secondary); margin-top: 3px;">
-            💰 ${isHi ? (m.loan.subsidyHighlightHi || m.loan.subsidyHighlight) : m.loan.subsidyHighlight}
-          </p>
-        </div>
-        <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
-          <div class="match-pct-badge">${m.score}% Match</div>
-          <a href="loans.html?loan=${encodeURIComponent(m.loan.id)}" class="card-view-btn" style="text-decoration: none;">
-            ${isHi ? 'पूर्ण गाइड देखें' : 'View Full Guide'}
-          </a>
-          <button class="btn-outline" style="font-size: 0.8rem; padding: 6px 10px;" onclick="toggleSaveLoan('${m.loan.id}')">
-            ${LoanAppState.savedLoanIds.includes(m.loan.id) ? '❤️' : '🤍'} ${isHi ? 'सहेजें' : 'Save'}
-          </button>
-          <a href="${m.loan.applyUrl || m.loan.officialUrl}" target="_blank" rel="noopener noreferrer" class="btn-primary" style="font-size: 0.8rem; padding: 7px 12px;">
-            ${isHi ? 'आवेदन करें ↗' : 'Apply ↗'}
-          </a>
-        </div>
-      </div>
-    `).join('')}
+    ${topMatches.map(m => renderMatchedLoanCardHtml(m, isHi ? 'hi' : 'en')).join('')}
   `;
 }
 
@@ -946,7 +992,13 @@ function saveAllMatchedLoans() {
   localStorage.setItem('krishi_saved_loans', JSON.stringify(LoanAppState.savedLoanIds));
   localStorage.setItem('krishi_loan_tracker', JSON.stringify(LoanAppState.loanTracker));
   showLoanToast(getLoanLang() === 'hi' ? 'सभी उपयुक्त ऋण डैशबोर्ड में सहेजे गए!' : 'All matched loans saved to your Dashboard!');
-  calculateLoanEligibilityResults();
+  if (document.getElementById('loanEligibilityResultsList')) {
+    calculateLoanEligibilityResults();
+  }
+  if (typeof window.calculateEligibilityResults === 'function' && document.getElementById('eligibilityResultsList')) {
+    window.calculateEligibilityResults();
+  }
+  renderDashboardSavedLoans();
 }
 
 // =========================================================================
@@ -1109,4 +1161,6 @@ window.setLoanWizardStep = setLoanWizardStep;
 window.nextLoanWizardStep = nextLoanWizardStep;
 window.prevLoanWizardStep = prevLoanWizardStep;
 window.saveAllMatchedLoans = saveAllMatchedLoans;
+window.scoreLoansForProfile = scoreLoansForProfile;
+window.renderMatchedLoanCardHtml = renderMatchedLoanCardHtml;
 window.updateLoanTrackerStatus = updateLoanTrackerStatus;
