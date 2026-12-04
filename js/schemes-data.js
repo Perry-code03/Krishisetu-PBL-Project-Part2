@@ -750,7 +750,7 @@ const SCHEMES_DATA = [
     "badge": "Water Conservation",
     "lastVerified": "September 2026",
     "officialUrl": "https://pmksy.gov.in",
-    "sourceUrl": "https://agriwelfare.gov.in/en/Major",
+    "sourceUrl": "https://pmksy.gov.in",
     "minLand": 0.2,
     "maxLand": 5,
     "farmerTypes": [
@@ -799,9 +799,9 @@ const SCHEMES_DATA = [
     "applyUrl": "https://pmksy.gov.in",
     "officialDocuments": [
       {
-        "title": "PM Krishi Sinchayee Yojana (PMKSY - Per Drop More Crop) Official Overview",
-        "url": "https://agriwelfare.gov.in/en/Major",
-        "type": "page",
+        "title": "PM Krishi Sinchayee Yojana (PMKSY - Per Drop More Crop) Official Portal",
+        "url": "https://pmksy.gov.in",
+        "type": "Official Portal",
         "source": "MoA&FW / Ministry of Jal Shakti",
         "year": "2024"
       }
@@ -974,7 +974,7 @@ const SCHEMES_DATA = [
     "badge": "Free Diagnostic",
     "lastVerified": "September 2026",
     "officialUrl": "https://soilhealth.dac.gov.in",
-    "sourceUrl": "https://agriwelfare.gov.in/en/Major",
+    "sourceUrl": "https://soilhealth.dac.gov.in",
     "minLand": 0,
     "maxLand": 999,
     "farmerTypes": [
@@ -1016,9 +1016,9 @@ const SCHEMES_DATA = [
     "applyUrl": "https://soilhealth.dac.gov.in",
     "officialDocuments": [
       {
-        "title": "Soil Health Card Scheme Official Overview",
-        "url": "https://agriwelfare.gov.in/en/Major",
-        "type": "page",
+        "title": "Soil Health Card Scheme Official Portal",
+        "url": "https://soilhealth.dac.gov.in",
+        "type": "Official Portal",
         "source": "Central Government (MoA&FW)",
         "year": "2024"
       }
@@ -1183,7 +1183,7 @@ const SCHEMES_DATA = [
     "badge": "Chemical Free",
     "lastVerified": "September 2026",
     "officialUrl": "https://naturalfarming.dac.gov.in",
-    "sourceUrl": "https://agriwelfare.gov.in/en/Major",
+    "sourceUrl": "https://naturalfarming.dac.gov.in",
     "minLand": 0.2,
     "maxLand": 5,
     "farmerTypes": [
@@ -1228,6 +1228,7 @@ const SCHEMES_DATA = [
         "title": "National Mission on Natural Farming Guidelines",
         "source": "Ministry of Agriculture",
         "year": "2024",
+        "type": "Official Portal",
         "url": "https://naturalfarming.dac.gov.in"
       }
     ],
