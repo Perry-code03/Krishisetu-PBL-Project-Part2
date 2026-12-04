@@ -19,13 +19,13 @@ Many Indian farmers are unable to implement and benefit from government and NGO-
 
 ## 🚀 2. Solution Overview & Key Features
 KrishiSetu ("Farmer's Bridge") is a full-stack digital welfare access platform:
-1. **Aggregates 36 Verified Schemes** across 16 agricultural domains (Central Government, State Governments, NGOs, and Corporate CSR such as ITC and Tata Trusts).
+1. **Aggregates 36 Verified Schemes & 17 Verified Agricultural Loans** across 16 scheme domains and 11 credit categories (Central Government, State Governments, NABARD/RBI, PSU Banks, NGOs, and CSR).
 2. **Collapsible Hamburger Navigation Drawer:** Smooth off-canvas drawer navigation with backdrop blur, focus trap, and Escape key dismissal.
 3. **Authentication & Farmer Profiles:** JWT-based stateless authentication with secure BCrypt password hashing and guest-to-account bookmark synchronization.
 4. **Step-by-Step Procedure Guidance:** Breaks down complex bureaucratic processes into numbered steps with verification checkpoints and dos/don'ts.
-5. **Direct Application Links & CSC Guidance:** Every scheme features a direct authenticated portal registration link (`applyUrl`) or official CSC offline guidance.
-6. **Official Proof Documents:** Direct links to authentic government guideline PDFs, gazette notifications, and scheme operational guidelines.
-7. **Interactive Multi-Step Eligibility Checker:** A 4-step wizard calculating personalized matches with transparent "Why you match" rationales.
+5. **Direct Application Links & CSC Guidance:** Every scheme and loan features a direct authenticated portal registration link (`applyUrl`) or official CSC offline guidance.
+6. **Official Proof Documents:** Direct links to authentic government guideline PDFs, RBI/NABARD circulars, gazette notifications, and operational guidelines.
+7. **Unified Multi-Step Eligibility Checker (`eligibility.html`):** Collects the farmer's profile once (location, landholding/tenure, crops, irrigation, credit goal, collateral preference, and KCC status) and returns both **Government Schemes AND Agricultural Loans** together in one tabbed results view (`All Matches`, `Government Schemes`, `Agricultural Loans`) with transparent "Why you match" tags.
 8. **Printable Document Checklist:** Farmers can download or print physical verification checklists.
 9. **Read Aloud (Text-to-Speech):** Audio accessibility for low-literacy farmers in English and Hindi.
 10. **Side-by-Side Scheme Comparison:** Compare up to 3 schemes simultaneously on parameters like subsidies, eligibility, and paperwork.
@@ -63,8 +63,11 @@ KrishiSetu ("Farmer's Bridge") is a full-stack digital welfare access platform:
 KrishiSetu-PBL_Project/
 ├── index.html                  # Landing Page: Hero, Instant Matcher, Featured Schemes
 ├── schemes.html                # Dedicated Scheme Catalog: 36+ Schemes, Domain Chips & Search
-├── eligibility.html            # Dedicated Eligibility Engine: 4-Step Rules-Based Matcher
+├── loans.html                  # Dedicated Agri Loans Catalog: 17+ Loans, Snapshot Modal & Filters
+├── eligibility.html            # Unified Eligibility Checker: 4-Step Matcher for Schemes & Loans
+├── loan-eligibility.html       # Backwards-Compatible Redirect to eligibility.html?focus=loans
 ├── compare.html                # Dedicated Comparison Matrix: Side-by-Side Scheme Comparison
+├── loan-compare.html           # Dedicated Loan Comparison Matrix: Side-by-Side Loan Comparison
 ├── dashboard.html              # Dedicated Farmer Dashboard: Application Pipeline Kanban
 ├── locator.html                # Dedicated KVK & CSC Directory: Google Search & Maps Integration
 ├── login.html                  # Dedicated Login Page: Mobile/Email Login, Remember Me, Guest Merge
@@ -75,7 +78,9 @@ KrishiSetu-PBL_Project/
 │   ├── config.js               # Global Configuration (API endpoints, LocalStorage keys)
 │   ├── api.js                  # Centralized API Service Wrapper (JWT, Offline Fallback)
 │   ├── schemes-data.js         # Grounded Dataset of 36 Real Schemes, Apply URLs, Proof Docs
-│   ├── app.js                  # State Engine, Drawer Nav, Auth UI, TTS, Wizard, Kanban, Bilingual UI
+│   ├── loans-data.js           # Grounded Dataset of 17 Real Agri Loans & 11 Credit Categories
+│   ├── app.js                  # State Engine, Drawer Nav, Auth UI, TTS, Unified Wizard, Kanban
+│   ├── loans-app.js            # Loans Catalog, Loan Snapshot Modal, Loan Scoring & Comparison
 │   └── ai-assistant.js         # Grounded AI Assistant (Intent Classifier, Keyword Clusters, RAG)
 ├── docs/
 │   └── ai-assistant-test-queries.md  # 45 Verified Test Queries Suite & Evaluation Report
