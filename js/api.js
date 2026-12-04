@@ -359,6 +359,119 @@ const KrishiApi = (function () {
         method: 'POST',
         body: JSON.stringify({ message, sessionId, preferredLanguage })
       });
+    },
+
+    // =========================================================================
+    // Agricultural Loans Services (Additive, with LocalStorage & LOANS_DATA Fallback)
+    // =========================================================================
+    async getLoans(params = {}) {
+      const query = new URLSearchParams(params).toString();
+      const endpoint = `/loans${query ? '?' + query : ''}`;
+      const res = await request(endpoint, { method: 'GET' });
+
+      if (res.success && Array.isArray(res.data)) {
+        return res.data;
+      }
+
+      if (typeof window.LOANS_DATA !== 'undefined') {
+        let list = [...window.LOANS_DATA];
+        if (params.category && params.category !== 'all') {
+          list = list.filter(l => l.category === params.category || (l.category && l.category.toLowerCase().includes(params.category.toLowerCase())));
+        }
+        if (params.q) {
+          const q = params.q.toLowerCase().trim();
+          list = list.filter(l =>
+            l.name.toLowerCase().includes(q) ||
+            (l.nameHi && l.nameHi.toLowerCase().includes(q)) ||
+            (l.tagline && l.tagline.toLowerCase().includes(q)) ||
+            (l.issuingBody && l.issuingBody.toLowerCase().includes(q)) ||
+            (l.keywords && l.keywords.some(k => k.toLowerCase().includes(q)))
+          );
+        }
+        return list;
+      }
+      return [];
+    },
+
+    async getLoanDetail(slug) {
+      const res = await request(`/loans/${slug}`, { method: 'GET' });
+      if (res.success && res.data) {
+        return res.data;
+      }
+      if (typeof window.LOANS_DATA !== 'undefined') {
+        return window.LOANS_DATA.find(l => l.id === slug || l.code === slug) || null;
+      }
+      return null;
+    },
+
+    async getSavedLoans() {
+      const savedKey = 'krishi_saved_loans';
+      if (isLoggedIn()) {
+        const res = await request('/me/saved-loans', { method: 'GET' });
+        if (res.success && Array.isArray(res.data)) {
+          return res.data.map(l => l.id);
+        }
+      }
+      try {
+        const saved = localStorage.getItem(savedKey);
+        return saved ? JSON.parse(saved) : [];
+      } catch (e) {
+        return [];
+      }
+    },
+
+    async saveLoan(loanId) {
+      const savedKey = 'krishi_saved_loans';
+      if (isLoggedIn()) {
+        const res = await request(`/me/saved-loans/${loanId}`, { method: 'POST' });
+        if (res.success) return true;
+      }
+      try {
+        const saved = JSON.parse(localStorage.getItem(savedKey) || '[]');
+        if (!saved.includes(loanId)) {
+          saved.push(loanId);
+          localStorage.setItem(savedKey, JSON.stringify(saved));
+        }
+        return true;
+      } catch (e) {
+        return false;
+      }
+    },
+
+    async removeSavedLoan(loanId) {
+      const savedKey = 'krishi_saved_loans';
+      if (isLoggedIn()) {
+        const res = await request(`/me/saved-loans/${loanId}`, { method: 'DELETE' });
+        if (res.success) return true;
+      }
+      try {
+        let saved = JSON.parse(localStorage.getItem(savedKey) || '[]');
+        saved = saved.filter(id => id !== loanId);
+        localStorage.setItem(savedKey, JSON.stringify(saved));
+        return true;
+      } catch (e) {
+        return false;
+      }
+    },
+
+    async getLoanProgress() {
+      try {
+        const raw = localStorage.getItem('krishi_loan_tracker');
+        return raw ? JSON.parse(raw) : {};
+      } catch (e) {
+        return {};
+      }
+    },
+
+    async updateLoanProgress(loanId, status) {
+      try {
+        const tracker = await this.getLoanProgress();
+        tracker[loanId] = status;
+        localStorage.setItem('krishi_loan_tracker', JSON.stringify(tracker));
+        return true;
+      } catch (e) {
+        return false;
+      }
     }
   };
 })();
