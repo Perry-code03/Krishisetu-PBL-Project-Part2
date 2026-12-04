@@ -13,10 +13,10 @@
   <!-- Top Information Bar -->
   <header class="top-bar">
     <div class="top-bar-left">
-      <span>National Agricultural Welfare Information & Application Guidance Platform</span>
+      <span data-i18n="topBarTitle">KrishiSetu — Independent Academic PBL Project · Farmer Scheme &amp; Loan Guidance Directory (Not an Official Government Portal)</span>
     </div>
     <div class="top-bar-right">
-      <span>🛡️ Verified Data · Updated September 2026</span>
+      <span>Directory Data · Updated December 2026</span>
       <button class="lang-toggle-btn" id="langToggleBtn" onclick="toggleLanguage()" title="Switch Language / भाषा बदलें">
         <span>🌐 English</span>
         <span class="lang-active-tag">EN</span>
@@ -46,25 +46,29 @@
   <main class="auth-page-wrapper">
     <div class="auth-card" style="max-width: 500px;">
       <div class="auth-logo">🌾</div>
-      <h2 class="auth-title">Farmer Registration</h2>
-      <p class="auth-subtitle">Create a free account to track government welfare applications</p>
+      <h2 class="auth-title">Demo Workspace Registration (Local Profile)</h2>
+      <p class="auth-subtitle">Create a demo student/farmer profile to test saved schemes &amp; loans locally</p>
+
+      <div class="academic-disclaimer-banner" role="note">
+        <strong>Independent Student PBL Project (Demo Account Only):</strong> KrishiSetu is not affiliated with the Government of India or any bank. Do NOT enter real Aadhaar numbers, banking passwords, or sensitive credentials. All official scheme and loan applications happen only on verified <code>.gov.in</code> and bank portals.
+      </div>
 
       <div class="auth-error-msg" id="signupErrorMsg"></div>
 
       <form id="signupForm" autocomplete="on">
         <div class="auth-input-group">
-          <label for="fullNameInput">Full Name / पूरा नाम *</label>
-          <input type="text" id="fullNameInput" placeholder="e.g. Ramesh Patel" required autocomplete="name">
+          <label for="fullNameInput">Display Name / नाम *</label>
+          <input type="text" id="fullNameInput" placeholder="e.g. Demo Student" required autocomplete="name">
         </div>
 
         <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 14px;">
           <div class="auth-input-group">
-            <label for="mobileInput">Mobile (10 Digits) *</label>
-            <input type="tel" id="mobileInput" placeholder="9876543210" pattern="[0-9]{10}" maxlength="10" required autocomplete="tel">
+            <label for="mobileInput">Demo Contact ID (10 Digits) *</label>
+            <input type="tel" id="mobileInput" placeholder="9000000001" pattern="[0-9]{10}" maxlength="10" required autocomplete="tel">
           </div>
           <div class="auth-input-group">
-            <label for="emailInput">Email (Optional)</label>
-            <input type="email" id="emailInput" placeholder="farmer@example.com" autocomplete="email">
+            <label for="emailInput">Demo Email (Optional)</label>
+            <input type="email" id="emailInput" placeholder="demo.student@example.com" autocomplete="email">
           </div>
         </div>
 
