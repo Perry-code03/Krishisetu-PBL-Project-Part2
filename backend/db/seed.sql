@@ -42,10 +42,10 @@ INSERT INTO schemes (
     'All landholding farmer families', 'September 2026', 'https://pib.gov.in/PressReleaseIframePage.aspx?PRID=2002012', 1
   );
 INSERT INTO scheme_documents (scheme_id, title, url, doc_type, source_name, year) VALUES (
-        'pm-kisan', 'PM-KISAN Revised Operational Guidelines', 'https://pmkisan.gov.in/Documents/Revised_Operational_Guidelines_of_PM_KISAN_Scheme.pdf', 'pdf', 'Department of Agriculture & Farmers Welfare', '2024'
+        'pm-kisan', 'PM-KISAN Revised Operational Guidelines', 'https://pmkisan.gov.in/Documents/RevisedPM-KISANOperationalGuidelines(English).pdf', 'pdf', 'Department of Agriculture & Farmers Welfare', '2024'
       );
 INSERT INTO scheme_documents (scheme_id, title, url, doc_type, source_name, year) VALUES (
-        'pm-kisan', 'PM-KISAN Farmer Registration & e-KYC FAQ', 'https://pmkisan.gov.in/Documents/FAQ_English.pdf', 'pdf', 'Ministry of Agriculture & Farmers Welfare', '2025'
+        'pm-kisan', 'PM-KISAN Farmer Registration & e-KYC FAQ', 'https://pmkisan.gov.in/Documents/RevisedFAQ.pdf', 'pdf', 'Ministry of Agriculture & Farmers Welfare', '2025'
       );
 INSERT INTO schemes (
     id, code, slug, name_en, name_hi, category_id, issuing_body, issuing_body_hi,
@@ -58,10 +58,10 @@ INSERT INTO schemes (
     '["Guaranteed minimum pension of ₹3,000 per month upon turning 60 years.","Equal co-contribution by Central Government (50:50 ratio with farmer, ranging ₹55 to ₹200/mo depending on entry age).","Family pension: 50% of pension to spouse in case of subscriber\'s demise."]', '["Small and marginal farmers holding cultivable land up to 2 hectares (5 acres).","Age of entry between 18 and 40 years.","Must not be covered under other social security schemes (NPS, ESIC, PM-SYM)."]', '["Aadhaar Card","Bank Savings Account Passbook with IFSC","Copy of Land Record (Khasra/Khatauni)","Nominee details and relationship proof"]', '[{"step":1,"title":"Locate Nearest CSC","desc":"Visit your village Village Level Entrepreneur (VLE) at the CSC or visit maandhan.in."},{"step":2,"title":"Enrollment & Age Calculation","desc":"Provide Aadhaar and bank details. Monthly contribution auto-debit (₹55 - ₹200) is calculated based on current age."},{"step":3,"title":"Auto-Debit Consent","desc":"Sign the mandate form authorizing monthly deduction directly from savings bank or PM-KISAN credit."},{"step":4,"title":"Kisan Pension Card Generation","desc":"Receive unique Kisan Pension Account Number (KPAN) and physical laminated card."}]',
     'https://maandhan.in', 'https://maandhan.in/auth/login', '["marginal","small"]', '["maan dhan","pension","3000","old age","vridhavastha","lic","social security","retirement"]',
     '₹3,000 / month pension', 'Old Age Security', 0.1, 2,
-    'Small and marginal farmers aged 18 to 40 years', 'September 2026', 'https://agriwelfare.gov.in/en/Major', 1
+    'Small and marginal farmers aged 18 to 40 years', 'September 2026', 'https://maandhan.in', 1
   );
 INSERT INTO scheme_documents (scheme_id, title, url, doc_type, source_name, year) VALUES (
-        'pm-kmy', 'PM-KMY Salient Features & Pension Structure', 'https://pmkisan.gov.in/Documents/PM-KMY%20Salient%20Features.pdf', 'pdf', 'Ministry of Agriculture & Farmers Welfare / LIC', '2024'
+        'pm-kmy', 'PM-KMY Salient Features & Pension Structure', 'https://pmkisan.gov.in/Documents/PM-KMY%20-%20Salient%20Features.pdf', 'pdf', 'Ministry of Agriculture & Farmers Welfare / LIC', '2024'
       );
 INSERT INTO schemes (
     id, code, slug, name_en, name_hi, category_id, issuing_body, issuing_body_hi,
@@ -90,10 +90,10 @@ INSERT INTO schemes (
     '["Settlement triggered automatically based on Reference Weather Station (RWS) data without waiting for crop-cutting experiments.","Farmer pays only nominal 2% (food crops) or 5% (commercial/horticulture fruit crops) premium.","Covers apple, mango, pomegranate, citrus, grapes, potato, and spices against weather perils."]', '["Farmers growing notified horticultural and commercial crops in notified weather reference grids."]', '["Aadhaar","Land Records (7/12 / Patta)","Fruit Orchard / Crop Plantation proof","Bank Account Details"]', '[{"step":1,"title":"Verify Weather Grid","desc":"Check if your Gram Panchayat is notified under an Automatic Weather Station (AWS)."},{"step":2,"title":"Register on PMFBY Portal","desc":"Select RWBCIS under Scheme selection and input orchard area in hectares."},{"step":3,"title":"Automated Claim Processing","desc":"If temperature/rainfall breaches trigger index, claim is directly credited to bank account."}]',
     'https://pmfby.gov.in', 'https://pmfby.gov.in', '["marginal","small","medium","large"]', '["weather insurance","rwbcis","rainfall","temperature","frost","unseasonal rain","mausam bima"]',
     'Subsidy up to 90% of actuarial premium', 'Parametric Payout', 0.1, 999,
-    'Perennial horticultural fruit growers and sensitive cash crop farmers', 'September 2026', 'https://agriwelfare.gov.in/en/Major', 1
+    'Perennial horticultural fruit growers and sensitive cash crop farmers', 'September 2026', 'https://pmfby.gov.in/guideline', 1
   );
 INSERT INTO scheme_documents (scheme_id, title, url, doc_type, source_name, year) VALUES (
-        'rwbcis', 'RWBCIS Operational Guidelines & Weather Triggers', 'https://pmfby.gov.in/pdf/RWBCIS_Guidelines.pdf', 'pdf', 'Ministry of Agriculture & Farmers Welfare', '2024'
+        'rwbcis', 'RWBCIS Operational Guidelines & Weather Triggers', 'https://pmfby.gov.in/guideline', 'pdf', 'Ministry of Agriculture & Farmers Welfare', '2024'
       );
 INSERT INTO schemes (
     id, code, slug, name_en, name_hi, category_id, issuing_body, issuing_body_hi,
@@ -109,7 +109,7 @@ INSERT INTO schemes (
     'All farmers, animal husbandry, dairy farmers, and fishers', 'September 2026', 'https://pib.gov.in/PressReleaseIframePage.aspx?PRID=2002012', 1
   );
 INSERT INTO scheme_documents (scheme_id, title, url, doc_type, source_name, year) VALUES (
-        'kcc', 'RBI Master Circular - Kisan Credit Card (KCC) Lending Norms', 'https://rbidocs.rbi.org.in/rdocs/notification/PDFs/74MCKCC030714.pdf', 'pdf', 'Reserve Bank of India / NABARD', '2024'
+        'kcc', 'RBI Master Circular - Kisan Credit Card (KCC) Lending Norms', 'https://pmkisan.gov.in/Documents/finalKCCCircular.pdf', 'pdf', 'Reserve Bank of India / NABARD', '2024'
       );
 INSERT INTO schemes (
     id, code, slug, name_en, name_hi, category_id, issuing_body, issuing_body_hi,
@@ -138,10 +138,10 @@ INSERT INTO schemes (
     '["55% financial assistance for Small & Marginal farmers; 45% assistance for other farmers.","Saves up to 40-50% water while increasing crop yield by 20-30%.","Fertigation facility allows precise fertilizer delivery directly to plant root zone."]', '["All categories of farmers having cultivable land and an assured water source (borewell, open well, canal, farm pond).","Members of Water User Associations (WUAs) or FPOs receive fast-track allocation."]', '["Aadhaar Card and Land Record (7/12, Khatauni)","Water source proof & electricity connection bill/solar pump certificate","Quotation / Design layout from registered micro-irrigation supplier","Soil & water test report (optional/desirable)"]', '[{"step":1,"title":"State Horticulture / Agri Portal","desc":"Register on your state micro-irrigation portal (e.g., e-Udyan, MahaDBT, TNHORT)."},{"step":2,"title":"Field Inspection by Department","desc":"Block Horticulture Officer visits your plot to assess water source, crop, and pipeline layout."},{"step":3,"title":"Select Empanelled Vendor","desc":"Choose from government-empanelled drip manufacturers (Jain, Netafim, EPC, etc.)."},{"step":4,"title":"Installation & Verification","desc":"Vendor installs system. Joint inspection & geo-tagged photo uploaded on PMKSY app."},{"step":5,"title":"Subsidy Release","desc":"Subsidy amount credited via DBT or directly adjusted in manufacturer bill."}]',
     'https://pmksy.gov.in', NULL, '["marginal","small","medium"]', '["pm krishi sinchayee yojana (pmksy - per drop more crop)","irrigation & water"]',
     'Up to 55% subsidy on Drip & Sprinkler', 'Water Conservation', 0.2, 5,
-    'Farmers with assured water source seeking micro-irrigation installation', 'September 2026', 'https://agriwelfare.gov.in/en/Major', 1
+    'Farmers with assured water source seeking micro-irrigation installation', 'September 2026', 'https://pmksy.gov.in', 1
   );
 INSERT INTO scheme_documents (scheme_id, title, url, doc_type, source_name, year) VALUES (
-        'pmksy', 'PM Krishi Sinchayee Yojana (PMKSY - Per Drop More Crop) Official Overview', 'https://agriwelfare.gov.in/en/Major', 'page', 'MoA&FW / Ministry of Jal Shakti', '2024'
+        'pmksy', 'PM Krishi Sinchayee Yojana (PMKSY - Per Drop More Crop) Official Overview', 'https://pmksy.gov.in', 'page', 'MoA&FW / Ministry of Jal Shakti', '2024'
       );
 INSERT INTO schemes (
     id, code, slug, name_en, name_hi, category_id, issuing_body, issuing_body_hi,
@@ -170,10 +170,10 @@ INSERT INTO schemes (
     '["Detailed report on 12 parameters: Macro-nutrients (N, P, K), Secondary-nutrients (S), Micro-nutrients (Zn, Fe, Cu, Mn, Bo), and Physical parameters (pH, EC, OC).","Reduces fertilizer usage by 15-25% while boosting crop yield by 8-12%.","Customized fertilizer dosages recommendations for 6 chosen crops."]', '["Any farmer holding agricultural land in India."]', '["Aadhaar Card","Survey / Khasra number of land parcel"]', '[{"step":1,"title":"Soil Sample Collection","desc":"Agri department extension staff collects grid samples from field (0-15 cm depth) using GPS coordinates."},{"step":2,"title":"Laboratory Analysis","desc":"Sample tested in district Soil Testing Laboratory (STL) or mobile van."},{"step":3,"title":"Card Delivery / Download","desc":"Download digital Soil Health Card directly from soilhealth.dac.gov.in by entering state and village."}]',
     'https://soilhealth.dac.gov.in', NULL, '["marginal","small","medium","large"]', '["soil health card scheme","soil & inputs"]',
     '100% Free Soil Testing', 'Free Diagnostic', 0, 999,
-    'All farming families across all states every 3 years', 'September 2026', 'https://agriwelfare.gov.in/en/Major', 1
+    'All farming families across all states every 3 years', 'September 2026', 'https://soilhealth.dac.gov.in', 1
   );
 INSERT INTO scheme_documents (scheme_id, title, url, doc_type, source_name, year) VALUES (
-        'soil-health-card', 'Soil Health Card Scheme Official Overview', 'https://agriwelfare.gov.in/en/Major', 'page', 'Central Government (MoA&FW)', '2024'
+        'soil-health-card', 'Soil Health Card Scheme Official Overview', 'https://soilhealth.dac.gov.in', 'page', 'Central Government (MoA&FW)', '2024'
       );
 INSERT INTO schemes (
     id, code, slug, name_en, name_hi, category_id, issuing_body, issuing_body_hi,
@@ -202,7 +202,7 @@ INSERT INTO schemes (
     '["₹15,000 per hectare incentive over 3 years for adopting natural farming.","Assistance to establish village Bio-Input Resource Centres (BRCs).","Continuous mentoring by Krishi Sakhis and Master Trainers."]', '["Farmers owning indigenous cows or willing to practice livestock-based zero-chemical farming."]', '["Aadhaar","Land Record","Bank Passbook"]', '[{"step":1,"title":"Enroll in Village Gram Sabha","desc":"Register your name during Gram Sabha natural farming drive."},{"step":2,"title":"Attend 3-Day KVK Workshop","desc":"Complete mandatory practical training on preparation of Beejamrit and Jeevamrit."}]',
     'https://naturalfarming.dac.gov.in', 'https://naturalfarming.dac.gov.in', '["marginal","small","medium"]', '["natural farming","prakritik kheti","nmnf","zero budget","cow dung","jeevamrit","ghanjeevamrit","desi cow"]',
     '₹15,000 / ha financial support', 'Chemical Free', 0.2, 5,
-    'Farmers adopting Jeevamrit, Beejamrit, and indigenous cow farming', 'September 2026', 'https://agriwelfare.gov.in/en/Major', 1
+    'Farmers adopting Jeevamrit, Beejamrit, and indigenous cow farming', 'September 2026', 'https://naturalfarming.dac.gov.in', 1
   );
 INSERT INTO scheme_documents (scheme_id, title, url, doc_type, source_name, year) VALUES (
         'nmnf', 'National Mission on Natural Farming (NMNF) Framework', 'https://agricoop.nic.in/en/natural-farming', 'page', 'Ministry of Agriculture & Farmers Welfare', '2024'
@@ -250,10 +250,10 @@ INSERT INTO schemes (
     '["50% financial assistance for SC, ST, Small/Marginal farmers, and Women; 40% for General category.","Subsidy up to ₹10 Lakh (80% funding) for establishing village Custom Hiring Centres (CHCs).","Covers 100+ machinery types: Laser Land Levellers, Multi-crop threshers, Super Seeders, Happy Seeders, Balers."]', '["Farmers holding valid land records who have not availed tractor/machinery subsidy in the last 7 years.","Valid driver license required for tractor purchase."]', '["Aadhaar Card","Land Ownership Record (Khatauni / Patta)","Bank Account details","Caste Certificate (for SC/ST benefit) and Quotation from authorized machinery dealer"]', '[{"step":1,"title":"Register on Farmech Portal","desc":"Visit agrimachinery.nic.in → Click \'Registration\' → \'Farmer Registration\'."},{"step":2,"title":"Select Implement & Dealer","desc":"Select desired machinery model and authorized dealer in your district."},{"step":3,"title":"Lottery / Priority Approval","desc":"District Agricultural Engineer issues administrative sanction letter."},{"step":4,"title":"Purchase & Physical Verification","desc":"Purchase equipment. Department inspector verifies serial number and geo-tags equipment."},{"step":5,"title":"DBT Release","desc":"Subsidy amount directly credited to farmer bank account."}]',
     'https://agrimachinery.nic.in', 'https://agrimachinery.nic.in/Index/FarmerRegistration', '["marginal","small","medium","large"]', '["tractor subsidy","farm machinery","smam","rotavator","harvester","custom hiring centre","krishi yantra","chc"]',
     '40% - 50% Subsidy on Farm Machinery', 'Machinery Subsidy', 0.5, 999,
-    'Individual farmers, SHGs, FPOs, and rural youth establishing Custom Hiring Centres', 'September 2026', 'https://agriwelfare.gov.in/en/Major', 1
+    'Individual farmers, SHGs, FPOs, and rural youth establishing Custom Hiring Centres', 'September 2026', 'https://agrimachinery.nic.in', 1
   );
 INSERT INTO scheme_documents (scheme_id, title, url, doc_type, source_name, year) VALUES (
-        'smam', 'Sub-Mission on Agricultural Mechanization (SMAM) Guidelines', 'https://agrimachinery.nic.in/Files/Guidelines/SMAM_Guidelines.pdf', 'pdf', 'Department of Agriculture & Farmers Welfare', '2024'
+        'smam', 'Sub-Mission on Agricultural Mechanization (SMAM) Guidelines', 'https://agrimachinery.nic.in', 'pdf', 'Department of Agriculture & Farmers Welfare', '2024'
       );
 INSERT INTO schemes (
     id, code, slug, name_en, name_hi, category_id, issuing_body, issuing_body_hi,
@@ -298,10 +298,10 @@ INSERT INTO schemes (
     '["50% subsidy for setting up Naturally Ventilated Polyhouses and Shade Net Houses.","Subsidy of ₹40,000 to ₹1,00,000 per hectare for new high-density fruit orchards (Mango, Apple, Citrus, Guava).","Financial assistance for on-farm pack houses, solar cold rooms, and mushroom cultivation units."]', '["Farmers with ownership or registered lease of land for at least 10 years."]', '["Aadhaar","Land Record (Jamabandi / 7/12)","Detailed Project Report (DPR)","Bank Account"]', '[{"step":1,"title":"Submit DPR to District Horticulture Officer","desc":"Prepare project estimate and submit through state horticulture portal."},{"step":2,"title":"Work Order Issuance","desc":"Receive technical sanction and work order before starting construction."},{"step":3,"title":"Verification & Release","desc":"Geo-tagged verification by department committee and release of back-ended subsidy."}]',
     'https://midh.gov.in', 'https://midh.gov.in', '["marginal","small","medium","large"]', '["horticulture","midh","fruits","vegetables","polyhouse","greenhouse","cold storage","bagwani","flower cultivation"]',
     'Up to 50% capital subsidy', 'High Value Crops', 0.2, 4,
-    'Farmers growing fruits, vegetables, flowers, spices, and protected cultivation', 'September 2026', 'https://agriwelfare.gov.in/en/Major', 1
+    'Farmers growing fruits, vegetables, flowers, spices, and protected cultivation', 'September 2026', 'https://midh.gov.in', 1
   );
 INSERT INTO scheme_documents (scheme_id, title, url, doc_type, source_name, year) VALUES (
-        'midh', 'MIDH Operational Guidelines for Horticulture Development', 'https://midh.gov.in/PDF/MIDH_Guidelines_2021.pdf', 'pdf', 'Mission for Integrated Development of Horticulture', '2024'
+        'midh', 'MIDH Operational Guidelines for Horticulture Development', 'https://midh.gov.in', 'pdf', 'Mission for Integrated Development of Horticulture', '2024'
       );
 INSERT INTO schemes (
     id, code, slug, name_en, name_hi, category_id, issuing_body, issuing_body_hi,
@@ -314,7 +314,7 @@ INSERT INTO schemes (
     '["Subsidy on purchase of 10 to 50 bee boxes and colonies.","Increases crop yield by 20-30% through enhanced bee pollination in mustard, sunflower, and fruits.","Additional income of ₹1,00,000 to ₹2,50,000 per year from raw honey, beeswax, and royal jelly."]', '["Trained beekeepers or farmers completing 7-day certified training from KVK/NBB."]', '["Aadhaar","Training Completion Certificate","Bank Passbook"]', '[{"step":1,"title":"Complete NBB Training","desc":"Attend certified beekeeping training at your local Krishi Vigyan Kendra (KVK)."},{"step":2,"title":"Register on Madhukranti Portal","desc":"Register as beekeeper on madhukranti.in for source traceability."},{"step":3,"title":"Apply for Equipment Subsidy","desc":"Submit application to District Horticulture Officer for bee boxes and colonies."}]',
     'https://nbhm.gov.in', 'https://nbhm.gov.in', '["marginal","small","medium","large"]', '["beekeeping","honey mission","nbhm","madhumakhi palan","bee boxes","sweet revolution","honey processing"]',
     'Up to 80% subsidy for SHGs/FPOs', 'Sweet Revolution', 0, 999,
-    'Beekeepers, farmers, landless rural youth, and women SHGs', 'September 2026', 'https://agriwelfare.gov.in/en/Major', 1
+    'Beekeepers, farmers, landless rural youth, and women SHGs', 'September 2026', 'https://nbb.gov.in', 1
   );
 INSERT INTO scheme_documents (scheme_id, title, url, doc_type, source_name, year) VALUES (
         'nbhm', 'National Beekeeping & Honey Mission (NBHM) Guidelines', 'https://nbhm.gov.in/guidelines', 'page', 'National Bee Board (NBB)', '2024'
@@ -346,7 +346,7 @@ INSERT INTO schemes (
     '["50% back-ended capital subsidy on total project cost (e.g., ₹25 Lakh on a ₹50 Lakh 500-goat breeding unit).","Subsidy up to ₹25 Lakh for rural backyard poultry parent farms (1,000 birds).","Fodder and feed infrastructure subsidy up to ₹50 Lakh for silage and TMR units."]', '["Applicants having own or leased land for livestock shed and trained in animal husbandry."]', '["Aadhaar","Land title deed","Project Report (DPR)","Bank in-principle loan sanction letter"]', '[{"step":1,"title":"Register on NLM Portal","desc":"Visit nlm.udyamimitra.in and submit project proposal."},{"step":2,"title":"State Level Committee Approval","desc":"State Level Executive Committee (SLEC) reviews and forwards to SIDBI."},{"step":3,"title":"Subsidy in 2 Tranches","desc":"First 50% subsidy released upon bank disbursement; second 50% upon physical completion."}]',
     'https://nlm.udyamimitra.in', 'https://nlm.udyamimitra.in', '["marginal","small","medium","large"]', '["livestock mission","nlm","poultry","goat farming","sheep","silage","pashudhan","bakri palan","murgi palan"]',
     '50% Subsidy up to ₹50 Lakhs', 'Poultry & Goat Breeding', 0, 999,
-    'Individuals, SHGs, FPOs, JLGs, and Section 8 companies', 'September 2026', 'https://agriwelfare.gov.in/en/Major', 1
+    'Individuals, SHGs, FPOs, JLGs, and Section 8 companies', 'September 2026', 'https://nlm.udyamimitra.in', 1
   );
 INSERT INTO scheme_documents (scheme_id, title, url, doc_type, source_name, year) VALUES (
         'nlm', 'National Livestock Mission (NLM) Entrepreneurship Guidelines', 'https://dahd.nic.in/sites/default/files/NLM_Guidelines_2021.pdf', 'pdf', 'Department of Animal Husbandry & Dairying', '2024'
@@ -360,12 +360,12 @@ INSERT INTO schemes (
     'pmmsy', 'PMS-002', 'pmmsy', 'Pradhan Mantri Matsya Sampada Yojana (PMMSY)', 'प्रधानमंत्री मत्स्य संपदा योजना', 11,
     'Department of Fisheries (MoFAHD)', 'मत्स्य पालन विभाग', '40% to 60% subsidy for fish ponds, biofloc, Recirculating Aquaculture Systems (RAS), and boats.', 'मछली तालाब निर्माण, बायोफ्लॉक और नावों पर 40% से 60% तक भारी सब्सिडी।',
     '["60% financial assistance for Women and SC/ST beneficiaries; 40% for General category.","Subsidy for constructing new freshwater fish ponds (₹7 Lakh/ha unit cost).","Assistance for Biofloc aquaculture systems, ice plants, refrigerated vans, and retail fish kiosks."]', '["Own or leased land with adequate fresh water supply suitable for pond construction."]', '["Aadhaar","Land Document / Long term lease deed (minimum 10 years)","Water quality test report","Bank Details"]', '[{"step":1,"title":"Online Application","desc":"Apply via pmmsy.dof.gov.in or submit DPR to District Fisheries Development Officer (DFDO)."},{"step":2,"title":"Site Inspection & Sanction","desc":"Fisheries inspector inspects soil permeability and water table."},{"step":3,"title":"Direct Benefit Transfer","desc":"Subsidy released stage-wise in sync with pond excavation and fingerling stocking."}]',
-    'https://pmmsy.dof.gov.in', 'https://pmmsy.dof.gov.in/applicant/login', '["marginal","small","medium","large"]', '["matsya sampada","pmmsy","fisheries","fish pond","aquaculture","biofloc","ras","machhli palan","fishing boat"]',
+    'https://dof.gov.in/pmmsy', 'https://dof.gov.in/pmmsy/applicant/login', '["marginal","small","medium","large"]', '["matsya sampada","pmmsy","fisheries","fish pond","aquaculture","biofloc","ras","machhli palan","fishing boat"]',
     '40% to 60% financial assistance', 'Blue Revolution', 0.2, 999,
     'Fishers, fish farmers, fish workers, SHGs, and fisheries cooperatives', 'September 2026', 'https://pib.gov.in/PressReleaseIframePage.aspx?PRID=2002012', 1
   );
 INSERT INTO scheme_documents (scheme_id, title, url, doc_type, source_name, year) VALUES (
-        'pmmsy', 'PMMSY Operational Guidelines (Fisheries Sector)', 'https://dof.gov.in/sites/default/files/2020-07/PMMSY_Guidelines.pdf', 'pdf', 'Department of Fisheries (MoFAHD)', '2024'
+        'pmmsy', 'PMMSY Operational Guidelines (Fisheries Sector)', 'https://dof.gov.in/pmmsy', 'pdf', 'Department of Fisheries (MoFAHD)', '2024'
       );
 INSERT INTO schemes (
     id, code, slug, name_en, name_hi, category_id, issuing_body, issuing_body_hi,
@@ -378,10 +378,10 @@ INSERT INTO schemes (
     '["25% capital subsidy for General (up to ₹1.75 Lakh for 10 milch animal unit); 33.33% for SC/ST (up to ₹2.33 Lakh).","Loans available from Commercial, Regional Rural, and Cooperative Banks.","Covers milking machines, bulk milk coolers, and dairy sheds."]', '["Farmers and individuals interested in starting or expanding clean milk production."]', '["Aadhaar","Bank Account Details","Land or Shed verification","Veterinary fitness certificate of animals"]', '[{"step":1,"title":"Submit Application to Bank","desc":"Submit loan application for dairy project to your nearest commercial or rural bank."},{"step":2,"title":"Bank Sanction & Upload to NABARD","desc":"Bank inspects shed, sanctions loan, and claims subsidy through NABARD portal."}]',
     'https://www.nabard.org', NULL, '["marginal","small","medium"]', '["dairy processing & infrastructure development (didif / deds)","livestock & dairy"]',
     '25% (Gen) / 33.33% (SC/ST) subsidy', 'Dairy Entrepreneur', 0, 999,
-    'Small farmers, milk producers, and rural youth', 'September 2026', 'https://agriwelfare.gov.in/en/Major', 1
+    'Small farmers, milk producers, and rural youth', 'September 2026', 'https://dahd.gov.in', 1
   );
 INSERT INTO scheme_documents (scheme_id, title, url, doc_type, source_name, year) VALUES (
-        'deds', 'Dairy Processing & Infrastructure Development (DIDIF / DEDS) Official Overview', 'https://agriwelfare.gov.in/en/Major', 'page', 'NABARD & DAHD', '2024'
+        'deds', 'Dairy Processing & Infrastructure Development (DIDIF / DEDS) Official Overview', 'https://dahd.gov.in', 'page', 'NABARD & DAHD', '2024'
       );
 INSERT INTO schemes (
     id, code, slug, name_en, name_hi, category_id, issuing_body, issuing_body_hi,
@@ -397,7 +397,7 @@ INSERT INTO schemes (
     'Existing or new micro food processing units (flour mills, oil extraction, pickle/jam, spice grinding)', 'September 2026', 'https://pib.gov.in/PressReleaseIframePage.aspx?PRID=2002012', 1
   );
 INSERT INTO scheme_documents (scheme_id, title, url, doc_type, source_name, year) VALUES (
-        'pmfme', 'PMFME Scheme Guidelines & One District One Product (ODOP) Framework', 'https://mofpi.gov.in/sites/default/files/pmfme_guidelines.pdf', 'pdf', 'Ministry of Food Processing Industries', '2024'
+        'pmfme', 'PMFME Scheme Guidelines & One District One Product (ODOP) Framework', 'https://www.mofpi.gov.in/api/documents/file/pmfme_guidelines_english-2.pdf', 'pdf', 'Ministry of Food Processing Industries', '2024'
       );
 INSERT INTO schemes (
     id, code, slug, name_en, name_hi, category_id, issuing_body, issuing_body_hi,
@@ -410,7 +410,7 @@ INSERT INTO schemes (
     '["Idea stage grant: up to ₹5 Lakh (85% grant) for agripreneurship orientation.","Seed stage grant: up to ₹25 Lakh (85% grant) for market-ready agricultural innovations.","State-specific custom projects: cold chains, warehouses, veterinary clinics, post-harvest centers."]', '["Indian citizens, farmer groups, or registered startups addressing agricultural challenges."]', '["Aadhaar","Pitch Deck / DPR","Educational qualification proof","Bank details"]', '[{"step":1,"title":"Apply at Knowledge Partner Incubation Center","desc":"Submit application to RKVY incubation center (e.g., IARI Pusa, MANAGE, CCS HAU)."},{"step":2,"title":"Two-Month Mentorship","desc":"Complete 2 months residential/virtual incubation program with ₹10,000/month stipend."},{"step":3,"title":"Grant Disbursement","desc":"Present to Seed Support Committee for milestone-based fund release."}]',
     'https://rkvy.nic.in', 'https://rkvy.nic.in', '["marginal","small","medium","large"]', '["rkvy","raftaar","agri startup","incubation","infrastructure","krishi vikas","agri entrepreneur"]',
     'Grants up to ₹25 Lakhs for Agri-Entrepreneurs', 'Agri Innovation', 0, 999,
-    'Farmers, agri-startups, youth innovators, and rural cooperatives', 'September 2026', 'https://agriwelfare.gov.in/en/Major', 1
+    'Farmers, agri-startups, youth innovators, and rural cooperatives', 'September 2026', 'https://rkvy.da.gov.in', 1
   );
 INSERT INTO scheme_documents (scheme_id, title, url, doc_type, source_name, year) VALUES (
         'rkvy', 'RKVY-RAFTAAR Operational Guidelines', 'https://rkvy.nic.in/static/download/pdf/RKVY_RAFTAAR_Guidelines.pdf', 'pdf', 'Department of Agriculture & Farmers Welfare', '2024'
@@ -442,10 +442,10 @@ INSERT INTO schemes (
     '["100% cost of labor and construction material funded by government (typical unit cost ₹1.5 Lakh to ₹3.5 Lakh).","Creates perennial on-farm water reservoir for critical crop irrigation during dry spells.","Improves ground water table and allows integrated fish farming in the pond."]', '["Must hold a valid MGNREGA Job Card in the household.","Small/Marginal farmer, SC/ST, Forest Rights Act beneficiary, or Women-headed household.","Must own land suitable for water harvesting structure."]', '["MGNREGA Job Card","Aadhaar Card","Land Ownership Documents (Khatauni / 7/12)","Gram Panchayat recommendation resolution"]', '[{"step":1,"title":"Submit Demand in Gram Sabha","desc":"Submit individual work demand to Gram Rozgar Sahayak (GRS) or Sarpanch during Gram Sabha."},{"step":2,"title":"Technical Sanction & Estimate","desc":"Junior Engineer (JE) visits farm, calculates dimensions, and prepares estimate."},{"step":3,"title":"Work Muster Roll Issuance","desc":"Muster roll issued. Farmer and family members work on their own land and receive weekly wages."},{"step":4,"title":"Material Payment","desc":"Lining/cement material payments credited directly via DBT to supplier and beneficiary."}]',
     'https://nrega.nic.in', NULL, '["marginal","small"]', '["mgnrega - individual farm pond & well scheme","rural development"]',
     '100% Grant (Labor + Material up to ₹3.5 Lakh)', '100% Centrally Funded', 0.2, 5,
-    'Small and marginal farmers holding active MGNREGA Job Cards (Priority to SC/ST/Women/FRA)', 'September 2026', 'https://agriwelfare.gov.in/en/Major', 1
+    'Small and marginal farmers holding active MGNREGA Job Cards (Priority to SC/ST/Women/FRA)', 'September 2026', 'https://nrega.nic.in', 1
   );
 INSERT INTO scheme_documents (scheme_id, title, url, doc_type, source_name, year) VALUES (
-        'mgnrega-farm-pond', 'MGNREGA - Individual Farm Pond & Well Scheme Official Overview', 'https://agriwelfare.gov.in/en/Major', 'page', 'Ministry of Rural Development (MoRD)', '2024'
+        'mgnrega-farm-pond', 'MGNREGA - Individual Farm Pond & Well Scheme Official Overview', 'https://nrega.nic.in', 'page', 'Ministry of Rural Development (MoRD)', '2024'
       );
 INSERT INTO schemes (
     id, code, slug, name_en, name_hi, category_id, issuing_body, issuing_body_hi,
@@ -456,12 +456,12 @@ INSERT INTO schemes (
     'pmay-g', 'PMA-001', 'pmay-g', 'Pradhan Mantri Awaas Yojana – Gramin (PMAY-G)', 'प्रधानमंत्री आवास योजना – ग्रामीण', 13,
     'Ministry of Rural Development', 'ग्रामीण विकास मंत्रालय', 'Financial grant of ₹1.20 Lakh to ₹1.30 Lakh for construction of pucca house with toilet.', 'पक्का मकान बनाने के लिए ₹1.20 लाख से ₹1.30 लाख तक की प्रत्यक्ष सहायता।',
     '["Direct grant of ₹1,20,000 in plains and ₹1,30,000 in hilly/difficult/North-Eastern areas.","Additional 90-95 days of unskilled wage labor under MGNREGA (~₹25,000 extra).","₹12,000 assistance for toilet construction under Swachh Bharat Mission (SBM-G)."]', '["Families identified in SECC 2011 / Awaas+ list without pucca house."]', '["Aadhaar","Job Card","Bank Account Details","Land title / House site document"]', '[{"step":1,"title":"Check Name in Awaas+ List","desc":"Check priority ranking on pmayg.nic.in or at Panchayat office."},{"step":2,"title":"Geo-tagging of Kutcha House","desc":"Panchayat secretary clicks geo-tagged photo of existing kutcha house."},{"step":3,"title":"Instalment Release","desc":"Funds released in 3 instalments upon completion of foundation, lintel, and roof."}]',
-    'https://pmayg.nic.in', 'https://awaassoft.nic.in', '["marginal","small"]', '["pmay g","rural housing","farmer house","pucca house","awaas yojana","gramin awas","makan anudan"]',
+    'https://pmayg.dord.gov.in', 'https://awaassoft.nic.in', '["marginal","small"]', '["pmay g","rural housing","farmer house","pucca house","awaas yojana","gramin awas","makan anudan"]',
     '₹1,20,000 - ₹1,30,000 Direct Grant', 'Rural Housing', 0, 2,
-    'Homeless and households living in kutcha/dilapidated houses in rural areas', 'September 2026', 'https://agriwelfare.gov.in/en/Major', 1
+    'Homeless and households living in kutcha/dilapidated houses in rural areas', 'September 2026', 'https://pmayg.dord.gov.in', 1
   );
 INSERT INTO scheme_documents (scheme_id, title, url, doc_type, source_name, year) VALUES (
-        'pmay-g', 'Pradhan Mantri Awaas Yojana - Gramin Framework for Implementation', 'https://pmayg.nic.in/netiay/PMAY-G_Framework_for_Implementation.pdf', 'pdf', 'Ministry of Rural Development', '2024'
+        'pmay-g', 'Pradhan Mantri Awaas Yojana - Gramin Framework for Implementation', 'https://pmayg.dord.gov.in/netiayHome/Uploaded/Guidelines-English_Book_Final.pdf', 'pdf', 'Ministry of Rural Development', '2024'
       );
 INSERT INTO schemes (
     id, code, slug, name_en, name_hi, category_id, issuing_body, issuing_body_hi,
@@ -474,7 +474,7 @@ INSERT INTO schemes (
     '["Free 3 to 5 day practical training courses in modern agronomy, integrated pest management, and horticulture.","100% sponsored inter-district and inter-state exposure tours to premier agri universities (IARI, PAU, GBPUAT).","Demonstration plot subsidy up to ₹5,000 per demo on the farmer\'s own field.","District Progressive Farmer Awards of ₹25,000 to ₹50,000."]', '["Any practicing farmer interested in upgrading farming practices."]', '["Aadhaar Card","Bank Account Details","Farmer Interest Group (FIG) membership (optional)"]', '[{"step":1,"title":"Contact Block Technology Manager","desc":"Visit Block Development Office and meet the ATMA Block Technology Manager (BTM)."},{"step":2,"title":"Select Training Course","desc":"Enroll in upcoming seasonal calendar for training, demonstration, or interstate exposure."}]',
     'https://agricoop.nic.in', 'https://extensionreforms.da.gov.in', '["marginal","small","medium","large"]', '["atma","farmer training","exposure visit","farmer school","kisan sangh","krishi prashikshan","extension reforms"]',
     '100% Free Training & Inter-State Exposure', 'Free Skill Training', 0, 999,
-    'All practicing farmers, women food security groups (FSGs), and farm youth', 'September 2026', 'https://agriwelfare.gov.in/en/Major', 1
+    'All practicing farmers, women food security groups (FSGs), and farm youth', 'September 2026', 'https://extensionreforms.da.gov.in', 1
   );
 INSERT INTO scheme_documents (scheme_id, title, url, doc_type, source_name, year) VALUES (
         'atma', 'ATMA Guidelines for Support to State Extension Programmes', 'https://agricoop.nic.in/sites/default/files/ATMA_Guidelines_2018.pdf', 'pdf', 'Directorate of Extension / MoA&FW', '2024'
@@ -490,10 +490,10 @@ INSERT INTO schemes (
     '["Frontline demonstrations of newly released climate-resilient crop varieties on farmer fields.","Availability of certified breeder and foundation seeds, bio-pesticides, and poultry chicks at subsidized cost.","Free soil, water, and plant disease testing clinic."]', '["Open to all farmers in the district."]', '["Aadhaar","Land Record"]', '[{"step":1,"title":"Visit District KVK Campus","desc":"Walk in to your district KVK or check training schedule on kvk.icar.gov.in."}]',
     'https://kvk.icar.gov.in', NULL, '["marginal","small","medium","large"]', '["krishi vigyan kendra (kvk) skill & frontline demos","education & skilling"]',
     'Certified Training & Seed Subsidies', 'ICAR Certified', 0, 999,
-    'Farmers in all 730+ districts across India', 'September 2026', 'https://agriwelfare.gov.in/en/Major', 1
+    'Farmers in all 730+ districts across India', 'September 2026', 'https://icar.org.in', 1
   );
 INSERT INTO scheme_documents (scheme_id, title, url, doc_type, source_name, year) VALUES (
-        'kvk', 'Krishi Vigyan Kendra (KVK) Skill & Frontline Demos Official Overview', 'https://agriwelfare.gov.in/en/Major', 'page', 'Indian Council of Agricultural Research (ICAR)', '2024'
+        'kvk', 'Krishi Vigyan Kendra (KVK) Skill & Frontline Demos Official Overview', 'https://icar.org.in', 'page', 'Indian Council of Agricultural Research (ICAR)', '2024'
       );
 INSERT INTO schemes (
     id, code, slug, name_en, name_hi, category_id, issuing_body, issuing_body_hi,
@@ -557,7 +557,7 @@ INSERT INTO schemes (
     'Tribal and marginal farmers with degraded or undulating land', 'September 2026', 'https://baif.org.in', 1
   );
 INSERT INTO scheme_documents (scheme_id, title, url, doc_type, source_name, year) VALUES (
-        'baif-wadi', 'BAIF Wadi Agro-Horti-Forestry Model Guidelines', 'https://baif.org.in/wadi-programme', 'page', 'BAIF Development Research Foundation', '2024'
+        'baif-wadi', 'BAIF Wadi Agro-Horti-Forestry Model Guidelines', 'https://baif.org.in/what-we-do/Agro-biodiversity-Conservation', 'page', 'BAIF Development Research Foundation', '2024'
       );
 INSERT INTO schemes (
     id, code, slug, name_en, name_hi, category_id, issuing_body, issuing_body_hi,
