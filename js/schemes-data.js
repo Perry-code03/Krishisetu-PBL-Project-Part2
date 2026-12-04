@@ -2507,18 +2507,18 @@ const SCHEMES_DATA = [
     "procedure": [
       {
         "step": 1,
-        "title": "Register on PMFME Portal",
-        "desc": "Visit pmfme.mofpi.gov.in → Sign up as Applicant."
+        "title": "Register on pmfme.mofpi.gov.in",
+        "desc": "Create an Individual or FPO/SHG applicant profile on pmfme.mofpi.gov.in and request free help from your District Resource Person (DRP)."
       },
       {
         "step": 2,
-        "title": "District Resource Person (DRP) Assistance",
-        "desc": "Free assigned DRP helps you prepare DPR and upload FSSAI papers."
+        "title": "Upload DPR & Machinery Quotations",
+        "desc": "Submit your project report for an ODOP food processing unit along with Udyam registration, FSSAI details, and bank preference."
       },
       {
         "step": 3,
-        "title": "Bank Credit & Subsidy Credit",
-        "desc": "Bank sanctions loan; MoFPI credits 35% subsidy into bank escrow account."
+        "title": "District Committee & Bank Subsidy Release",
+        "desc": "After District Level Committee recommendation and bank loan sanction, 35% credit-linked subsidy (up to ₹10 Lakh) is credited."
       }
     ],
     "applyUrl": "https://pmfme.mofpi.gov.in",
@@ -2555,18 +2555,18 @@ const SCHEMES_DATA = [
     "procedureHi": [
       {
         "step": 1,
-        "title": "पीएमएफएमई पोर्टल पर पंजीकरण",
-        "desc": "pmfme.mofpi.gov.in पर जाएं और व्यक्तिगत या एसएचजी श्रेणी में आवेदन करें।"
+        "title": "pmfme.mofpi.gov.in पर पंजीकरण",
+        "desc": "व्यक्तिगत या FPO/SHG आवेदक के रूप में पंजीकरण करें और डीपीआर हेतु जिला संसाधन व्यक्ति (DRP) की निःशुल्क मदद लें।"
       },
       {
         "step": 2,
-        "title": "जिला संसाधन व्यक्ति (DRP) सहायता",
-        "desc": "डीआरपी आपके खाद्य उत्पाद हेतु विस्तृत परियोजना रिपोर्ट (DPR) तैयार करने में निःशुल्क सहायता करता है।"
+        "title": "डीपीआर एवं मशीनरी कोटेशन अपलोड करें",
+        "desc": "ODOP खाद्य प्रसंस्करण इकाई के लिए परियोजना रिपोर्ट, उद्यम पंजीकरण और FSSAI विवरण ऑनलाइन जमा करें।"
       },
       {
         "step": 3,
-        "title": "बैंक ऋण एवं सब्सिडी रिलीज",
-        "desc": "बैंक ऋण स्वीकृत करता है और 35% सब्सिडी राशि बैंक में ऋण खाते में समायोजित की जाती है।"
+        "title": "समिति अनुशंसा व 35% अनुदान प्राप्ति",
+        "desc": "जिला समिति की मंजूरी और बैंक ऋण स्वीकृति के बाद 35% पूंजी अनुदान (₹10 लाख तक) खाते में आता है।"
       }
     ],
     "documentsHi": [
@@ -2619,18 +2619,18 @@ const SCHEMES_DATA = [
     "procedure": [
       {
         "step": 1,
-        "title": "Apply at Knowledge Partner Incubation Center",
-        "desc": "Submit application to RKVY incubation center (e.g., IARI Pusa, MANAGE, CCS HAU)."
+        "title": "Check State RKVY-RAFTAAR Calls",
+        "desc": "Visit rkvy.nic.in or your State Agriculture Department office to view open windows for farm assets or agri-startup incubation."
       },
       {
         "step": 2,
-        "title": "Two-Month Mentorship",
-        "desc": "Complete 2 months residential/virtual incubation program with ₹10,000/month stipend."
+        "title": "Submit Proposal via Block Office or R-ABI",
+        "desc": "Farmers apply through the Block Agriculture Office for infrastructure grants; startups apply via designated R-ABI incubators for up to ₹25 Lakh."
       },
       {
         "step": 3,
-        "title": "Grant Disbursement",
-        "desc": "Present to Seed Support Committee for milestone-based fund release."
+        "title": "Screening & Milestone Grant Disbursal",
+        "desc": "After technical committee evaluation, approved grants are released in milestone-linked tranches."
       }
     ],
     "applyUrl": "https://rkvy.da.gov.in",
@@ -2664,18 +2664,18 @@ const SCHEMES_DATA = [
     "procedureHi": [
       {
         "step": 1,
-        "title": "नॉलेज पार्टनर (KPH) का चयन",
-        "desc": "rkvy.da.gov.in पर अपने निकटतम कृषि इनक्यूबेशन सेंटर (जैसे पूसा कृषि, मानिज आदि) का चयन करें।"
+        "title": "राज्य RKVY-RAFTAAR आवेदन विंडो देखें",
+        "desc": "rkvy.nic.in या राज्य कृषि विभाग कार्यालय से खुले कृषि अवसंरचना व स्टार्टअप अनुदान अवसरों की जानकारी लें।"
       },
       {
         "step": 2,
-        "title": "ऑनलाइन आवेदन व पिच डेक",
-        "desc": "आवेदन फॉर्म भरें और अपनी कृषि तकनीक या समाधान का संक्षिप्त वीडियो व प्रेजेंटेशन अपलोड करें।"
+        "title": "प्रखंड कार्यालय या R-ABI में प्रस्ताव दें",
+        "desc": "किसान प्रखंड कृषि कार्यालय में तथा कृषि स्टार्टअप R-ABI इनक्यूबेटर के माध्यम से ₹25 लाख तक अनुदान हेतु आवेदन करें।"
       },
       {
         "step": 3,
-        "title": "चयन समिति के समक्ष प्रस्तुति",
-        "desc": "विशेषज्ञ जूरी के समक्ष साक्षात्कार दें। चयनित होने पर अनुदान राशि दो किस्तों में जारी होती है।"
+        "title": "तकनीकी जांच एवं चरणबद्ध अनुदान",
+        "desc": "चयन समिति की स्वीकृति के बाद परियोजना लक्ष्यों के अनुसार अनुदान किस्तों में जारी होता है।"
       }
     ],
     "documentsHi": [
@@ -2725,8 +2725,18 @@ const SCHEMES_DATA = [
     "procedure": [
       {
         "step": 1,
-        "title": "District Camp Enrollment",
-        "desc": "Visit block-level convergence camps organized fortnightly."
+        "title": "Verify District Notification at Block Office",
+        "desc": "Check with your Block Development or District Agriculture Office if your district is among the 100 designated aspirational PM-DDKY districts."
+      },
+      {
+        "step": 2,
+        "title": "Join Converged Village Saturation Plan",
+        "desc": "Attend Gram Sabha convergence meetings to link your farm with irrigation, storage, credit, and soil health support."
+      },
+      {
+        "step": 3,
+        "title": "Avail Prioritized Multi-Scheme Benefits",
+        "desc": "Receive coordinated access to KCC, PMKSY, and post-harvest infrastructure through the District Convergence Cell."
       }
     ],
     "applyUrl": "https://agriwelfare.gov.in",
@@ -2760,8 +2770,18 @@ const SCHEMES_DATA = [
     "procedureHi": [
       {
         "step": 1,
-        "title": "कृषि प्रसार अधिकारी से संपर्क",
-        "desc": "अपने ब्लॉक कृषि कार्यालय में जाएं और बुवाई सीजन से पहले बीज मिनीकिट वितरण में नाम दर्ज कराएं।"
+        "title": "प्रखंड कार्यालय से जिला चयन जांचें",
+        "desc": "अपने प्रखंड या जिला कृषि कार्यालय से पुष्टि करें कि आपका जिला 100 चयनित PM-DDKY जिलों में शामिल है या नहीं।"
+      },
+      {
+        "step": 2,
+        "title": "ग्राम सभा अभिसरण योजना से जुड़ें",
+        "desc": "सिंचाई, भंडारण, ऋण और मृदा स्वास्थ्य लाभों को एक साथ पाने हेतु ग्राम सभा बैठक में अपना विवरण दर्ज कराएं।"
+      },
+      {
+        "step": 3,
+        "title": "समन्वित बहु-योजना लाभ प्राप्त करें",
+        "desc": "जिला अभिसरण प्रकोष्ठ के माध्यम से केसीसी, सिंचाई और कटाई-उपरांत सुविधाओं का प्राथमिकता से लाभ लें।"
       }
     ],
     "documentsHi": [
@@ -2813,22 +2833,22 @@ const SCHEMES_DATA = [
       {
         "step": 1,
         "title": "Submit Demand in Gram Sabha",
-        "desc": "Submit individual work demand to Gram Rozgar Sahayak (GRS) or Sarpanch during Gram Sabha."
+        "desc": "Present your MGNREGA Job Card and land Khasra at the Gram Sabha / Gram Panchayat to propose a farm pond (Khet Talab) on your land."
       },
       {
         "step": 2,
-        "title": "Technical Sanction & Estimate",
-        "desc": "Junior Engineer (JE) visits farm, calculates dimensions, and prepares estimate."
+        "title": "Technical Estimate by Panchayat Engineer",
+        "desc": "The Block Engineer surveys the slope, prepares the technical estimate, and includes it in the annual Gram Panchayat Shelf of Projects."
       },
       {
         "step": 3,
-        "title": "Work Muster Roll Issuance",
-        "desc": "Muster roll issued. Farmer and family members work on their own land and receive weekly wages."
+        "title": "Work Order & Construction",
+        "desc": "Once Administrative Sanction is issued, excavation begins using local MGNREGA labour with zero cost to the farmer."
       },
       {
         "step": 4,
-        "title": "Material Payment",
-        "desc": "Lining/cement material payments credited directly via DBT to supplier and beneficiary."
+        "title": "Measurement & Wage Payment",
+        "desc": "After Junior Engineer measurement, wages are paid directly to workers and your farm gains permanent rainwater harvesting."
       }
     ],
     "applyUrl": "https://nrega.nic.in",
@@ -2859,23 +2879,23 @@ const SCHEMES_DATA = [
     "procedureHi": [
       {
         "step": 1,
-        "title": "ग्राम सभा में मांग प्रस्तुत करें",
-        "desc": "ग्राम सभा बैठक में ग्राम रोजगार सहायक (GRS) या सरपंच को कार्य की लिखित मांग दें।"
+        "title": "ग्राम सभा में खेत तालाब की मांग रखें",
+        "desc": "अपना मनरेगा जॉब कार्ड और भूमि खसरा लेकर ग्राम सभा में निजी भूमि पर खेत तालाब निर्माण का प्रस्ताव दें।"
       },
       {
         "step": 2,
-        "title": "तकनीकी स्वीकृति एवं प्राक्कलन",
-        "desc": "कनिष्ठ अभियंता (JE) खेत का निरीक्षण कर तालाब के आयाम मापता है और प्राक्कलन बनाता है।"
+        "title": "तकनीकी सर्वेक्षण एवं प्राक्कलन",
+        "desc": "प्रखंड अभियंता ढलान का सर्वे कर तकनीकी प्राक्कलन तैयार करते हैं और इसे वार्षिक कार्ययोजना में शामिल करते हैं।"
       },
       {
         "step": 3,
-        "title": "मस्टर रोल जारी होना",
-        "desc": "मस्टर रोल जारी होता है। किसान व उसके परिवार के सदस्य अपने खेत पर कार्य कर साप्ताहिक मजदूरी प्राप्त करते हैं।"
+        "title": "कार्य आदेश एवं खुदाई निर्माण",
+        "desc": "प्रशासनिक स्वीकृति के बाद मनरेगा श्रमिकों द्वारा बिना किसान खर्च के खेत तालाब की खुदाई शुरू होती है।"
       },
       {
         "step": 4,
-        "title": "सामग्री भुगतान",
-        "desc": "लाइनिंग/सीमेंट सामग्री का भुगतान डीबीटी के माध्यम से सीधे बैंक खाते में अंतरित होता है।"
+        "title": "मापी एवं स्थायी जल संचयन लाभ",
+        "desc": "इंजीनियर द्वारा मापी के बाद मजदूरी भुगतान होता है और आपके खेत को स्थायी वर्षा जल सिंचाई स्रोत मिलता है।"
       }
     ],
     "documentsHi": [
@@ -2925,18 +2945,18 @@ const SCHEMES_DATA = [
     "procedure": [
       {
         "step": 1,
-        "title": "Check Name in Awaas+ List",
-        "desc": "Check priority ranking on pmayg.nic.in or at Panchayat office."
+        "title": "Verify Name in Awaas+ / SECC List",
+        "desc": "Check your eligibility status in the Gram Panchayat Awaas+ priority list or on pmayg.nic.in with your registration number."
       },
       {
         "step": 2,
-        "title": "Geo-tagging of Kutcha House",
-        "desc": "Panchayat secretary clicks geo-tagged photo of existing kutcha house."
+        "title": "Geo-Tagged Site Verification",
+        "desc": "The Gram Rozgar Sevak verifies your existing kutcha dwelling and links your Aadhaar-seeded bank account and MGNREGA Job Card."
       },
       {
         "step": 3,
-        "title": "Instalment Release",
-        "desc": "Funds released in 3 instalments upon completion of foundation, lintel, and roof."
+        "title": "Receive ₹1.20L–₹1.30L in 3–4 Tranches",
+        "desc": "Upload geo-tagged photos at plinth, lintel, and roof stages to receive direct DBT instalments plus 90–95 days MGNREGA wage support."
       }
     ],
     "applyUrl": "https://pmayg.nic.in",
@@ -2971,18 +2991,18 @@ const SCHEMES_DATA = [
     "procedureHi": [
       {
         "step": 1,
-        "title": "आवास+ सूची में नाम जांचें",
-        "desc": "pmayg.nic.in या पंचायत कार्यालय में अपनी प्राथमिकता वरीयता सूची की जांच करें।"
+        "title": "आवास+ / SECC सूची में नाम जांचें",
+        "desc": "ग्राम पंचायत की आवास+ प्राथमिकता सूची या pmayg.nic.in पोर्टल पर अपनी पात्रता स्थिति की पुष्टि करें।"
       },
       {
         "step": 2,
-        "title": "कच्चे घर की जियो-टैगिंग",
-        "desc": "पंचायत सचिव मौजूदा कच्चे घर की जीपीएस-सक्षम फोटो खींचकर ऐप पर अपलोड करता है।"
+        "title": "जियो-टैग स्थल सत्यापन एवं बैंक लिंकिंग",
+        "desc": "ग्राम रोजगार सेवक कच्चे आवास का सत्यापन कर आपका आधार-लिंक बैंक खाता और जॉब कार्ड दर्ज करता है।"
       },
       {
         "step": 3,
-        "title": "किस्त राशि का अंतरण",
-        "desc": "नींव (प्लिंथ), लिंटेल और छत का स्तर पूरा होने पर तीन किस्तों में राशि सीधे बैंक खाते में आती है।"
+        "title": "3–4 किस्तों में ₹1.20–₹1.30 लाख सहायता",
+        "desc": "नींव, लिंटल और छत स्तर की जियो-टैग फोटो के आधार पर सीधे खाते में किस्तें व मनरेगा मजदूरी मिलती है।"
       }
     ],
     "documentsHi": [
@@ -3035,13 +3055,18 @@ const SCHEMES_DATA = [
     "procedure": [
       {
         "step": 1,
-        "title": "Contact Block Technology Manager",
-        "desc": "Visit Block Development Office and meet the ATMA Block Technology Manager (BTM)."
+        "title": "Register with Block Technology Manager (BTM)",
+        "desc": "Contact your Block Agriculture Office or Farmer Friend (Kisan Mitra) to enroll in ATMA training, field demonstrations, or exposure visits."
       },
       {
         "step": 2,
-        "title": "Select Training Course",
-        "desc": "Enroll in upcoming seasonal calendar for training, demonstration, or interstate exposure."
+        "title": "Join Farmer Interest Group (FIG)",
+        "desc": "Form or join a village-level FIG for shared demonstrations on new seed varieties, IPM, and climate-resilient crops."
+      },
+      {
+        "step": 3,
+        "title": "Attend Free Training & Exposure Tours",
+        "desc": "Participate in free residential/non-residential training and interstate agricultural university tours."
       }
     ],
     "applyUrl": "https://agriwelfare.gov.in",
@@ -3076,13 +3101,18 @@ const SCHEMES_DATA = [
     "procedureHi": [
       {
         "step": 1,
-        "title": "ब्लॉक टेक्नोलॉजी मैनेजर से संपर्क",
-        "desc": "प्रखंड विकास कार्यालय (BDO Office) जाएं और आत्मा ब्लॉक टेक्नोलॉजी मैनेजर (BTM) से मिलें।"
+        "title": "प्रखंड तकनीकी प्रबंधक (BTM) से जुड़ें",
+        "desc": "ATMA प्रशिक्षण, खेत प्रदर्शन या शैक्षणिक भ्रमण हेतु अपने प्रखंड कृषि कार्यालय या किसान मित्र से संपर्क करें।"
       },
       {
         "step": 2,
-        "title": "प्रशिक्षण पाठ्यक्रम का चयन",
-        "desc": "आगामी मौसमी कैलेंडर में प्रशिक्षण, प्रक्षेत्र प्रदर्शन या अध्ययन भ्रमण हेतु अपना नाम दर्ज कराएं।"
+        "title": "किसान हित समूह (FIG) में शामिल हों",
+        "desc": "उन्नत बीज, एकीकृत कीट प्रबंधन और जलवायु-अनुकूल खेती के प्रदर्शन हेतु गांव स्तरीय समूह से जुड़ें।"
+      },
+      {
+        "step": 3,
+        "title": "निःशुल्क प्रशिक्षण एवं कृषि भ्रमण",
+        "desc": "निःशुल्क प्रशिक्षण शिविरों और अंतर-राज्यीय कृषि विश्वविद्यालय भ्रमण कार्यक्रमों में भाग लें।"
       }
     ],
     "documentsHi": [
@@ -3131,8 +3161,18 @@ const SCHEMES_DATA = [
     "procedure": [
       {
         "step": 1,
-        "title": "Visit District KVK Campus",
-        "desc": "Walk in to your district KVK or check training schedule on kvk.icar.gov.in."
+        "title": "Locate Your District Krishi Vigyan Kendra",
+        "desc": "Use the KrishiSetu KVK/CSC Locator or visit kvk.icar.gov.in to find your district ICAR Krishi Vigyan Kendra."
+      },
+      {
+        "step": 2,
+        "title": "Visit for Soil Testing & Crop Advisory",
+        "desc": "Bring soil/plant samples or attend weekly Kisan Chaupal sessions for free scientist-led pest and nutrient diagnosis."
+      },
+      {
+        "step": 3,
+        "title": "Enroll in Vocational Skill Courses",
+        "desc": "Sign up for free 3–15 day hands-on courses in mushroom cultivation, nursery management, dairy, or beekeeping."
       }
     ],
     "applyUrl": "https://icar.org.in",
@@ -3161,8 +3201,18 @@ const SCHEMES_DATA = [
     "procedureHi": [
       {
         "step": 1,
-        "title": "जिला केवीके परिसर जाएं",
-        "desc": "अपने जिले के कृषि विज्ञान केंद्र जाएं या icar.org.in पर प्रशिक्षण कार्यक्रम देखें।"
+        "title": "अपने जिले का कृषि विज्ञान केंद्र (KVK) खोजें",
+        "desc": "कृषि सेतु के KVK लोकेटर या kvk.icar.gov.in पर अपने जिले के नजदीकी केवीके केंद्र का पता लगाएं।"
+      },
+      {
+        "step": 2,
+        "title": "मृदा जांच एवं वैज्ञानिक फसल सलाह लें",
+        "desc": "कीट व पोषक तत्व जांच हेतु मिट्टी/पौधे का नमूना लेकर आएं या साप्ताहिक किसान चौपाल में भाग लें।"
+      },
+      {
+        "step": 3,
+        "title": "निःशुल्क व्यावसायिक प्रशिक्षण में नामांकन",
+        "desc": "मशरूम उत्पादन, नर्सरी प्रबंधन, डेयरी या मधुमक्खी पालन के 3–15 दिवसीय व्यावहारिक कोर्स में शामिल हों।"
       }
     ],
     "documentsHi": [
@@ -3209,13 +3259,18 @@ const SCHEMES_DATA = [
     "procedure": [
       {
         "step": 1,
-        "title": "Join Village SHG",
-        "desc": "Connect with Village Organization (VO) or Cluster Level Federation (CLF)."
+        "title": "Join a Village Women SHG (DAY-NRLM)",
+        "desc": "Become an active member of a village-level Women Self Help Group under your State Rural Livelihoods Mission (SRLM)."
       },
       {
         "step": 2,
-        "title": "Micro-Credit Plan (MCP)",
-        "desc": "Prepare farm investment plan with help of Krishi Sakhi and receive loan."
+        "title": "Enroll as Mahila Kisan Under MKSP",
+        "desc": "Request your Village Organization (VO) and Block Mission Unit to register you in the Mahila Kisan Sashaktikaran Pariyojana cluster."
+      },
+      {
+        "step": 3,
+        "title": "Access Agro-Ecology Training & Custom Hiring",
+        "desc": "Receive free climate-smart farming training via Krishi Sakhis and low-interest SHG revolving funds / tool-bank access."
       }
     ],
     "applyUrl": "https://rural.gov.in",
@@ -3250,13 +3305,18 @@ const SCHEMES_DATA = [
     "procedureHi": [
       {
         "step": 1,
-        "title": "ग्राम एसएचजी से जुड़ें",
-        "desc": "अपने ग्राम संगठन (VO) या क्लस्टर लेवल फेडरेशन (CLF) से संपर्क कर एसएचजी में शामिल हों।"
+        "title": "गांव के महिला स्वयं सहायता समूह (SHG) से जुड़ें",
+        "desc": "राज्य ग्रामीण आजीविका मिशन (SRLM) के तहत अपने गांव के सक्रिय महिला स्वयं सहायता समूह की सदस्य बनें।"
       },
       {
         "step": 2,
-        "title": "सूक्ष्म ऋण योजना (MCP)",
-        "desc": "कृषि सखी की मदद से कृषि निवेश योजना तैयार करें और बैंक लिंकेज के माध्यम से ऋण प्राप्त करें।"
+        "title": "MKSP महिला किसान क्लस्टर में नामांकन",
+        "desc": "ग्राम संगठन (VO) और ब्लॉक मिशन इकाई के माध्यम से महिला किसान सशक्तिकरण परियोजना में पंजीकरण कराएं।"
+      },
+      {
+        "step": 3,
+        "title": "कृषि सखी प्रशिक्षण एवं उपकरण बैंक लाभ",
+        "desc": "कृषि सखियों से टिकाऊ खेती का प्रशिक्षण और समूह के माध्यम से कम ब्याज रिवॉल्विंग फंड प्राप्त करें।"
       }
     ],
     "documentsHi": [
@@ -3306,13 +3366,18 @@ const SCHEMES_DATA = [
     "procedure": [
       {
         "step": 1,
-        "title": "Connect with Sanyojak / e-Choupal",
-        "desc": "Visit your village ITC e-Choupal lead farmer (Sanyojak)."
+        "title": "Check District e-Choupal / ITC CSR Cluster",
+        "desc": "Visit your nearest ITC e-Choupal sanchalak or local partner NGO in participating districts to check active Sunehra Kal watershed clusters."
       },
       {
         "step": 2,
-        "title": "Enroll in Climate Smart Village Program",
-        "desc": "Register for free input advisory and demonstration package."
+        "title": "Participate in Water & Soil Conservation Drives",
+        "desc": "Join village Water User Groups for check-dam desilting, farm bunding, and zero-tillage wheat/soybean demonstrations."
+      },
+      {
+        "step": 3,
+        "title": "Access Crop Advisory & Market Linkage",
+        "desc": "Use e-Choupal digital kiosks and ITCMAARS app for weather alerts, soil advice, and direct procurement."
       }
     ],
     "applyUrl": "https://www.itcportal.com",
@@ -3341,13 +3406,18 @@ const SCHEMES_DATA = [
     "procedureHi": [
       {
         "step": 1,
-        "title": "संयोजक / ई-चौपाल से संपर्क",
-        "desc": "अपने गांव के आईटीसी ई-चौपाल लीड किसान (संयोजक) से संपर्क करें।"
+        "title": "जिला ई-चौपाल / सुनहरा कल क्लस्टर जांचें",
+        "desc": "सहभागी जिलों में नजदीकी ITC ई-चौपाल संचालक या सहयोगी एनजीओ से सक्रिय जलग्रहण क्लस्टर की जानकारी लें।"
       },
       {
         "step": 2,
-        "title": "क्लाइमेट स्मार्ट विलेज में नामांकन",
-        "desc": "निःशुल्क इनपुट सलाह और प्रदर्शन पैकेज हेतु अपना नाम दर्ज कराएं।"
+        "title": "जल एवं मृदा संरक्षण समूह से जुड़ें",
+        "desc": "चेक-डैम, मेड़बंदी और जीरो-टिलेज खेती के सामुदायिक प्रदर्शन कार्यक्रमों में भाग लें।"
+      },
+      {
+        "step": 3,
+        "title": "डिजिटल फसल सलाह व बाजार जुड़ाव",
+        "desc": "मौसम चेतावनी, मृदा सलाह और सीधी फसल बिक्री हेतु ई-चौपाल व ITCMAARS ऐप का उपयोग करें।"
       }
     ],
     "documentsHi": [
@@ -3394,13 +3464,18 @@ const SCHEMES_DATA = [
     "procedure": [
       {
         "step": 1,
-        "title": "Community Mobilization",
-        "desc": "Contact local CInI / Tata Trusts field team in your block."
+        "title": "Connect With Tata Trusts Associate NGO",
+        "desc": "Contact local Tata Trusts implementing organizations (such as CInI, Kalike, or Collectives for Integrated Livelihoods) in your block."
       },
       {
         "step": 2,
-        "title": "Family Livelihood Plan",
-        "desc": "Create a 3-year multi-cropping roadmap and receive technical and input support."
+        "title": "Enroll in High-Value Crop & Irrigation Pilot",
+        "desc": "Join a village farmer collective to receive package-of-practices support for trellis vegetables, orchards, or goatry."
+      },
+      {
+        "step": 3,
+        "title": "Scale Income via FPO Market Aggregation",
+        "desc": "Market graded produce through the Trusts-supported FPO to achieve ₹1 Lakh+ annual household income."
       }
     ],
     "applyUrl": "https://www.tatatrusts.org",
@@ -3430,13 +3505,18 @@ const SCHEMES_DATA = [
     "procedureHi": [
       {
         "step": 1,
-        "title": "सामुदायिक संपर्क",
-        "desc": "अपने ब्लॉक में स्थानीय सीआईएनआई (CInI) / टाटा ट्रस्ट्स फील्ड टीम से संपर्क करें।"
+        "title": "टाटा ट्रस्ट्स सहयोगी एनजीओ से संपर्क करें",
+        "desc": "अपने ब्लॉक में कार्यरत टाटा ट्रस्ट्स की सहयोगी संस्था (जैसे CInI या स्थानीय आजीविका संगठन) से संपर्क करें।"
       },
       {
         "step": 2,
-        "title": "पारिवारिक आजीविका योजना",
-        "desc": "3-वर्षीय बहु-फसली कार्ययोजना बनाएं और तकनीकी व इनपुट सहयोग प्राप्त करें।"
+        "title": "उच्च-मूल्य फसल व सिंचाई पायलट से जुड़ें",
+        "desc": "ट्रेलिस सब्जी खेती, बागवानी या बकरी पालन के उन्नत पैकेज हेतु ग्राम किसान समूह में शामिल हों।"
+      },
+      {
+        "step": 3,
+        "title": "एफपीओ के माध्यम से ₹1 लाख+ वार्षिक आय",
+        "desc": "ट्रस्ट समर्थित एफपीओ के जरिए ग्रेड की गई उपज बेचकर अपनी वार्षिक आय में वृद्धि करें।"
       }
     ],
     "documentsHi": [
@@ -3483,13 +3563,18 @@ const SCHEMES_DATA = [
     "procedure": [
       {
         "step": 1,
-        "title": "Contact BAIF Field Officer",
-        "desc": "BAIF field officer surveys degraded land parcel."
+        "title": "Enroll in BAIF / NABARD Tribal Wadi Cluster",
+        "desc": "Apply through your Gram Sabha or local BAIF Development Research Foundation field office in tribal blocks."
       },
       {
         "step": 2,
-        "title": "Plantation & 5-Year Maintenance",
-        "desc": "Establish pit digging, manure, plantation, and maintenance under technical supervision."
+        "title": "Prepare 1-Acre Orchard & Intercrop Plot",
+        "desc": "Dig pits and establish water-harvesting bunds on 0.5–1 acre with technical supervision from BAIF field staff."
+      },
+      {
+        "step": 3,
+        "title": "Receive Saplings, Drip & 5-Year Handholding",
+        "desc": "Receive grafted fruit saplings (mango/cashew/amla), intercrop seeds, and protective irrigation support for 4–5 years."
       }
     ],
     "applyUrl": "https://baif.org.in",
@@ -3524,13 +3609,18 @@ const SCHEMES_DATA = [
     "procedureHi": [
       {
         "step": 1,
-        "title": "बाइफ फील्ड अधिकारी से संपर्क",
-        "desc": "बाइफ फील्ड अधिकारी बंजर भूमि का सर्वेक्षण करता है।"
+        "title": "BAIF / नाबार्ड वाडी क्लस्टर में नामांकन",
+        "desc": "जनजातीय ब्लॉकों में ग्राम सभा या स्थानीय BAIF क्षेत्रीय कार्यालय के माध्यम से वाडी परियोजना में आवेदन करें।"
       },
       {
         "step": 2,
-        "title": "वृक्षारोपण व 5-वर्षीय रखरखाव",
-        "desc": "तकनीकी देखरेख में गड्ढा खुदाई, खाद डालना, पौधारोपण और 5 वर्षों तक नियमित देखभाल की जाती है।"
+        "title": "1-एकड़ बागवानी व जल संचयन तैयारी",
+        "desc": "BAIF कार्यकर्ताओं के मार्गदर्शन में 0.5–1 एकड़ भूमि पर गड्ढे व जल संरक्षण मेड़ तैयार करें।"
+      },
+      {
+        "step": 3,
+        "title": "पौधे, ड्रिप व 5-वर्षीय तकनीकी सहयोग",
+        "desc": "कलमी फलदार पौधे (आम/काजू/आंवला), अंतर-फसल बीज और 4–5 वर्ष तक सिंचाई सहायता प्राप्त करें।"
       }
     ],
     "documentsHi": [
@@ -3578,8 +3668,18 @@ const SCHEMES_DATA = [
     "procedure": [
       {
         "step": 1,
-        "title": "Call Toll-Free Number",
-        "desc": "Dial 1800-419-8800 between 9:30 AM and 6:00 PM for free voice consultation."
+        "title": "Contact Reliance Foundation Village Resource Team",
+        "desc": "Reach out to the Reliance Foundation Bharat India Jodo (BIJ) team in your block or call the toll-free helpline 1800-419-8800."
+      },
+      {
+        "step": 2,
+        "title": "Form Village Development Committee (VDC)",
+        "desc": "Participate in participatory watershed mapping to prioritize check-dams, farm ponds, and soil conservation."
+      },
+      {
+        "step": 3,
+        "title": "Receive Construction & Advisory Support",
+        "desc": "Co-implement water harvesting structures with community contribution and receive free audio-advisory calls."
       }
     ],
     "applyUrl": "https://www.reliancefoundation.org",
@@ -3609,8 +3709,18 @@ const SCHEMES_DATA = [
     "procedureHi": [
       {
         "step": 1,
-        "title": "टोल-फ्री नंबर पर कॉल करें",
-        "desc": "निःशुल्क परामर्श हेतु प्रातः 9:30 से सायं 6:00 बजे के बीच 1800-419-8800 डायल करें।"
+        "title": "रिलायंस फाउंडेशन क्षेत्रीय टीम / हेल्पलाइन से जुड़ें",
+        "desc": "अपने ब्लॉक की रिलायंस फाउंडेशन BIJ टीम से मिलें या टोल-फ्री हेल्पलाइन 1800-419-8800 पर कॉल करें।"
+      },
+      {
+        "step": 2,
+        "title": "ग्राम विकास समिति (VDC) में भाग लें",
+        "desc": "चेक-डैम, खेत तालाब और मृदा संरक्षण कार्यों के चयन हेतु सामुदायिक जलग्रहण मानचित्रण में शामिल हों।"
+      },
+      {
+        "step": 3,
+        "title": "निर्माण सहायता व निःशुल्क कृषि सलाह",
+        "desc": "सामुदायिक सहयोग से जल संरचनाओं का निर्माण करें और निःशुल्क वॉयस कृषि सलाह प्राप्त करें।"
       }
     ],
     "documentsHi": [
@@ -3657,8 +3767,18 @@ const SCHEMES_DATA = [
     "procedure": [
       {
         "step": 1,
-        "title": "Village Watershed Committee",
-        "desc": "Form Village Development Committee (VDC) with WOTR facilitators."
+        "title": "Register Village With WOTR Watershed Program",
+        "desc": "Coordinate through your Gram Panchayat to invite Watershed Organisation Trust (WOTR) for climate-resilient watershed planning."
+      },
+      {
+        "step": 2,
+        "title": "Install FarmWeather App & Soil Sensors",
+        "desc": "Download the FarmPrecise / FarmWeather app for localized micro-weather advisories and crop-specific irrigation alerts."
+      },
+      {
+        "step": 3,
+        "title": "Adopt Water Budgeting & Organic Practices",
+        "desc": "Join village water-budgeting committees to shift to drought-resilient crops and sustainable yields."
       }
     ],
     "applyUrl": "https://wotr.org",
@@ -3688,8 +3808,18 @@ const SCHEMES_DATA = [
     "procedureHi": [
       {
         "step": 1,
-        "title": "ग्राम वाटरशेड समिति",
-        "desc": "डब्लूओटीआर (WOTR) समन्वयकों की मदद से ग्राम विकास समिति (VDC) का गठन करें।"
+        "title": "WOTR जलग्रहण कार्यक्रम से गांव को जोड़ें",
+        "desc": "जलवायु-अनुकूल जलग्रहण योजना हेतु ग्राम पंचायत के माध्यम से WOTR टीम से समन्वय करें।"
+      },
+      {
+        "step": 2,
+        "title": "FarmPrecise ऐप एवं स्थानीय मौसम सलाह",
+        "desc": "स्थानीय मौसम पूर्वानुमान और फसल सिंचाई अलर्ट पाने के लिए FarmPrecise ऐप डाउनलोड करें।"
+      },
+      {
+        "step": 3,
+        "title": "जल बजट एवं टिकाऊ खेती अपनाएं",
+        "desc": "ग्राम जल-बजट समिति से जुड़कर सूखा-रोधी फसलें और जैविक कृषि पद्धतियां अपनाएं।"
       }
     ],
     "documentsHi": [
