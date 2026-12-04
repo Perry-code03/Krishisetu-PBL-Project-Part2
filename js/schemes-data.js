@@ -72,14 +72,14 @@ const SCHEMES_DATA = [
     "officialDocuments": [
       {
         "title": "PM-KISAN Revised Operational Guidelines",
-        "url": "https://pmkisan.gov.in/Documents/Revised_Operational_Guidelines_of_PM_KISAN_Scheme.pdf",
+        "url": "https://pmkisan.gov.in/Documents/RevisedPM-KISANOperationalGuidelines(English).pdf",
         "type": "pdf",
         "source": "Department of Agriculture & Farmers Welfare",
         "year": "2024"
       },
       {
         "title": "PM-KISAN Farmer Registration & e-KYC FAQ",
-        "url": "https://pmkisan.gov.in/Documents/FAQ_English.pdf",
+        "url": "https://pmkisan.gov.in/Documents/RevisedFAQ.pdf",
         "type": "pdf",
         "source": "Ministry of Agriculture & Farmers Welfare",
         "year": "2025"
@@ -152,7 +152,7 @@ const SCHEMES_DATA = [
     "badge": "Old Age Security",
     "lastVerified": "September 2026",
     "officialUrl": "https://maandhan.in",
-    "sourceUrl": "https://agriwelfare.gov.in/en/Major",
+    "sourceUrl": "https://maandhan.in",
     "minLand": 0.1,
     "maxLand": 2,
     "farmerTypes": [
@@ -202,9 +202,16 @@ const SCHEMES_DATA = [
     "officialDocuments": [
       {
         "title": "PM-KMY Salient Features & Pension Structure",
-        "url": "https://pmkisan.gov.in/Documents/PM-KMY%20Salient%20Features.pdf",
+        "url": "https://pmkisan.gov.in/Documents/PM-KMY%20-%20Salient%20Features.pdf",
         "type": "pdf",
         "source": "Ministry of Agriculture & Farmers Welfare / LIC",
+        "year": "2024"
+      },
+      {
+        "title": "PM-KMY Operational Guidelines",
+        "url": "https://pmkisan.gov.in/Documents/PM-KMY%20-%20Operational%20Guidelines.pdf",
+        "type": "pdf",
+        "source": "Ministry of Agriculture & Farmers Welfare",
         "year": "2024"
       }
     ],
