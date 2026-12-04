@@ -49,28 +49,23 @@ const SCHEMES_DATA = [
     "procedure": [
       {
         "step": 1,
-        "title": "Land Record & e-KYC Verification",
-        "desc": "Ensure your land records are digitized in your state Bhulekh portal and your mobile number is linked with Aadhaar."
+        "title": "Verify Land Records & Aadhaar Linkage",
+        "desc": "Check that your cultivable land is updated on your state Bhulekh portal and your mobile number is linked with Aadhaar."
       },
       {
         "step": 2,
-        "title": "Self Registration",
-        "desc": "Navigate to pmkisan.gov.in → Click on 'Farmers Corner' → 'New Farmer Registration'. Select Rural or Urban farmer."
+        "title": "Submit New Farmer Registration",
+        "desc": "Open pmkisan.gov.in, go to Farmers Corner, and fill out the New Farmer Registration form (or apply through a local CSC centre)."
       },
       {
         "step": 3,
-        "title": "Enter Details & Land Details",
-        "desc": "Input Aadhaar number, state, district, sub-district, village, and survey/Khasra/Khata numbers accurately."
+        "title": "Complete Mandatory e-KYC",
+        "desc": "Verify your identity using Aadhaar OTP on the portal, or complete biometric e-KYC at your nearest Common Service Centre (CSC)."
       },
       {
         "step": 4,
-        "title": "e-KYC Completion",
-        "desc": "Complete mandatory OTP-based e-KYC on the portal or biometric e-KYC at your nearest Common Service Centre (CSC)."
-      },
-      {
-        "step": 5,
-        "title": "State Approval & First Instalment",
-        "desc": "State Nodal Officer verifies land eligibility. Track real-time status under 'Know Your Status' on the portal."
+        "title": "State Nodal Verification & Disbursal",
+        "desc": "The State Nodal Officer verifies your land records, after which ₹2,000 instalments are credited directly via DBT every four months."
       }
     ],
     "applyUrl": "https://pmkisan.gov.in",
@@ -117,28 +112,23 @@ const SCHEMES_DATA = [
     "procedureHi": [
       {
         "step": 1,
-        "title": "भूमि अभिलेख एवं ई-केवाईसी सत्यापन",
-        "desc": "सुनिश्चित करें कि आपके भूमि अभिलेख राज्य भूलेख पोर्टल पर दर्ज हैं और मोबाइल नंबर आधार से लिंक है।"
+        "title": "भूमि अभिलेख और आधार लिंक जांचें",
+        "desc": "सुनिश्चित करें कि आपकी कृषि भूमि राज्य भूलेख पोर्टल पर दर्ज है और आपका मोबाइल नंबर आधार से जुड़ा है।"
       },
       {
         "step": 2,
-        "title": "स्व-पंजीकरण",
-        "desc": "pmkisan.gov.in पर जाएं → 'Farmers Corner' → 'New Farmer Registration' पर क्लिक करें। ग्रामीण या शहरी किसान चुनें।"
+        "title": "नया किसान पंजीकरण जमा करें",
+        "desc": "pmkisan.gov.in के फार्मर्स कॉर्नर पर जाकर नया किसान पंजीकरण फॉर्म भरें या नजदीकी सीएससी (CSC) केंद्र से आवेदन करें।"
       },
       {
         "step": 3,
-        "title": "विवरण एवं भूमि विवरण दर्ज करें",
-        "desc": "आधार संख्या, राज्य, जिला, उप-जिला, गांव और खसरा/खाता संख्या सावधानीपूर्वक दर्ज करें।"
+        "title": "अनिवार्य ई-केवाईसी पूरा करें",
+        "desc": "पोर्टल पर आधार ओटीपी द्वारा ई-केवाईसी करें अथवा सीएससी केंद्र पर बायोमेट्रिक सत्यापन करवाएं।"
       },
       {
         "step": 4,
-        "title": "ई-केवाईसी पूर्ण करें",
-        "desc": "पोर्टल पर ओटीपी-आधारित ई-केवाईसी या नजदीकी सीएससी (CSC) केंद्र पर बायोमेट्रिक ई-केवाईसी पूरा करें।"
-      },
-      {
-        "step": 5,
-        "title": "राज्य अनुमोदन एवं प्रथम किस्त",
-        "desc": "राज्य नोडल अधिकारी पात्रता सत्यापित करता है। पोर्टल पर 'Know Your Status' से स्थिति ट्रैक करें।"
+        "title": "राज्य सत्यापन एवं किस्त प्राप्ति",
+        "desc": "राज्य नोडल अधिकारी द्वारा भूमि सत्यापन के बाद प्रति चार माह में ₹2,000 की किस्त सीधे बैंक खाते में आती है।"
       }
     ],
     "documentsHi": [
@@ -189,23 +179,23 @@ const SCHEMES_DATA = [
     "procedure": [
       {
         "step": 1,
-        "title": "Locate Nearest CSC",
-        "desc": "Visit your village Village Level Entrepreneur (VLE) at the CSC or visit maandhan.in."
+        "title": "Confirm Age & PM-KISAN Eligibility",
+        "desc": "Verify that you are a small or marginal farmer aged 18–40 years with up to 2 hectares of cultivable land."
       },
       {
         "step": 2,
-        "title": "Enrollment & Age Calculation",
-        "desc": "Provide Aadhaar and bank details. Monthly contribution auto-debit (₹55 - ₹200) is calculated based on current age."
+        "title": "Visit CSC Centre or Self-Enroll",
+        "desc": "Visit your nearest Common Service Centre (CSC) with Aadhaar and bank passbook, or enroll online via maandhan.in."
       },
       {
         "step": 3,
-        "title": "Auto-Debit Consent",
-        "desc": "Sign the mandate form authorizing monthly deduction directly from savings bank or PM-KISAN credit."
+        "title": "Enable Auto-Debit Contribution",
+        "desc": "Sign the auto-debit mandate for your monthly ₹55–₹200 contribution; the Central Government contributes an equal matching amount."
       },
       {
         "step": 4,
-        "title": "Kisan Pension Card Generation",
-        "desc": "Receive unique Kisan Pension Account Number (KPAN) and physical laminated card."
+        "title": "Receive Pension Card & Monthly Benefit",
+        "desc": "Collect your Kisan Pension Account Number and receive ₹3,000 per month from age 60 onwards."
       }
     ],
     "applyUrl": "https://maandhan.in",
@@ -243,23 +233,23 @@ const SCHEMES_DATA = [
     "procedureHi": [
       {
         "step": 1,
-        "title": "नजदीकी सीएससी केंद्र जाएं",
-        "desc": "अपने गांव के कॉमन सर्विस सेंटर (CSC) पर जाएं या maandhan.in पोर्टल पर जाएं।"
+        "title": "आयु एवं भूमि पात्रता की पुष्टि करें",
+        "desc": "सुनिश्चित करें कि आपकी आयु 18 से 40 वर्ष के बीच है और आपके पास 2 हेक्टेयर तक कृषि योग्य भूमि है।"
       },
       {
         "step": 2,
-        "title": "नामांकन एवं आयु गणना",
-        "desc": "आधार व बैंक खाता विवरण प्रस्तुत करें। आयु के आधार पर मासिक अंशदान (₹55 - ₹200) निर्धारित होगा।"
+        "title": "सीएससी केंद्र या पोर्टल पर नामांकन",
+        "desc": "आधार कार्ड और बैंक पासबुक लेकर नजदीकी सीएससी केंद्र जाएं या maandhan.in पर ऑनलाइन पंजीकरण करें।"
       },
       {
         "step": 3,
-        "title": "ऑटो-डेबिट सहमति",
-        "desc": "बचत खाते या पीएम-किसान खाते से मासिक कटौती हेतु ऑटो-डेबिट मैंडेट फॉर्म पर हस्ताक्षर करें।"
+        "title": "ऑटो-डेबिट अंशदान सेट करें",
+        "desc": "आयु के अनुसार ₹55–₹200 मासिक अंशदान हेतु ऑटो-डेबिट सहमति दें; केंद्र सरकार बराबर राशि जमा करेगी।"
       },
       {
         "step": 4,
-        "title": "किसान पेंशन कार्ड प्राप्त करें",
-        "desc": "विशिष्ट किसान पेंशन खाता संख्या (KPAN) और लेमिनेटेड पेंशन कार्ड प्राप्त करें।"
+        "title": "पेंशन कार्ड एवं ₹3,000 मासिक पेंशन",
+        "desc": "अपना किसान पेंशन खाता नंबर प्राप्त करें और 60 वर्ष की आयु के बाद ₹3,000 प्रति माह पेंशन पाएं।"
       }
     ],
     "documentsHi": [
@@ -311,28 +301,23 @@ const SCHEMES_DATA = [
     "procedure": [
       {
         "step": 1,
-        "title": "Check Crop Cut-Off Date",
-        "desc": "Check deadline on pmfby.gov.in for your state and crop (usually July 31 for Kharif, Dec 31 for Rabi)."
+        "title": "Enroll Before Seasonal Cut-Off",
+        "desc": "Apply before the Kharif (usually 31 July) or Rabi (31 December) deadline via your bank branch, CSC, or pmfby.gov.in."
       },
       {
         "step": 2,
-        "title": "Online Application or Bank/CSC",
-        "desc": "Visit pmfby.gov.in → 'Farmer Corner' → 'Guest Farmer' or visit your loan branch/CSC."
+        "title": "Submit Crop & Land Sowing Details",
+        "desc": "Provide Khasra/Khatauni land records, sowing certificate from the Patwari, and Aadhaar-linked bank details."
       },
       {
         "step": 3,
-        "title": "Upload Sowing Certificate",
-        "desc": "Enter crop name, acreage, and upload clear photo of Sowing Certificate and Land document."
+        "title": "Pay Subsidized Farmer Premium",
+        "desc": "Pay only 2% for Kharif, 1.5% for Rabi, or 5% for horticultural crops; the remaining premium is paid by Central and State Governments."
       },
       {
         "step": 4,
-        "title": "Pay Farmer Share of Premium",
-        "desc": "Pay nominal 1.5% or 2% premium online or at counter. Keep policy acknowledgement number."
-      },
-      {
-        "step": 5,
-        "title": "Claim Reporting within 72 Hours",
-        "desc": "In case of crop loss, report immediately within 72 hours via Crop Insurance App or toll-free 14447."
+        "title": "Report Crop Loss Within 72 Hours",
+        "desc": "In case of hailstorm, flood, or unseasonal rain, report the damage within 72 hours via the Krishi Rakshak helpline (14447) or Crop Insurance App."
       }
     ],
     "applyUrl": "https://pmfby.gov.in",
@@ -370,28 +355,23 @@ const SCHEMES_DATA = [
     "procedureHi": [
       {
         "step": 1,
-        "title": "कट-ऑफ तिथि जांचें",
-        "desc": "pmfby.gov.in पर अपने राज्य और फसल हेतु अंतिम तिथि देखें (खरीफ: 31 जुलाई, रबी: 31 दिसंबर)।"
+        "title": "अंतिम तिथि से पहले नामांकन करें",
+        "desc": "खरीफ (31 जुलाई) या रबी (31 दिसंबर) की अंतिम तिथि से पहले बैंक शाखा, सीएससी या pmfby.gov.in पर आवेदन करें।"
       },
       {
         "step": 2,
-        "title": "ऑनलाइन या बैंक/सीएससी आवेदन",
-        "desc": "pmfby.gov.in पर 'Farmer Corner' से या नजदीकी बैंक शाखा/सीएससी से आवेदन करें।"
+        "title": "फसल बुवाई व भूमि विवरण दें",
+        "desc": "खसरा/खतौनी, पटवारी द्वारा बुवाई प्रमाणपत्र और आधार-लिंक बैंक पासबुक जमा करें।"
       },
       {
         "step": 3,
-        "title": "बुवाई प्रमाण पत्र अपलोड करें",
-        "desc": "फसल का नाम, रकबा भरें और पटवारी द्वारा जारी बुवाई प्रमाण पत्र व भूमि दस्तावेज अपलोड करें।"
+        "title": "रियायती किसान प्रीमियम जमा करें",
+        "desc": "खरीफ हेतु 2%, रबी हेतु 1.5% या बागवानी हेतु 5% प्रीमियम दें; शेष राशि केंद्र व राज्य सरकार वहन करती है।"
       },
       {
         "step": 4,
-        "title": "किसान अंशदान का भुगतान करें",
-        "desc": "नाममात्र प्रीमियम का ऑनलाइन या काउंटर पर भुगतान करें और पावती संख्या सुरक्षित रखें।"
-      },
-      {
-        "step": 5,
-        "title": "72 घंटे के भीतर नुकसान रिपोर्टिंग",
-        "desc": "फसल क्षति होने पर क्रॉप इंश्योरेंस ऐप या टोल-फ्री नंबर 14447 पर 72 घंटे के भीतर रिपोर्ट करें।"
+        "title": "72 घंटे में फसल क्षति की सूचना दें",
+        "desc": "ओलावृष्टि, बाढ़ या बेमौसम बारिश से नुकसान होने पर 72 घंटे के भीतर हेल्पलाइन 14447 या क्रॉप इंश्योरेंस ऐप पर सूचित करें।"
       }
     ],
     "documentsHi": [
@@ -443,18 +423,18 @@ const SCHEMES_DATA = [
     "procedure": [
       {
         "step": 1,
-        "title": "Verify Weather Grid",
-        "desc": "Check if your Gram Panchayat is notified under an Automatic Weather Station (AWS)."
+        "title": "Check District Weather Coverage",
+        "desc": "Confirm at your bank or CSC that your crop and tehsil are notified under RWBCIS for temperature, rainfall, or humidity triggers."
       },
       {
         "step": 2,
-        "title": "Register on PMFBY Portal",
-        "desc": "Select RWBCIS under Scheme selection and input orchard area in hectares."
+        "title": "Pay Standard Farmer Premium",
+        "desc": "Submit land and sowing proof at pmfby.gov.in or your KCC bank branch and pay the fixed 1.5%–5% farmer premium share."
       },
       {
         "step": 3,
-        "title": "Automated Claim Processing",
-        "desc": "If temperature/rainfall breaches trigger index, claim is directly credited to bank account."
+        "title": "Automatic Weather-Trigger Payout",
+        "desc": "When local AWS weather station readings breach notified thresholds, claims are calculated and credited directly without individual field surveys."
       }
     ],
     "applyUrl": "https://pmfby.gov.in",
@@ -489,18 +469,18 @@ const SCHEMES_DATA = [
     "procedureHi": [
       {
         "step": 1,
-        "title": "मौसम ग्रिड सत्यापित करें",
-        "desc": "जांचें कि आपकी ग्राम पंचायत स्वचालित मौसम स्टेशन (AWS) के तहत अधिसूचित है या नहीं।"
+        "title": "जिले की मौसम अधिसूचना जांचें",
+        "desc": "अपने बैंक या सीएससी से पुष्टि करें कि आपकी तहसील व फसल तापमान, वर्षा या आर्द्रता आधारित RWBCIS में शामिल है।"
       },
       {
         "step": 2,
-        "title": "पीएमएफबीवाई पोर्टल पर पंजीकरण",
-        "desc": "योजना चयन में RWBCIS चुनें और हेक्टेयर में बगीचे/फसल का क्षेत्रफल दर्ज करें।"
+        "title": "निर्धारित किसान प्रीमियम जमा करें",
+        "desc": "pmfby.gov.in या केसीसी बैंक शाखा में भूमि व बुवाई प्रमाण देकर 1.5%–5% प्रीमियम का भुगतान करें।"
       },
       {
         "step": 3,
-        "title": "स्वचालित क्लेम प्रसंस्करण",
-        "desc": "तापमान या वर्षा का सूचकांक सीमा पार करने पर क्लेम सीधे बैंक खाते में जमा हो जाता है।"
+        "title": "स्वचालित मौसम-आधारित मुआवजा",
+        "desc": "स्थानीय मौसम केंद्र के आंकड़े निर्धारित सीमा पार करने पर बिना व्यक्तिगत सर्वे के सीधे खाते में दावा राशि आती है।"
       }
     ],
     "documentsHi": [
@@ -555,23 +535,23 @@ const SCHEMES_DATA = [
     "procedure": [
       {
         "step": 1,
-        "title": "Download 1-Page KCC Form",
-        "desc": "Download standard simplified 1-page form from pmkisan.gov.in or nabard.org."
+        "title": "Submit KCC Application Online or at Bank",
+        "desc": "Apply digitally on jansamarth.in or submit the KCC form at your nearest Commercial Bank, RRB, or Cooperative Bank branch."
       },
       {
         "step": 2,
-        "title": "Submit to Bank Branch",
-        "desc": "Submit along with land record and Aadhaar copy to your local Rural, Cooperative, or Commercial Bank."
+        "title": "Provide Land & Identity KYC",
+        "desc": "Attach Aadhaar, PAN, passport photos, and certified Khasra/Khatauni or tenancy proof for Scale of Finance assessment."
       },
       {
         "step": 3,
-        "title": "14-Day Service Guarantee",
-        "desc": "Banks are mandated by RBI to process and sanction KCC within 14 days of complete application."
+        "title": "Limit Sanction & RuPay Card Issue",
+        "desc": "After verification, the bank sanctions a 5-year revolving credit limit (collateral-free up to ₹2 Lakh) and issues a RuPay KCC debit card."
       },
       {
         "step": 4,
-        "title": "Receive RuPay KCC ATM Card",
-        "desc": "Use the RuPay card to withdraw money from any ATM or make digital payments for agri-inputs."
+        "title": "Repay Within 12 Months for 4% Rate",
+        "desc": "Clear your crop loan within one year to receive the 3% Prompt Repayment Incentive, lowering effective interest to 4% p.a."
       }
     ],
     "applyUrl": "https://www.nabard.org",
@@ -610,23 +590,23 @@ const SCHEMES_DATA = [
     "procedureHi": [
       {
         "step": 1,
-        "title": "सरल 1-पेज फॉर्म डाउनलोड करें",
-        "desc": "pmkisan.gov.in या nabard.org से मानक सरलीकृत केसीसी फॉर्म डाउनलोड करें।"
+        "title": "जनसमर्थ या बैंक शाखा में आवेदन",
+        "desc": "jansamarth.in पर ऑनलाइन आवेदन करें अथवा नजदीकी वाणिज्यिक, ग्रामीण या सहकारी बैंक में केसीसी फॉर्म जमा करें।"
       },
       {
         "step": 2,
-        "title": "बैंक शाखा में जमा करें",
-        "desc": "भूमि अभिलेख और आधार प्रति के साथ अपनी स्थानीय ग्रामीण, सहकारी या वाणिज्यिक बैंक शाखा में जमा करें।"
+        "title": "भूमि एवं पहचान दस्तावेज़ दें",
+        "desc": "ऋण सीमा निर्धारण हेतु आधार, पैन, फोटो और खसरा/खतौनी या बटाईदार प्रमाण संलग्न करें।"
       },
       {
         "step": 3,
-        "title": "14-दिवसीय सेवा गारंटी",
-        "desc": "आरबीआई के निर्देशानुसार बैंकों को पूर्ण आवेदन प्राप्ति के 14 दिनों के भीतर केसीसी स्वीकृत करना अनिवार्य है।"
+        "title": "ऋण स्वीकृति व रुपे कार्ड प्राप्ति",
+        "desc": "सत्यापन के बाद बैंक 5-वर्षीय परिक्रामी सीमा (₹2 लाख तक बिना गारंटी) स्वीकृत कर रुपे केसीसी कार्ड देता है।"
       },
       {
         "step": 4,
-        "title": "RuPay KCC कार्ड प्राप्त करें",
-        "desc": "एटीएम से नकद निकासी या खाद-बीज खरीदने के लिए RuPay किसान कार्ड का उपयोग करें।"
+        "title": "4% ब्याज हेतु 12 माह में भुगतान",
+        "desc": "एक वर्ष के भीतर समय पर भुगतान कर 3% प्रोत्साहन छूट पाएं और प्रभावी ब्याज दर मात्र 4% रखें।"
       }
     ],
     "documentsHi": [
@@ -677,8 +657,18 @@ const SCHEMES_DATA = [
     "procedure": [
       {
         "step": 1,
-        "title": "Automatic Application",
-        "desc": "Applied automatically by your bank branch when you repay your KCC loan on or before due date."
+        "title": "Avail Short-Term KCC Crop Loan",
+        "desc": "Draw short-term crop or allied credit up to ₹3 Lakh from a participating bank or computerized PACS at the capped 7% base rate."
+      },
+      {
+        "step": 2,
+        "title": "Repay on Time for 3% Incentive",
+        "desc": "Repay principal and interest within 12 months of disbursement to automatically receive the 3% Prompt Repayment Incentive (4% effective cost)."
+      },
+      {
+        "step": 3,
+        "title": "Use Post-Harvest e-NWR Extension",
+        "desc": "If holding produce in a WDRA warehouse to avoid distress sale, avail extended 7% subvention for up to 6 months against your e-NWR."
       }
     ],
     "applyUrl": "https://agriwelfare.gov.in",
@@ -711,8 +701,18 @@ const SCHEMES_DATA = [
     "procedureHi": [
       {
         "step": 1,
-        "title": "स्वचालित आवेदन",
-        "desc": "जब आप देय तिथि पर या उससे पहले अपना केसीसी ऋण चुकाते हैं, तो बैंक शाखा द्वारा स्वतः लागू किया जाता है।"
+        "title": "अल्पकालिक केसीसी फसल ऋण लें",
+        "desc": "सहभागी बैंक या कम्प्यूटरीकृत पैक्स से 7% आधार ब्याज दर पर ₹3 लाख तक अल्पकालिक कृषि ऋण प्राप्त करें।"
+      },
+      {
+        "step": 2,
+        "title": "3% छूट हेतु समय पर भुगतान करें",
+        "desc": "वितरण से 12 माह के भीतर मूलधन व ब्याज चुकाकर स्वतः 3% प्रोत्साहन छूट (प्रभावी 4% ब्याज) प्राप्त करें।"
+      },
+      {
+        "step": 3,
+        "title": "कटाई-उपरांत e-NWR विस्तार लाभ",
+        "desc": "WDRA गोदाम में अनाज रखने पर औने-पौने दाम से बचने हेतु e-NWR पर 6 माह तक अतिरिक्त ब्याज छूट का लाभ लें।"
       }
     ],
     "documentsHi": [
