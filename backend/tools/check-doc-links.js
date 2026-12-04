@@ -8,6 +8,7 @@
 
 const fs = require('fs');
 const path = require('path');
+const { execFile } = require('child_process');
 
 const root = path.resolve(__dirname, '..', '..');
 
@@ -52,6 +53,78 @@ async function readFirst2KB(response) {
   return buf.slice(0, 2048).toString('utf8');
 }
 
+function classifyResponse(url, status, contentType, snippet) {
+  const snippetLower = (snippet || '').toLowerCase();
+  const ct = (contentType || '').toLowerCase();
+
+  if ([404, 410, 500, 502, 503].includes(status)) {
+    return { state: 'BROKEN', status, contentType: ct, reason: `HTTP ${status}` };
+  }
+  if (status === 403 || status === 429) {
+    return { state: 'WARN', status, contentType: ct, reason: `HTTP ${status} (WAF/bot-block)` };
+  }
+  if (status >= 400) {
+    return { state: 'BROKEN', status, contentType: ct, reason: `HTTP ${status}` };
+  }
+
+  const isPdfUrl = /\.pdf(\?|#|$)/i.test(url);
+  if (isPdfUrl && ct.includes('text/html')) {
+    return { state: 'BROKEN', status, contentType: ct, reason: 'Soft-404: .pdf returned text/html' };
+  }
+
+  if (
+    ct.includes('text/html') &&
+    (snippetLower.includes('404 - file or directory not found') ||
+      snippetLower.includes('page not found') ||
+      snippetLower.includes('resource cannot be found') ||
+      snippetLower.includes('the resource you are looking for has been removed'))
+  ) {
+    return { state: 'BROKEN', status, contentType: ct, reason: 'Soft-404 HTML error body' };
+  }
+
+  return { state: 'OK', status, contentType: ct, reason: isPdfUrl ? 'PDF OK' : 'OK' };
+}
+
+function checkWithCurlSchannel(url) {
+  return new Promise((resolve) => {
+    const args = [
+      '-s', '-L', '--max-time', '15',
+      '-A', BROWSER_HEADERS['User-Agent'],
+      '-r', '0-2048',
+      '-D', '-',
+      url
+    ];
+    execFile('curl.exe', args, { encoding: 'utf8', maxBuffer: 1024 * 1024 }, (err, stdout) => {
+      if (err && !stdout) {
+        return resolve({ state: 'BROKEN', status: 0, contentType: '', reason: `curl fallback failed: ${err.message}` });
+      }
+      const raw = stdout || '';
+      const headerBlocks = raw.split(/\r?\n\r?\n/);
+      let lastHeaderBlock = '';
+      let bodyStartIdx = 0;
+      let pos = 0;
+      for (const block of headerBlocks) {
+        if (/^HTTP\/\d/i.test(block.trim())) {
+          lastHeaderBlock = block;
+          pos += block.length + 4;
+          bodyStartIdx = pos;
+        } else {
+          break;
+        }
+      }
+      const statusMatch = lastHeaderBlock.match(/^HTTP\/[\d.]+\s+(\d{3})/im);
+      const status = statusMatch ? parseInt(statusMatch[1], 10) : 0;
+      const ctMatch = lastHeaderBlock.match(/^content-type:\s*([^\r\n;]+)/im);
+      const contentType = ctMatch ? ctMatch[1].trim() : '';
+      const snippet = raw.slice(bodyStartIdx, bodyStartIdx + 2048);
+      if (!status) {
+        return resolve({ state: 'BROKEN', status: 0, contentType: '', reason: 'curl fallback: no HTTP status' });
+      }
+      resolve(classifyResponse(url, status, contentType, snippet));
+    });
+  });
+}
+
 async function checkSingleUrl(url, attempt = 1, useRange = true) {
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), 15000);
@@ -76,38 +149,20 @@ async function checkSingleUrl(url, attempt = 1, useRange = true) {
     const status = res.status;
     const contentType = (res.headers.get('content-type') || '').toLowerCase();
     const snippet = await readFirst2KB(res);
-    const snippetLower = snippet.toLowerCase();
-
-    if ([404, 410, 500, 502, 503].includes(status)) {
-      return { state: 'BROKEN', status, contentType, reason: `HTTP ${status}` };
-    }
-    if (status === 403 || status === 429) {
-      return { state: 'WARN', status, contentType, reason: `HTTP ${status} (WAF/bot-block)` };
-    }
-    if (status >= 400) {
-      return { state: 'BROKEN', status, contentType, reason: `HTTP ${status}` };
-    }
-
-    const isPdfUrl = /\.pdf(\?|#|$)/i.test(url);
-    if (isPdfUrl && contentType.includes('text/html')) {
-      return { state: 'BROKEN', status, contentType, reason: 'Soft-404: .pdf returned text/html' };
-    }
-
-    if (
-      contentType.includes('text/html') &&
-      (snippetLower.includes('404 - file or directory not found') ||
-        snippetLower.includes('page not found') ||
-        snippetLower.includes('resource cannot be found') ||
-        snippetLower.includes('the resource you are looking for has been removed'))
-    ) {
-      return { state: 'BROKEN', status, contentType, reason: 'Soft-404 HTML error body' };
-    }
-
-    return { state: 'OK', status, contentType, reason: isPdfUrl ? 'PDF OK' : 'OK' };
+    return classifyResponse(url, status, contentType, snippet);
   } catch (err) {
     clearTimeout(timer);
     if (attempt === 1 && (err.name === 'AbortError' || String(err.code || '').includes('TIMEOUT'))) {
       return checkSingleUrl(url, 2);
+    }
+    const causeCode = err.cause?.code || '';
+    if (
+      process.platform === 'win32' &&
+      (causeCode === 'UNABLE_TO_VERIFY_LEAF_SIGNATURE' ||
+        causeCode === 'UNABLE_TO_GET_ISSUER_CERT_LOCALLY' ||
+        causeCode === 'UNABLE_TO_GET_ISSUER_CERT')
+    ) {
+      return checkWithCurlSchannel(url);
     }
     const msg = err.cause ? `${err.message} (${err.cause.code || err.cause.message})` : err.message;
     return { state: 'BROKEN', status: 0, contentType: '', reason: msg };
