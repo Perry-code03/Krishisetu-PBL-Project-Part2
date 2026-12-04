@@ -2171,7 +2171,7 @@ const SCHEMES_DATA = [
     "badge": "Poultry & Goat Breeding",
     "lastVerified": "September 2026",
     "officialUrl": "https://udyamimitra.in",
-    "sourceUrl": "https://agriwelfare.gov.in/en/Major",
+    "sourceUrl": "https://nlm.udyamimitra.in",
     "minLand": 0,
     "maxLand": 999,
     "farmerTypes": [
@@ -2280,7 +2280,7 @@ const SCHEMES_DATA = [
     "subsidyHighlight": "40% to 60% financial assistance",
     "badge": "Blue Revolution",
     "lastVerified": "September 2026",
-    "officialUrl": "https://pmmsy.dof.gov.in",
+    "officialUrl": "https://dof.gov.in/pmmsy",
     "sourceUrl": "https://pib.gov.in/PressReleaseIframePage.aspx?PRID=2002012",
     "minLand": 0.2,
     "maxLand": 999,
@@ -2322,12 +2322,12 @@ const SCHEMES_DATA = [
         "desc": "Complete pond/unit construction as per guidelines and receive subsidy instalments directly in your bank account after inspection."
       }
     ],
-    "applyUrl": "https://pmmsy.dof.gov.in",
+    "applyUrl": "https://dof.gov.in/pmmsy",
     "officialDocuments": [
       {
-        "title": "PMMSY Operational Guidelines (Fisheries Sector)",
-        "url": "https://dof.gov.in/sites/default/files/2020-07/PMMSY_Guidelines.pdf",
-        "type": "pdf",
+        "title": "PMMSY Official Portal & Guidelines (Department of Fisheries)",
+        "url": "https://dof.gov.in/pmmsy",
+        "type": "Official Guidelines",
         "source": "Department of Fisheries (MoFAHD)",
         "year": "2024"
       }
@@ -2392,7 +2392,7 @@ const SCHEMES_DATA = [
     "badge": "Dairy Entrepreneur",
     "lastVerified": "September 2026",
     "officialUrl": "https://www.nabard.org",
-    "sourceUrl": "https://agriwelfare.gov.in/en/Major",
+    "sourceUrl": "https://dahd.gov.in",
     "minLand": 0,
     "maxLand": 999,
     "farmerTypes": [
@@ -2435,9 +2435,9 @@ const SCHEMES_DATA = [
     "applyUrl": "https://www.nabard.org",
     "officialDocuments": [
       {
-        "title": "Dairy Processing & Infrastructure Development (DIDIF / DEDS) Official Overview",
-        "url": "https://agriwelfare.gov.in/en/Major",
-        "type": "page",
+        "title": "DAHD Dairy Development & Infrastructure Portal",
+        "url": "https://dahd.gov.in",
+        "type": "Official Portal",
         "source": "NABARD & DAHD",
         "year": "2024"
       }
