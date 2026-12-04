@@ -70,6 +70,8 @@ public class SecurityConfig {
                         .requestMatchers("/api/auth/**").permitAll()
                         .requestMatchers(HttpMethod.GET, "/api/schemes/**").permitAll()
                         .requestMatchers(HttpMethod.GET, "/api/categories/**").permitAll()
+                        .requestMatchers(HttpMethod.GET, "/api/loans/**").permitAll()
+                        .requestMatchers(HttpMethod.GET, "/api/loan-categories/**").permitAll()
                         .requestMatchers("/api/assistant/chat").permitAll()
                         .requestMatchers("/api/admin/**").hasRole("ADMIN")
                         .requestMatchers("/api/me/**", "/api/users/**").authenticated()
