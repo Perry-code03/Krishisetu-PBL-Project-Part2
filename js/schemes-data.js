@@ -403,7 +403,7 @@ const SCHEMES_DATA = [
     "badge": "Parametric Payout",
     "lastVerified": "September 2026",
     "officialUrl": "https://pmfby.gov.in",
-    "sourceUrl": "https://agriwelfare.gov.in/en/Major",
+    "sourceUrl": "https://pmfby.gov.in/guideline",
     "minLand": 0.1,
     "maxLand": 999,
     "farmerTypes": [
@@ -447,9 +447,9 @@ const SCHEMES_DATA = [
     "applyUrl": "https://pmfby.gov.in",
     "officialDocuments": [
       {
-        "title": "RWBCIS Operational Guidelines & Weather Triggers",
-        "url": "https://pmfby.gov.in/pdf/RWBCIS_Guidelines.pdf",
-        "type": "pdf",
+        "title": "PMFBY & RWBCIS Operational Guidelines Portal",
+        "url": "https://pmfby.gov.in/guideline",
+        "type": "Official Guidelines",
         "source": "Ministry of Agriculture & Farmers Welfare",
         "year": "2024"
       }
@@ -565,10 +565,17 @@ const SCHEMES_DATA = [
     "officialDocuments": [
       {
         "title": "RBI Master Circular - Kisan Credit Card (KCC) Lending Norms",
-        "url": "https://rbidocs.rbi.org.in/rdocs/notification/PDFs/74MCKCC030714.pdf",
+        "url": "https://pmkisan.gov.in/Documents/finalKCCCircular.pdf",
         "type": "pdf",
-        "source": "Reserve Bank of India / NABARD",
+        "source": "Reserve Bank of India / MoA&FW",
         "year": "2024"
+      },
+      {
+        "title": "RBI Master Directions - Kisan Credit Card (KCC) Scheme",
+        "url": "https://www.rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=12852",
+        "type": "Official Guidelines",
+        "source": "Reserve Bank of India",
+        "year": "2026"
       }
     ],
     "keywords": [
