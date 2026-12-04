@@ -96,7 +96,8 @@ KrishiSetu-PBL_Project/
     │   ├── db-setup.js         # Automated MySQL Database & User Provisioner
     │   ├── apply-schema.js     # Schema Migration Tool
     │   ├── seed-db.js          # Database Seeder Tool
-    │   └── verify-db.js        # Health Check & Integrity Verifier
+    │   ├── verify-db.js        # Health Check & Integrity Verifier
+    │   └── check-doc-links.js  # Live Official Documentation & Portal Link Auditor
     └── src/
         ├── main/
         │   ├── java/com/krishisetu/
@@ -166,10 +167,11 @@ mvn test
 ```
 **Test Results:** 13 passed, 0 failed, 0 errors (`AuthServiceTest`, `SchemeControllerTest`, `LoanControllerTest`).
 
-Run frontend UI, unified eligibility, and Safe Browsing integrity checks:
+Run frontend UI, unified eligibility, Safe Browsing, and live official documentation link checks:
 ```bash
 node backend/tools/verify-unified-eligibility.js
 node backend/tools/verify-ui-integrity.js
+npm run check-links
 ```
 
 ### Security Hardening & Non-Government Disclaimer
