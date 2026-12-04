@@ -3114,3 +3114,102 @@ img, svg {
     grid-template-columns: 1fr;
   }
 }
+
+/* ==========================================================================
+   Agricultural Loans Section Utility Classes (Additive, Zero-Regression)
+   ========================================================================== */
+
+.loan-snapshot-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+  margin-top: 14px;
+}
+
+.loan-snapshot-cell {
+  background: var(--color-bg);
+  border: 1px solid var(--color-surface-border);
+  border-radius: var(--radius-sm);
+  padding: 12px 14px;
+}
+
+.loan-snapshot-label {
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--color-ink-faint);
+  margin-bottom: 4px;
+}
+
+.loan-snapshot-value {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--color-primary);
+  line-height: 1.4;
+}
+
+.loan-quick-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 12px;
+}
+
+.loan-quick-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  padding: 3px 9px;
+  border-radius: var(--radius-full);
+  background: var(--color-bg-subtle);
+  color: var(--color-ink-muted);
+  border: 1px solid var(--color-surface-border);
+}
+
+.loan-quick-tag.collateral-free {
+  background: var(--color-success-bg);
+  color: var(--color-success);
+  border-color: rgba(30, 107, 56, 0.25);
+}
+
+.loan-dashboard-section {
+  margin-top: 40px;
+  padding-top: 32px;
+  border-top: 1px solid var(--color-surface-border);
+}
+
+.loan-saved-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+  gap: 16px;
+  margin-top: 16px;
+}
+
+.loan-home-callout {
+  background: linear-gradient(135deg, #FAF8F2 0%, #FBF4E6 100%);
+  border: 1px solid var(--color-accent);
+  border-radius: var(--radius-lg);
+  padding: 28px 32px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  flex-wrap: wrap;
+  margin-top: 32px;
+  box-shadow: var(--shadow-sm);
+}
+
+@media (max-width: 900px) {
+  .loan-snapshot-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 560px) {
+  .loan-snapshot-grid {
+    grid-template-columns: 1fr;
+  }
+}
