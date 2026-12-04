@@ -1,0 +1,6 @@
+Contact: https://github.com/Perry-code03/Krishisetu-PBL-Project-Part2/issues
+Canonical: https://krishisetu-pbl-project-part2.vercel.app/.well-known/security.txt
+Source: https://github.com/Perry-code03/Krishisetu-PBL-Project-Part2
+Preferred-Languages: en, hi
+# Independent academic PBL project — Agricultural Schemes & Loans Information Directory.
+# Not affiliated with the Government of India or any financial institution.
