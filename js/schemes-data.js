@@ -1515,7 +1515,7 @@ const SCHEMES_DATA = [
     "badge": "Machinery Subsidy",
     "lastVerified": "September 2026",
     "officialUrl": "https://agrimachinery.nic.in",
-    "sourceUrl": "https://agriwelfare.gov.in/en/Major",
+    "sourceUrl": "https://agrimachinery.nic.in",
     "minLand": 0.5,
     "maxLand": 999,
     "farmerTypes": [
@@ -1565,9 +1565,9 @@ const SCHEMES_DATA = [
     "applyUrl": "https://agrimachinery.nic.in",
     "officialDocuments": [
       {
-        "title": "Sub-Mission on Agricultural Mechanization (SMAM) Guidelines",
-        "url": "https://agrimachinery.nic.in/Files/Guidelines/SMAM_Guidelines.pdf",
-        "type": "pdf",
+        "title": "Sub-Mission on Agricultural Mechanization (SMAM) Portal & Guidelines",
+        "url": "https://agrimachinery.nic.in",
+        "type": "Official Portal",
         "source": "Department of Agriculture & Farmers Welfare",
         "year": "2024"
       }
@@ -1849,7 +1849,7 @@ const SCHEMES_DATA = [
     "badge": "High Value Crops",
     "lastVerified": "September 2026",
     "officialUrl": "https://midh.gov.in",
-    "sourceUrl": "https://agriwelfare.gov.in/en/Major",
+    "sourceUrl": "https://midh.gov.in",
     "minLand": 0.2,
     "maxLand": 4,
     "farmerTypes": [
@@ -1893,9 +1893,9 @@ const SCHEMES_DATA = [
     "applyUrl": "https://midh.gov.in",
     "officialDocuments": [
       {
-        "title": "MIDH Operational Guidelines for Horticulture Development",
-        "url": "https://midh.gov.in/PDF/MIDH_Guidelines_2021.pdf",
-        "type": "pdf",
+        "title": "MIDH Official Portal & Operational Guidelines",
+        "url": "https://midh.gov.in",
+        "type": "Official Portal",
         "source": "Mission for Integrated Development of Horticulture",
         "year": "2024"
       }
@@ -1959,8 +1959,8 @@ const SCHEMES_DATA = [
     "subsidyHighlight": "Up to 80% subsidy for SHGs/FPOs",
     "badge": "Sweet Revolution",
     "lastVerified": "September 2026",
-    "officialUrl": "https://agriwelfare.gov.in/en/nbhm",
-    "sourceUrl": "https://agriwelfare.gov.in/en/Major",
+    "officialUrl": "https://nbb.gov.in",
+    "sourceUrl": "https://nbb.gov.in",
     "minLand": 0,
     "maxLand": 999,
     "farmerTypes": [
@@ -2000,13 +2000,14 @@ const SCHEMES_DATA = [
         "desc": "Obtain subsidized bee colonies, extractors, and a digital Madhukranti traceability ID for higher honey market prices."
       }
     ],
-    "applyUrl": "https://agriwelfare.gov.in/en/nbhm",
+    "applyUrl": "https://nbb.gov.in",
     "officialDocuments": [
       {
-        "title": "NBHM Operational Guidelines (MoA&FW)",
-        "source": "Department of Agriculture",
+        "title": "NBHM & National Bee Board (NBB) Official Portal",
+        "source": "National Bee Board / MoA&FW",
         "year": "2024",
-        "url": "https://agriwelfare.gov.in/en/nbhm"
+        "type": "Official Portal",
+        "url": "https://nbb.gov.in"
       }
     ],
     "keywords": [
