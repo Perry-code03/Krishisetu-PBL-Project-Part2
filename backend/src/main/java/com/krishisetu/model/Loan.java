@@ -30,10 +30,10 @@ public class Loan {
     @JoinColumn(name = "category_id", nullable = false)
     private LoanCategory category;
 
-    @Column(name = "issuing_body", nullable = false)
+    @Column(name = "issuing_body", length = 512, nullable = false)
     private String issuingBody;
 
-    @Column(name = "issuing_body_hi")
+    @Column(name = "issuing_body_hi", length = 512)
     private String issuingBodyHi;
 
     @Column(name = "summary_en", columnDefinition = "TEXT", nullable = false)
@@ -66,19 +66,19 @@ public class Loan {
     @Column(columnDefinition = "JSON")
     private String keywords;
 
-    @Column(name = "subsidy_highlight", nullable = false)
+    @Column(name = "subsidy_highlight", length = 512, nullable = false)
     private String subsidyHighlight;
 
-    @Column(name = "interest_rate", nullable = false)
+    @Column(name = "interest_rate", length = 512, nullable = false)
     private String interestRate;
 
-    @Column(name = "max_loan_amount", nullable = false)
+    @Column(name = "max_loan_amount", length = 512, nullable = false)
     private String maxLoanAmount;
 
-    @Column(name = "collateral_info", nullable = false)
+    @Column(name = "collateral_info", length = 512, nullable = false)
     private String collateralInfo;
 
-    @Column(name = "repayment_tenure", nullable = false)
+    @Column(name = "repayment_tenure", length = 512, nullable = false)
     private String repaymentTenure;
 
     @Column(length = 64)
@@ -90,7 +90,7 @@ public class Loan {
     @Column(name = "max_land_hectares", precision = 5, scale = 2)
     private BigDecimal maxLandHectares = new BigDecimal("999.00");
 
-    @Column(name = "target_beneficiary")
+    @Column(name = "target_beneficiary", length = 512)
     private String targetBeneficiary;
 
     @Column(length = 64)
