@@ -1383,7 +1383,9 @@ function openSchemeDetail(schemeId) {
           ${isHi ? '📝 आधिकारिक पोर्टल पर आवेदन करें ↗' : '📝 Apply on Official Portal ↗'}
         </a>
         <a href="${primaryDoc.url}" target="_blank" rel="noopener noreferrer" class="btn-outline" style="font-size: 0.875rem; padding: 9px 16px; display: inline-flex; align-items: center; gap: 6px; border-color: var(--color-primary); color: var(--color-primary); font-weight: 600;">
-          ${isHi ? '📄 दिशानिर्देश PDF देखें ↗' : '📄 Guidelines PDF ↗'}
+          ${primaryDoc.type && primaryDoc.type.toLowerCase() === 'pdf'
+            ? (isHi ? '📄 दिशानिर्देश PDF देखें ↗' : '📄 Guidelines PDF ↗')
+            : (isHi ? '📄 आधिकारिक दिशानिर्देश देखें ↗' : '📄 Official Guidelines ↗')}
         </a>
       </div>`;
   }
@@ -1401,7 +1403,7 @@ function openSchemeDetail(schemeId) {
         <div class="doc-icon">📄</div>
         <div class="doc-info">
           <div class="doc-title">${doc.title}</div>
-          <div class="doc-meta">${doc.source} · ${doc.year} · <strong style="color: var(--color-primary);">${isHi ? 'आधिकारिक दिशानिर्देश खोलें ↗' : 'View Official Guidelines ↗'}</strong></div>
+          <div class="doc-meta">${doc.source} · ${doc.year}${doc.type ? ` · ${doc.type.toLowerCase() === 'pdf' ? 'PDF' : doc.type}` : ''} · <strong style="color: var(--color-primary);">${isHi ? 'आधिकारिक दिशानिर्देश खोलें ↗' : 'View Official Guidelines ↗'}</strong></div>
         </div>
         <span class="doc-open-icon">↗</span>
       </a>
@@ -2192,7 +2194,9 @@ function renderCompareMatrixPage() {
               if (doc) {
                 return `<td style="padding: 14px 16px;">
                   <a href="${doc.url}" target="_blank" rel="noopener noreferrer" class="card-proof-btn" style="text-decoration: none; padding: 7px 12px;" title="${doc.title}">
-                    📄 ${isHi ? 'दिशानिर्देश PDF ↗' : 'Guidelines PDF ↗'}
+                    ${doc.type && doc.type.toLowerCase() === 'pdf'
+                      ? (isHi ? '📄 दिशानिर्देश PDF ↗' : '📄 Guidelines PDF ↗')
+                      : (isHi ? '📄 दिशानिर्देश ↗' : '📄 Guidelines ↗')}
                   </a>
                 </td>`;
               }

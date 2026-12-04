@@ -127,7 +127,7 @@ function checkWithCurlSchannel(url) {
 
 async function checkSingleUrl(url, attempt = 1, useRange = true) {
   const controller = new AbortController();
-  const timer = setTimeout(() => controller.abort(), 15000);
+  const timer = setTimeout(() => controller.abort(), 25000);
   const headers = useRange ? BROWSER_HEADERS : (() => {
     const { Range, ...rest } = BROWSER_HEADERS;
     return rest;
@@ -153,7 +153,7 @@ async function checkSingleUrl(url, attempt = 1, useRange = true) {
   } catch (err) {
     clearTimeout(timer);
     if (attempt === 1 && (err.name === 'AbortError' || String(err.code || '').includes('TIMEOUT'))) {
-      return checkSingleUrl(url, 2);
+      return checkSingleUrl(url, 2, useRange);
     }
     const causeCode = err.cause?.code || '';
     if (

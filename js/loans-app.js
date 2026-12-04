@@ -424,7 +424,7 @@ function openLoanDetail(loanId) {
         <div class="doc-icon">📄</div>
         <div class="doc-info">
           <div class="doc-title">${doc.title}</div>
-          <div class="doc-meta">${doc.source} · ${doc.year}</div>
+          <div class="doc-meta">${doc.source} · ${doc.year}${doc.type ? ` · ${doc.type.toLowerCase() === 'pdf' ? 'PDF' : doc.type}` : ''}</div>
         </div>
         <span class="doc-open-icon">↗</span>
       </a>
