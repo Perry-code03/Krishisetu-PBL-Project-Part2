@@ -13,10 +13,10 @@
   <!-- Top Information Bar -->
   <header class="top-bar">
     <div class="top-bar-left">
-      <span>National Agricultural Welfare Information & Application Guidance Platform</span>
+      <span data-i18n="topBarTitle">KrishiSetu — Independent Academic PBL Project · Farmer Scheme &amp; Loan Guidance Directory (Not an Official Government Portal)</span>
     </div>
     <div class="top-bar-right">
-      <span>🛡️ Verified Data · Updated September 2026</span>
+      <span>Directory Data · Updated December 2026</span>
       <button class="lang-toggle-btn" id="langToggleBtn" onclick="toggleLanguage()" title="Switch Language / भाषा बदलें">
         <span>🌐 English</span>
         <span class="lang-active-tag">EN</span>
@@ -46,15 +46,22 @@
   <main class="auth-page-wrapper">
     <div class="auth-card">
       <div class="auth-logo">🌾</div>
-      <h2 class="auth-title" id="loginHeading">Welcome Back</h2>
-      <p class="auth-subtitle" id="loginSubheading">Log in to manage your saved schemes & applications</p>
+      <h2 class="auth-title" id="loginHeading">Demo Workspace Sign In (Local Profile)</h2>
+      <p class="auth-subtitle" id="loginSubheading">Sign in to your local student/demo workspace to save schemes and loans</p>
+
+      <div class="academic-disclaimer-banner" role="note">
+        <strong>Independent Student PBL Project (Demo Account Only):</strong> KrishiSetu is not affiliated with the Government of India or any bank. Do NOT enter real Aadhaar numbers, banking passwords, or sensitive credentials. All official scheme and loan applications happen only on verified <code>.gov.in</code> and bank portals.
+      </div>
 
       <div class="auth-error-msg" id="loginErrorMsg"></div>
+      <div class="auth-inline-notice" id="forgotPasswordNotice" role="status">
+        Demo profiles are stored locally in your browser. You can reset or create a new local demo account anytime via <a href="signup.html" style="color: var(--color-primary); font-weight: 600;">Demo Registration</a>.
+      </div>
 
       <form id="loginForm" autocomplete="on">
         <div class="auth-input-group">
-          <label for="loginInput" id="labelLoginInput">Mobile Number or Email / मोबाइल या ईमेल</label>
-          <input type="text" id="loginInput" placeholder="e.g. 9876543211 or farmer@krishisetu.in" required autocomplete="username">
+          <label for="loginInput" id="labelLoginInput">Demo Username or Email / डेमो उपयोगकर्ता नाम या ईमेल</label>
+          <input type="text" id="loginInput" placeholder="e.g. demo.student@example.com" required autocomplete="username">
         </div>
 
         <div class="auth-input-group">
@@ -106,23 +113,13 @@
       });
     }
 
-    // Forgot password prompt
+    // Forgot password inline notice (no window.prompt)
     const forgotPasswordLink = document.getElementById('forgotPasswordLink');
-    if (forgotPasswordLink) {
-      forgotPasswordLink.addEventListener('click', async (e) => {
+    const forgotPasswordNotice = document.getElementById('forgotPasswordNotice');
+    if (forgotPasswordLink && forgotPasswordNotice) {
+      forgotPasswordLink.addEventListener('click', (e) => {
         e.preventDefault();
-        const login = prompt('Enter your registered Mobile Number or Email:');
-        if (!login) return;
-        try {
-          const res = await KrishiApi.forgotPassword(login.trim());
-          if (res && res.success) {
-            alert('Password reset instructions generated. In development mode, check your server console log for the reset token.');
-          } else {
-            alert((res && res.error && res.error.message) || 'Unable to find an account with those details.');
-          }
-        } catch (err) {
-          alert('Backend server is offline or unreachable.');
-        }
+        forgotPasswordNotice.classList.toggle('visible');
       });
     }
 
