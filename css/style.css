@@ -3371,3 +3371,47 @@ img, svg {
     padding: 7px 12px;
   }
 }
+
+/* ==========================================================================
+   Safe Browsing & Academic Non-Government Disclaimer Banner Styles
+   ========================================================================== */
+
+.academic-disclaimer-banner {
+  background: #FFF9EB;
+  border: 1px solid var(--color-accent);
+  border-left: 4px solid var(--color-warning);
+  border-radius: var(--radius-sm);
+  padding: 12px 14px;
+  font-size: 0.8rem;
+  line-height: 1.5;
+  color: var(--color-ink);
+  margin-bottom: 18px;
+}
+
+.academic-disclaimer-banner strong {
+  color: var(--color-primary);
+}
+
+.auth-inline-notice {
+  background: var(--color-bg);
+  border: 1px solid var(--color-surface-border);
+  border-radius: var(--radius-sm);
+  padding: 10px 12px;
+  font-size: 0.78rem;
+  color: var(--color-ink-muted);
+  margin-bottom: 16px;
+  display: none;
+}
+
+.auth-inline-notice.visible {
+  display: block;
+}
+
+.footer-academic-notice {
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+  font-size: 0.76rem;
+  color: #D7E5DC;
+  line-height: 1.5;
+}
