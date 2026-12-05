@@ -43,6 +43,234 @@ const DB_NAME = process.env.DB_NAME || envConfig.DB_NAME || 'krishisetu';
 const DB_USER = process.env.DB_USER || envConfig.DB_USER || 'krishisetu_app';
 const DB_PASSWORD = process.env.DB_PASSWORD || envConfig.DB_PASSWORD || 'KrishiSetu@2026';
 const JWT_SECRET = process.env.JWT_SECRET || envConfig.JWT_SECRET || 'krishisetu_jwt_super_secure_key_2026_agricultural_welfare_token_secret';
+const GEMINI_API_KEY = process.env.GEMINI_API_KEY || envConfig.GEMINI_API_KEY || '';
+const GEMINI_MODEL = process.env.GEMINI_MODEL || envConfig.GEMINI_MODEL || 'gemini-2.5-flash';
+const OPENAI_API_KEY = process.env.OPENAI_API_KEY || envConfig.OPENAI_API_KEY || '';
+const OPENAI_BASE_URL = (process.env.OPENAI_BASE_URL || envConfig.OPENAI_BASE_URL || 'https://api.openai.com/v1').replace(/\/+$/, '');
+const OPENAI_MODEL = process.env.OPENAI_MODEL || envConfig.OPENAI_MODEL || 'gpt-4o-mini';
+
+const BACKEND_STOPWORDS = new Set([
+  'the', 'is', 'am', 'are', 'was', 'were', 'be', 'been', 'being', 'have', 'has', 'had',
+  'do', 'does', 'did', 'will', 'would', 'shall', 'should', 'can', 'could', 'may', 'might',
+  'must', 'what', 'whats', "what's", 'which', 'who', 'whom', 'whose', 'where', 'when', 'why',
+  'how', 'your', 'yours', 'you', 'me', 'my', 'mine', 'we', 'our', 'ours', 'they', 'their',
+  'this', 'that', 'these', 'those', 'there', 'here', 'for', 'from', 'with', 'about', 'into',
+  'and', 'but', 'not', 'yes', 'please', 'tell', 'give', 'show', 'need', 'want', 'know',
+  'get', 'got', 'make', 'made', 'like', 'just', 'some', 'any', 'all', 'old', 'age', 'name',
+  'hai', 'hain', 'kya', 'kaise', 'kaun', 'kab', 'kahan', 'kyun', 'mera', 'meri', 'mere',
+  'aap', 'aapka', 'tum', 'tumhari', 'batao', 'chahiye', 'mujhe', 'ke', 'ki', 'ka', 'ko', 'se'
+]);
+
+const BACKEND_DOMAIN_SIGNALS = [
+  'scheme', 'schemes', 'yojana', 'yojna', 'subsidy', 'subvention', 'anudan', 'grant',
+  'loan', 'loans', 'credit', 'kcc', 'rin', 'karz', 'byaj', 'interest', 'collateral',
+  'farmer', 'farmers', 'kisan', 'kisano', 'krishi', 'agri', 'agriculture', 'farming', 'farm',
+  'crop', 'crops', 'fasal', 'kheti', 'seed', 'seeds', 'fertilizer', 'soil', 'mitti',
+  'irrigation', 'drip', 'sprinkler', 'sinchai', 'pump', 'solar', 'kusum', 'water',
+  'insurance', 'bima', 'pmfby', 'pm-kisan', 'pmkisan', 'pmksy', 'pm-kmy', 'smam', 'pkvy',
+  'midh', 'pmmsy', 'nabard', 'tractor', 'machinery', 'drone', 'organic', 'horticulture',
+  'dairy', 'milk', 'cattle', 'gokul', 'fish', 'fisheries', 'matsya', 'warehouse', 'storage',
+  'eligible', 'eligibility', 'patra', 'patrata', 'document', 'documents', 'dastavez',
+  'aadhaar', 'khasra', 'khatauni', 'apply', 'aavedan', 'portal', 'csc', 'bank',
+  'locator', 'compare', 'dashboard', 'saved', 'pension', 'installment', 'krishisetu'
+];
+
+function hasWholeWord(text, word) {
+  if (!text || !word) return false;
+  const escaped = word.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  return new RegExp(`(^|[^a-z0-9\\u0900-\\u097F])${escaped}([^a-z0-9\\u0900-\\u097F]|$)`, 'i').test(text);
+}
+
+function classifyAssistantScope(message) {
+  const q = (message || '').toLowerCase().trim();
+  const hasDomain = BACKEND_DOMAIN_SIGNALS.some(sig => hasWholeWord(q, sig));
+
+  if (/^(hi|hello|hey|namaste|pranam|ram ram|kese ho|kaise ho|how are you|good morning|good afternoon|good evening|hii+)[\s!?.]*$/i.test(q)) {
+    return { scope: 'greeting', hasDomain };
+  }
+
+  if (/^(thanks|thank you|thx|ty|dhanyawad|shukriya|ok|okay|got it|great|nice|helpful|bahut badhiya|theek hai)[\s!?.]*$/i.test(q)) {
+    return { scope: 'thanks', hasDomain };
+  }
+
+  const isAgentMeta =
+    /\b(what'?s|what is|tell me)\s+(your|ur)\s+(age|name|gender|birthday|dob|location)\b/i.test(q) ||
+    /\b(how old are you|who are you|who made you|who created you|are you human|are you a robot|are you real|are you ai)\b/i.test(q) ||
+    /\b(what can you do|how can you help|what do you do)\b/i.test(q) ||
+    /(tumhari umar|aapki umar|aap kaun|tum kaun|aapka naam|tumhara naam)/i.test(q);
+  if (isAgentMeta && !hasDomain) {
+    return { scope: 'agent_meta', hasDomain };
+  }
+
+  const outOfScopePatterns = [
+    /\b(weather|forecast|temperature|cricket|ipl|football|soccer|world cup|match score)\b/i,
+    /\b(movie|movies|song|songs|music|netflix|youtube|actor|actress|bollywood|hollywood)\b/i,
+    /\b(politics|election|vote|minister|prime minister|president|party)\b/i,
+    /\b(stock|stocks|share market|nifty|sensex|crypto|bitcoin|ethereum|forex)\b/i,
+    /\b(python|javascript|java|c\+\+|html|css|coding|programming|algorithm|leetcode)\b/i,
+    /\b(joke|poem|story|riddle|horoscope|astrology|zodiac|recipe|cook|biryani|pizza)\b/i,
+    /\b(capital of|who invented|who discovered|2\+2|math|solve equation|translate)\b/i
+  ];
+  if (!hasDomain && outOfScopePatterns.some(rx => rx.test(q))) {
+    return { scope: 'out_of_scope', hasDomain };
+  }
+
+  if (!hasDomain) {
+    return { scope: 'out_of_scope', hasDomain };
+  }
+
+  return { scope: 'in_scope', hasDomain };
+}
+
+async function generateLiveGeminiReply(message, lang, matchedSchemes, historyRows) {
+  if (!GEMINI_API_KEY || typeof fetch !== 'function') return null;
+
+  const schemeContext = matchedSchemes.map(s => ({
+    id: s.id,
+    code: s.code,
+    name: s.name,
+    category: s.category,
+    subsidyHighlight: s.subsidyHighlight,
+    eligibility: Array.isArray(s.eligibility) ? s.eligibility.slice(0, 4) : [],
+    documents: Array.isArray(s.documents) ? s.documents.slice(0, 5) : [],
+    officialUrl: s.officialUrl
+  }));
+
+  const systemInstruction = [
+    'You are Krishi Mitra, the live AI assistant inside the KrishiSetu web application.',
+    'STRICT SCOPE RULE: You MUST ONLY answer questions within the scope of KrishiSetu: Indian agricultural welfare schemes, farmer loans (KCC, tractor, dairy, storage), subsidies, eligibility, required documents, application steps, and KrishiSetu app tools (Eligibility Checker, Compare, CSC/Bank Locator, Dashboard).',
+    'If the user asks anything outside this scope (general trivia, weather, sports, coding, politics, personal questions like your age), politely decline and redirect them to KrishiSetu topics. Never suggest schemes for unrelated questions.',
+    'Never invent subsidy percentages, interest rates, or scheme rules; rely strictly on the provided verified scheme context.',
+    `Reply in ${lang === 'hi' ? 'Hindi (Devanagari)' : 'English'}. Keep answers concise, accurate, and actionable.`
+  ].join(' ');
+
+  const contents = [];
+  if (Array.isArray(historyRows)) {
+    historyRows.slice(-6).forEach(row => {
+      contents.push({
+        role: row.role === 'assistant' ? 'model' : 'user',
+        parts: [{ text: String(row.content || '') }]
+      });
+    });
+  }
+
+  const userPrompt = schemeContext.length > 0
+    ? `User question: ${message}\n\nVerified KrishiSetu database context:\n${JSON.stringify(schemeContext)}`
+    : `User question: ${message}`;
+  contents.push({ role: 'user', parts: [{ text: userPrompt }] });
+
+  try {
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 8000);
+    const resp = await fetch(
+      `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(GEMINI_MODEL)}:generateContent?key=${encodeURIComponent(GEMINI_API_KEY)}`,
+      {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          systemInstruction: { parts: [{ text: systemInstruction }] },
+          contents,
+          generationConfig: { temperature: 0.2, maxOutputTokens: 512 }
+        }),
+        signal: controller.signal
+      }
+    );
+    clearTimeout(timer);
+    if (!resp.ok) return null;
+    const json = await resp.json();
+    const text = json?.candidates?.[0]?.content?.parts?.[0]?.text;
+    return text ? text.trim() : null;
+  } catch (err) {
+    console.warn('[KrishiSetu] Live Gemini fallback triggered:', err.message);
+    return null;
+  }
+}
+
+async function generateLiveOpenAiReply(message, lang, matchedSchemes, historyRows) {
+  if (!OPENAI_API_KEY || typeof fetch !== 'function') return null;
+
+  const schemeContext = matchedSchemes.map(s => ({
+    id: s.id,
+    code: s.code,
+    name: s.name,
+    category: s.category,
+    subsidyHighlight: s.subsidyHighlight,
+    eligibility: Array.isArray(s.eligibility) ? s.eligibility.slice(0, 4) : [],
+    documents: Array.isArray(s.documents) ? s.documents.slice(0, 5) : [],
+    officialUrl: s.officialUrl
+  }));
+
+  const systemPrompt = [
+    'You are Krishi Mitra, the live AI assistant inside the KrishiSetu web application.',
+    'STRICT SCOPE RULE: You MUST ONLY answer questions within the scope of KrishiSetu: Indian agricultural welfare schemes, farmer loans (KCC, tractor, dairy, storage), subsidies, eligibility, required documents, application steps, and KrishiSetu app tools (Eligibility Checker, Compare, CSC/Bank Locator, Dashboard).',
+    'If the user asks anything outside this scope (general trivia, weather, sports, coding, politics, personal questions like your age), politely decline and redirect them to KrishiSetu topics. Never suggest schemes for unrelated questions.',
+    'Never invent subsidy percentages, interest rates, or scheme rules; rely strictly on the provided verified scheme context.',
+    `Reply in ${lang === 'hi' ? 'Hindi (Devanagari)' : 'English'}. Keep answers concise, accurate, and actionable.`
+  ].join(' ');
+
+  const messages = [{ role: 'system', content: systemPrompt }];
+  if (Array.isArray(historyRows)) {
+    historyRows.slice(-6).forEach(row => {
+      messages.push({
+        role: row.role === 'assistant' || row.role === 'bot' ? 'assistant' : 'user',
+        content: String(row.content || row.text || '')
+      });
+    });
+  }
+  const userPrompt = schemeContext.length > 0
+    ? `User question: ${message}\n\nVerified KrishiSetu database context:\n${JSON.stringify(schemeContext)}`
+    : `User question: ${message}`;
+  messages.push({ role: 'user', content: userPrompt });
+
+  try {
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 8000);
+    const resp = await fetch(`${OPENAI_BASE_URL}/chat/completions`, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'Authorization': `Bearer ${OPENAI_API_KEY}`
+      },
+      body: JSON.stringify({
+        model: OPENAI_MODEL,
+        messages,
+        temperature: 0.2,
+        max_tokens: 512
+      }),
+      signal: controller.signal
+    });
+    clearTimeout(timer);
+    if (!resp.ok) return null;
+    const json = await resp.json();
+    const text = json?.choices?.[0]?.message?.content;
+    return text ? text.trim() : null;
+  } catch (err) {
+    console.warn('[KrishiSetu] Live OpenAI fallback triggered:', err.message);
+    return null;
+  }
+}
+
+let cachedLocalSchemes = null;
+function loadLocalSchemesFallback() {
+  if (cachedLocalSchemes) return cachedLocalSchemes;
+  try {
+    const vm = require('vm');
+    const schemesFile = path.join(__dirname, '..', 'js', 'schemes-data.js');
+    if (fs.existsSync(schemesFile)) {
+      const ctx = {};
+      vm.createContext(ctx);
+      vm.runInContext(fs.readFileSync(schemesFile, 'utf8'), ctx);
+      const data = vm.runInContext('typeof SCHEMES_DATA !== "undefined" ? SCHEMES_DATA : []', ctx);
+      if (Array.isArray(data)) {
+        cachedLocalSchemes = data;
+        return cachedLocalSchemes;
+      }
+    }
+  } catch (err) {
+    console.warn('[KrishiSetu] Could not load local schemes fallback:', err.message);
+  }
+  return [];
+}
 
 let pool = null;
 let dbConnected = false;
@@ -752,41 +980,102 @@ async function handleApiRequest(req, res, pathname, queryParams) {
         return true;
       }
 
-      // Grounded keyword extraction & scheme matching
-      const words = message.toLowerCase().split(/\s+/).filter(w => w.length > 2);
+      const { scope } = classifyAssistantScope(message);
       let matchedSchemes = [];
-
-      if (words.length > 0) {
-        const likeClauses = words.map(() => '(LOWER(s.name_en) LIKE ? OR LOWER(s.summary_en) LIKE ? OR LOWER(s.keywords) LIKE ? OR LOWER(s.name_hi) LIKE ?)').join(' OR ');
-        const params = [];
-        words.forEach(w => {
-          const wild = `%${w}%`;
-          params.push(wild, wild, wild, wild);
-        });
-
-        const [results] = await p.query(
-          `SELECT s.*, c.name_en AS category_name FROM schemes s 
-           LEFT JOIN scheme_categories c ON s.category_id = c.id 
-           WHERE s.is_active = TRUE AND (${likeClauses}) 
-           LIMIT 3;`,
-          params
-        );
-        matchedSchemes = results.map(formatScheme);
-      }
-
       let reply = '';
-      if (matchedSchemes.length > 0) {
-        const top = matchedSchemes[0];
-        if (lang === 'hi') {
-          reply = `नमस्ते! आपके प्रश्न के आधार पर, कृषि सेतु ने आधिकारिक डेटाबेस से **${top.nameHi || top.name}** की पुष्टि की है।\n\n📌 **लाभ:** ${top.subsidyHighlight}\n🌾 **पात्रता:** ${Array.isArray(top.eligibility) ? top.eligibility.slice(0, 2).join('; ') : 'भारतीय किसान'}\n🔗 **आधिकारिक पोर्टल:** ${top.officialUrl || 'agriwelfare.gov.in'}\n\nविस्तृत जानकारी के लिए आप ऊपर कार्ड पर क्लिक कर सकते हैं।`;
-        } else {
-          reply = `Hello! Based on verified agricultural records, **${top.name}** (${top.category}) matches your inquiry.\n\n📌 **Subsidy / Benefit:** ${top.subsidyHighlight}\n🌾 **Eligibility:** ${Array.isArray(top.eligibility) ? top.eligibility.slice(0, 2).join('; ') : 'Indian Farmers'}\n🔗 **Official Portal:** ${top.officialUrl || 'agriwelfare.gov.in'}\n\nYou can click on the scheme card above to view step-by-step procedure guidance and printable document checklists.`;
-        }
+
+      if (scope === 'greeting') {
+        reply = lang === 'hi'
+          ? `नमस्ते! 🙏 मैं **कृषि मित्र** हूँ, आपका कृषि सेतु AI सहायक। आप मुझसे सरकारी कृषि योजनाओं, किसान ऋण (KCC), सब्सिडी, पात्रता और दस्तावेज़ों के बारे में पूछ सकते हैं।`
+          : `Hello! 🙏 I am **Krishi Mitra**, your KrishiSetu agricultural assistant. You can ask me about verified agricultural schemes, farmer loans (KCC), subsidies, eligibility, required documents, and app tools.`;
+      } else if (scope === 'thanks') {
+        reply = lang === 'hi'
+          ? `आपका स्वागत है! 🙏 यदि आपको किसी और कृषि योजना या किसान ऋण के बारे में जानकारी चाहिए, तो बेझिझक पूछें।`
+          : `You're welcome! 🙏 Feel free to ask anytime if you need help with agricultural schemes, farmer loans, eligibility, or documents.`;
+      } else if (scope === 'agent_meta') {
+        reply = lang === 'hi'
+          ? `मैं **कृषि मित्र** हूँ — कृषि सेतु ऐप का AI सहायक, इसलिए मेरी कोई व्यक्तिगत उम्र नहीं है! 😊 मैं केवल कृषि सेतु से जुड़े विषयों (कृषि योजनाएं, किसान ऋण, सब्सिडी, पात्रता, दस्तावेज़ और ऐप टूल) पर उत्तर देता हूँ।`
+          : `I am **Krishi Mitra**, KrishiSetu's AI assistant — so I don't have a personal age! 😊 I am strictly scoped to answer questions within the **KrishiSetu** app: agricultural schemes, farmer loans, subsidies, eligibility, required documents, and app tools.`;
+      } else if (scope === 'out_of_scope') {
+        reply = lang === 'hi'
+          ? `क्षमा करें, मैं केवल **कृषि सेतु** ऐप के दायरे में आने वाले प्रश्नों (कृषि योजनाएं, सब्सिडी, किसान ऋण, पात्रता, दस्तावेज़ और ऐप सुविधाएं) का उत्तर दे सकता हूँ। कृपया कृषि या योजना से संबंधित प्रश्न पूछें।`
+          : `I can only answer questions within the scope of the **KrishiSetu** app — Indian agricultural schemes, farmer loans, subsidies, eligibility, required documents, and app tools. Please ask a KrishiSetu-related question.`;
       } else {
-        if (lang === 'hi') {
-          reply = `नमस्ते! मैं कृषि मित्र हूँ। कृषि सेतु के सत्यापित सरकारी और एनजीओ डेटाबेस में 36 योजनाएं उपलब्ध हैं। आप सब्सिडी, ड्रिप सिंचाई, सौर पंप, फसल बीमा या केसीसी ऋण के बारे में पूछ सकते हैं।`;
+        // Grounded keyword extraction & scheme matching (stopword-filtered + whole-word verified)
+        const words = message
+          .toLowerCase()
+          .split(/[\s,?.!'"()-]+/)
+          .map(w => w.trim())
+          .filter(w => w.length > 2 && !BACKEND_STOPWORDS.has(w));
+
+        if (words.length > 0) {
+          try {
+            const likeClauses = words.map(() => '(LOWER(s.name_en) LIKE ? OR LOWER(s.summary_en) LIKE ? OR LOWER(s.keywords) LIKE ? OR LOWER(s.name_hi) LIKE ?)').join(' OR ');
+            const params = [];
+            words.forEach(w => {
+              const wild = `%${w}%`;
+              params.push(wild, wild, wild, wild);
+            });
+
+            const [results] = await p.query(
+              `SELECT s.*, c.name_en AS category_name FROM schemes s 
+               LEFT JOIN scheme_categories c ON s.category_id = c.id 
+               WHERE s.is_active = TRUE AND (${likeClauses}) 
+               LIMIT 10;`,
+              params
+            );
+            matchedSchemes = results
+              .map(formatScheme)
+              .filter(s => {
+                const haystack = `${s.id} ${s.code} ${s.name} ${s.nameHi || ''} ${s.category || ''} ${(s.keywords || []).join(' ')} ${s.tagline || ''}`.toLowerCase();
+                return words.some(w => hasWholeWord(haystack, w));
+              })
+              .slice(0, 3);
+          } catch (dbErr) {
+            // DB offline fallback: search in-memory SCHEMES_DATA
+            const localSchemes = loadLocalSchemesFallback();
+            matchedSchemes = localSchemes
+              .filter(s => {
+                const haystack = `${s.id} ${s.code} ${s.name} ${s.nameHi || ''} ${s.category || ''} ${(s.keywords || []).join(' ')} ${s.tagline || ''}`.toLowerCase();
+                return words.some(w => hasWholeWord(haystack, w));
+              })
+              .slice(0, 3);
+          }
+        }
+
+        // Merge client-sent history or DB chat_messages for live multi-turn context
+        let historyRows = Array.isArray(body.history)
+          ? body.history.map(h => ({ role: h.role === 'bot' ? 'assistant' : 'user', content: h.text || h.content || '' }))
+          : [];
+        if (historyRows.length === 0) {
+          try {
+            const [hist] = await p.query(
+              'SELECT role, content FROM chat_messages WHERE session_id = ? ORDER BY created_at DESC LIMIT 6;',
+              [sessionId]
+            );
+            historyRows = hist.reverse();
+          } catch (err) {
+            // Non-blocking history read
+          }
+        }
+
+        const liveReply = (await generateLiveGeminiReply(message, lang, matchedSchemes, historyRows)) ||
+          (await generateLiveOpenAiReply(message, lang, matchedSchemes, historyRows));
+        if (liveReply) {
+          reply = liveReply;
+        } else if (matchedSchemes.length > 0) {
+          const top = matchedSchemes[0];
+          if (lang === 'hi') {
+            reply = `नमस्ते! आपके प्रश्न के आधार पर, कृषि सेतु ने आधिकारिक डेटाबेस से **${top.nameHi || top.name}** की पुष्टि की है।\n\n📌 **लाभ:** ${top.subsidyHighlight}\n🌾 **पात्रता:** ${Array.isArray(top.eligibility) ? top.eligibility.slice(0, 2).join('; ') : 'भारतीय किसान'}\n🔗 **आधिकारिक पोर्टल:** ${top.officialUrl || 'agriwelfare.gov.in'}\n\nविस्तृत जानकारी के लिए आप नीचे दिए गए बटन पर क्लिक कर सकते हैं।`;
+          } else {
+            reply = `Hello! Based on verified agricultural records, **${top.name}** (${top.category}) matches your inquiry.\n\n📌 **Subsidy / Benefit:** ${top.subsidyHighlight}\n🌾 **Eligibility:** ${Array.isArray(top.eligibility) ? top.eligibility.slice(0, 2).join('; ') : 'Indian Farmers'}\n🔗 **Official Portal:** ${top.officialUrl || 'agriwelfare.gov.in'}\n\nYou can click **View Scheme** below for step-by-step application guidance and required documents.`;
+          }
         } else {
-          reply = `Hello! I am Krishi Mitra, your grounded agricultural assistant. KrishiSetu connects you to 36 verified Central, State, and NGO welfare schemes. You can ask me about PM-KISAN, PMFBY crop insurance, solar pumps (PM-KUSUM), drip irrigation, or Kisan Credit Card (KCC).`;
+          if (lang === 'hi') {
+            reply = `मुझे आपके प्रश्न के लिए डेटाबेस में कोई सटीक योजना नहीं मिली। आप पीएम-किसान, फसल बीमा (PMFBY), सोलर पंप (PM-KUSUM), ड्रिप सिंचाई या केसीसी ऋण (KCC) के बारे में पूछ सकते हैं।`;
+          } else {
+            reply = `I could not find an exact scheme match in our verified database for that query. You can ask me about PM-KISAN, PMFBY crop insurance, solar pumps (PM-KUSUM), drip irrigation, or Kisan Credit Card (KCC) loans.`;
+          }
         }
       }
 
