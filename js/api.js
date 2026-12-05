@@ -354,10 +354,10 @@ const KrishiApi = (function () {
     },
 
     // AI Assistant Grounded Chat
-    async sendChatMessage(message, sessionId, preferredLanguage) {
+    async sendChatMessage(message, sessionId, preferredLanguage, history = []) {
       return request('/assistant/chat', {
         method: 'POST',
-        body: JSON.stringify({ message, sessionId, preferredLanguage })
+        body: JSON.stringify({ message, sessionId, preferredLanguage, history })
       });
     },
 
