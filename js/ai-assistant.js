@@ -4,6 +4,41 @@
  * session context tracking, bilingual response generation, and Spring Boot backend integration.
  */
 
+// Stopwords excluded from scheme/loan token scoring so filler words never trigger false matches
+const ASSISTANT_STOPWORDS = new Set([
+  'the', 'is', 'am', 'are', 'was', 'were', 'be', 'been', 'being', 'have', 'has', 'had',
+  'do', 'does', 'did', 'will', 'would', 'shall', 'should', 'can', 'could', 'may', 'might',
+  'must', 'what', 'whats', "what's", 'which', 'who', 'whom', 'whose', 'where', 'when', 'why',
+  'how', 'your', 'yours', 'you', 'me', 'my', 'mine', 'we', 'our', 'ours', 'they', 'their',
+  'this', 'that', 'these', 'those', 'there', 'here', 'for', 'from', 'with', 'about', 'into',
+  'onto', 'upon', 'and', 'but', 'not', 'yes', 'please', 'tell', 'give', 'show', 'need',
+  'want', 'know', 'get', 'got', 'make', 'made', 'like', 'just', 'some', 'any', 'all', 'old',
+  'age', 'name', 'live', 'doing', 'going', 'hai', 'hain', 'kya', 'kaise', 'kaun', 'kab',
+  'kahan', 'kyun', 'mera', 'meri', 'mere', 'aap', 'aapka', 'aapki', 'tum', 'tumhara',
+  'tumhari', 'batao', 'bataiye', 'chahiye', 'mujhe', 'hum', 'hamara', 'ke', 'ki', 'ka',
+  'ko', 'se', 'mein', 'me', 'par', 'aur', 'ya', 'ek', 'do'
+]);
+
+// Domain signals confirming a query is within KrishiSetu's agricultural & app scope
+const APP_DOMAIN_SIGNALS = [
+  'scheme', 'schemes', 'yojana', 'yojna', 'subsidy', 'subvention', 'anudan', 'grant',
+  'loan', 'loans', 'credit', 'kcc', 'rin', 'karz', 'byaj', 'interest', 'collateral', 'emi',
+  'repayment', 'tenure', 'farmer', 'farmers', 'kisan', 'kisano', 'krishi', 'agri',
+  'agriculture', 'agricultural', 'farming', 'farm', 'crop', 'crops', 'fasal', 'kheti',
+  'harvest', 'sowing', 'seed', 'seeds', 'fertilizer', 'urvarak', 'khad', 'soil', 'mitti',
+  'irrigation', 'drip', 'sprinkler', 'sinchai', 'pump', 'solar', 'kusum', 'water', 'borewell',
+  'insurance', 'bima', 'pmfby', 'pm-kisan', 'pmkisan', 'pmksy', 'pm-kmy', 'pmkmy', 'smam',
+  'pkvy', 'midh', 'pmmsy', 'nabard', 'jansamarth', 'tractor', 'machinery', 'equipment',
+  'drone', 'organic', 'jaivik', 'horticulture', 'fruit', 'vegetable', 'dairy', 'milk',
+  'cattle', 'cow', 'buffalo', 'pashu', 'gokul', 'fish', 'fisheries', 'matsya', 'pond',
+  'warehouse', 'storage', 'cold storage', 'polyhouse', 'greenhouse', 'fpo', 'shg', 'jlg',
+  'eligible', 'eligibility', 'patra', 'patrata', 'document', 'documents', 'dastavez',
+  'kaagaz', 'kagaz', 'aadhaar', 'aadhar', 'khasra', 'khatauni', 'bhulekh', 'passbook',
+  'apply', 'application', 'aavedan', 'register', 'registration', 'portal', 'csc', 'bank',
+  'locator', 'compare', 'comparison', 'dashboard', 'saved', 'pipeline', 'pension', 'installment',
+  'krishisetu', 'krishi mitra', 'beneficiary', 'landholding', 'hectare', 'acre', 'bigha'
+];
+
 // Domain Keyword Clusters for Accurate Intent & Topic Matching
 const KEYWORD_CLUSTERS = {
   irrigation: ['irrigation', 'drip', 'sprinkler', 'water', 'sinchai', 'jal', 'micro irrigation', 'per drop', 'pdmc', 'borewell', 'tubewell'],
@@ -25,6 +60,8 @@ class KrishiAIAssistant {
     this.isStreaming = false;
     this.chatHistory = [];
     this.lastContextScheme = null; // Memory for multi-turn conversations
+    this.lastMatchedList = []; // Alternative schemes from last query
+    this.userProfile = { landHectares: null, landLabel: null, farmerType: null };
     this.sessionId = 'km_session_' + Math.random().toString(36).substring(2, 10);
     this.chatCard = document.getElementById("aiChatCard");
     this.launcherBtn = document.getElementById("aiLauncherBtn");
@@ -137,15 +174,23 @@ class KrishiAIAssistant {
     // Try backend REST API first if available and online
     if (typeof KrishiApi !== 'undefined' && KrishiApi.isBackendOnline && KrishiApi.isBackendOnline()) {
       try {
-        const lang = AppState.currentLang;
-        const apiRes = await KrishiApi.sendChatMessage(userQuery, this.sessionId, lang);
+        const lang = (typeof AppState !== 'undefined' && AppState.currentLang) ? AppState.currentLang : 'en';
+        const apiRes = await KrishiApi.sendChatMessage(userQuery, this.sessionId, lang, this.chatHistory.slice(-8));
         if (apiRes && apiRes.success && apiRes.data && apiRes.data.reply) {
           thinkingElement.remove();
           const actionLinks = [];
-          if (apiRes.data.matchedSchemeSlug) {
+          const matchedId = apiRes.data.matchedSchemeSlug ||
+            (Array.isArray(apiRes.data.relevantSchemes) && apiRes.data.relevantSchemes[0] && apiRes.data.relevantSchemes[0].id);
+          if (matchedId && typeof openSchemeDetail === 'function') {
             actionLinks.push({
               label: lang === 'hi' ? 'विवरण देखें' : 'View Scheme',
-              action: () => openSchemeDetail(apiRes.data.matchedSchemeSlug)
+              action: () => openSchemeDetail(matchedId)
+            });
+          }
+          if (apiRes.data.actionUrl) {
+            actionLinks.push({
+              label: apiRes.data.actionLabel || (lang === 'hi' ? 'पेज खोलें →' : 'Open Page →'),
+              action: () => window.location.href = apiRes.data.actionUrl
             });
           }
           this.streamBotResponse(apiRes.data.reply, actionLinks);
@@ -164,67 +209,165 @@ class KrishiAIAssistant {
     }, 600);
   }
 
+  // Escape special regex characters
+  escapeRegex(str) {
+    return str.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  }
+
+  // Whole-word match helper so short tokens like "age" never match "storage" or "average"
+  hasWholeWord(text, word) {
+    if (!text || !word) return false;
+    const regex = new RegExp(`(^|[^a-z0-9\\u0900-\\u097F])${this.escapeRegex(word)}([^a-z0-9\\u0900-\\u097F]|$)`, 'i');
+    return regex.test(text);
+  }
+
+  // Check if query contains at least one KrishiSetu domain signal
+  hasDomainSignal(query) {
+    const q = query.toLowerCase();
+    if (APP_DOMAIN_SIGNALS.some(sig => this.hasWholeWord(q, sig) || (sig.includes(' ') && q.includes(sig)))) {
+      return true;
+    }
+    if (typeof SCHEMES_DATA !== 'undefined' && Array.isArray(SCHEMES_DATA)) {
+      const matchesScheme = SCHEMES_DATA.some(s =>
+        this.hasWholeWord(q, s.id.toLowerCase()) ||
+        this.hasWholeWord(q, s.code.toLowerCase()) ||
+        q.includes(s.name.toLowerCase()) ||
+        (s.nameHi && q.includes(s.nameHi.toLowerCase()))
+      );
+      if (matchesScheme) return true;
+    }
+    if (typeof LOANS_DATA !== 'undefined' && Array.isArray(LOANS_DATA)) {
+      const matchesLoan = LOANS_DATA.some(l =>
+        this.hasWholeWord(q, l.id.toLowerCase()) ||
+        this.hasWholeWord(q, l.code.toLowerCase()) ||
+        q.includes(l.name.toLowerCase()) ||
+        (l.nameHi && q.includes(l.nameHi.toLowerCase()))
+      );
+      if (matchesLoan) return true;
+    }
+    return false;
+  }
+
   // Detect query language (Hindi vs English)
   detectLanguage(text) {
     const devanagariPattern = /[\u0900-\u097F]/;
     if (devanagariPattern.test(text)) return 'hi';
-    const hindiTranslit = ['kya', 'kaise', 'batao', 'chahiye', 'yojana', 'kisano', 'kisan', 'sinchai', 'fasal', 'bima', 'anudan', 'patrata', 'dastavez'];
+    const hindiTranslit = ['kya', 'kaise', 'batao', 'chahiye', 'yojana', 'kisano', 'kisan', 'sinchai', 'fasal', 'bima', 'anudan', 'patrata', 'dastavez', 'tumhari', 'umar', 'kaun', 'aapka'];
     const words = text.toLowerCase().split(/\s+/);
     if (words.some(w => hindiTranslit.includes(w))) return 'hi';
-    return AppState.currentLang || 'en';
+    return (typeof AppState !== 'undefined' && AppState.currentLang) ? AppState.currentLang : 'en';
   }
 
-  // Intent Classification Engine
+  // Intent Classification Engine with Strict Scope Guardrails
   classifyIntent(query) {
     const q = query.toLowerCase().trim();
+    const hasDomain = this.hasDomainSignal(q);
 
-    if (/^(hi|hello|hey|namaste|pranam|ram ram|kese ho|how are you|good morning)/i.test(q)) {
+    // 1. Greetings
+    if (/^(hi|hello|hey|namaste|pranam|ram ram|kese ho|kaise ho|how are you|good morning|good afternoon|good evening|hii+|hola)[\s!?.]*$/i.test(q)) {
       return 'greeting';
     }
 
-    if (q.includes("weather") || q.includes("cricket") || q.includes("movie") || q.includes("politics") || q.includes("stock") || q.includes("crypto")) {
+    // 1b. Thanks / Acknowledgements
+    if (/^(thanks|thank you|thx|ty|dhanyawad|shukriya|ok|okay|got it|great|nice|helpful|bahut badhiya|theek hai)[\s!?.]*$/i.test(q)) {
+      return 'thanks';
+    }
+
+    // 1c. Follow-up on previous scheme/list ("tell me more", "other options", "what else")
+    if (this.lastContextScheme && /\b(other options|another scheme|more schemes|what else|tell me more|more details|next option|aur batao|aur koi)\b/i.test(q)) {
+      return 'follow_up';
+    }
+
+    // 2. Agent identity / personal questions (only when not asking about a scheme/farmer age limit)
+    const isAskingAboutAgent =
+      /\b(what'?s|what is|tell me)\s+(your|ur)\s+(age|name|gender|birthday|dob|location)\b/i.test(q) ||
+      /\b(how old are you|who are you|who made you|who created you|are you human|are you a robot|are you real|are you ai)\b/i.test(q) ||
+      /\b(what can you do|how can you help|what do you do)\b/i.test(q) ||
+      /(tumhari umar|aapki umar|aap kaun|tum kaun|aapka naam|tumhara naam|kya kar sakte ho)/i.test(q);
+    if (isAskingAboutAgent && !hasDomain) {
+      return 'agent_meta';
+    }
+
+    // 3. Explicit Out-of-Scope topics (unless clearly tied to a verified agri domain term)
+    const outOfScopePatterns = [
+      /\b(weather|forecast|temperature|rain tomorrow|cricket|ipl|football|soccer|world cup|match score)\b/i,
+      /\b(movie|movies|song|songs|music|netflix|youtube|actor|actress|bollywood|hollywood)\b/i,
+      /\b(politics|election|vote|minister|prime minister|president|party|bjp|congress)\b/i,
+      /\b(stock|stocks|share market|nifty|sensex|crypto|bitcoin|ethereum|forex)\b/i,
+      /\b(python|javascript|java|c\+\+|html|css|coding|programming|algorithm|leetcode)\b/i,
+      /\b(joke|poem|story|riddle|horoscope|astrology|zodiac|recipe|cook|biryani|pizza)\b/i,
+      /\b(capital of|who invented|who discovered|2\+2|math|solve equation|translate)\b/i
+    ];
+    if (!hasDomain && outOfScopePatterns.some(rx => rx.test(q))) {
       return 'out_of_scope';
     }
 
+    // 4. Saved Schemes / Dashboard Pipeline
     if (q.includes("my saved") || q.includes("saved scheme") || q.includes("mere saved") || q.includes("dashboard") || q.includes("my progress") || q.includes("application status")) {
       return 'my_saved';
     }
 
-    if (q.includes("compare") || q.includes("difference") || q.includes("vs") || q.includes("tulna")) {
+    // 5. App Navigation / Tools
+    if (
+      /\b(locator|nearest csc|nearest bank|csc center|bank branch|eligibility checker|check eligibility|compare schemes|compare loans)\b/i.test(q) ||
+      /(नजदीकी बैंक|सीएससी केंद्र|पात्रता जांच|तुलना करें)/i.test(q)
+    ) {
+      return 'app_navigation';
+    }
+
+    // 6. Compare
+    if (q.includes("compare") || q.includes("difference") || q.includes(" vs ") || q.includes("tulna")) {
       return 'compare';
     }
 
-    if (q.includes("document") || q.includes("paper") || q.includes("dastavez") || q.includes("kaagaz") || q.includes("proof") || q.includes("certificate") || q.includes("aadhaar")) {
+    // 7. Documents
+    if (q.includes("document") || q.includes("paper") || q.includes("dastavez") || q.includes("kaagaz") || q.includes("kagaz") || q.includes("proof") || q.includes("certificate") || q.includes("aadhaar") || q.includes("aadhar")) {
       return 'documents';
     }
 
+    // 8. How to Apply
     if (q.includes("apply") || q.includes("how to") || q.includes("procedure") || q.includes("step") || q.includes("process") || q.includes("kaise apply") || q.includes("aavedan")) {
       return 'how_to_apply';
     }
 
-    if (q.includes("eligible") || q.includes("eligibility") || q.includes("qualification") || q.includes("patra") || q.includes("who can apply") || q.includes("limit") || q.includes("acres") || q.includes("land")) {
+    // 9. Eligibility (including farmer age limits for schemes like PM-KMY)
+    if (q.includes("eligible") || q.includes("eligibility") || q.includes("qualification") || q.includes("patra") || q.includes("who can apply") || q.includes("limit") || q.includes("acres") || q.includes("land") || (hasDomain && /\bage\b/i.test(q))) {
       return 'eligibility';
     }
 
+    // 10. Benefits / Subsidy / Interest
     if (q.includes("subsidy") || q.includes("benefit") || q.includes("amount") || q.includes("money") || q.includes("paisa") || q.includes("kitna") || q.includes("interest rate") || q.includes("anudan")) {
       return 'benefits';
+    }
+
+    // 11. Gate: If there is NO domain signal AND no active context scheme for a follow-up, reject as out_of_scope
+    if (!hasDomain && !this.lastContextScheme) {
+      return 'out_of_scope';
     }
 
     return 'scheme_inquiry';
   }
 
-  // Keyword Cluster & Scheme Scoring Engine
+  // Keyword Cluster & Scheme Scoring Engine (Whole-word + Stopword Filtered)
   scoreAndRankSchemes(query) {
+    if (typeof SCHEMES_DATA === 'undefined' || !Array.isArray(SCHEMES_DATA)) return [];
     const q = query.toLowerCase();
-    const tokens = q.split(/[\s,?.!-]+/).filter(Boolean);
+    const tokens = q
+      .split(/[\s,?.!'"()-]+/)
+      .map(t => t.trim())
+      .filter(t => t.length > 2 && !ASSISTANT_STOPWORDS.has(t));
 
-    // Identify active domain clusters
+    // Identify active domain clusters using whole-word / phrase matching
     const activeClusters = [];
     Object.entries(KEYWORD_CLUSTERS).forEach(([domain, words]) => {
-      if (words.some(w => q.includes(w))) {
+      if (words.some(w => (w.includes(' ') ? q.includes(w) : this.hasWholeWord(q, w)))) {
         activeClusters.push(domain);
       }
     });
+
+    if (tokens.length === 0 && activeClusters.length === 0) {
+      return [];
+    }
 
     const scored = SCHEMES_DATA.map(scheme => {
       let score = 0;
@@ -237,19 +380,17 @@ class KrishiAIAssistant {
       const sKeywords = (scheme.keywords || []).map(k => k.toLowerCase());
 
       // Direct ID or Code exact match
-      if (q.includes(sId) || q.includes(sCode)) score += 60;
+      if (this.hasWholeWord(q, sId) || this.hasWholeWord(q, sCode)) score += 60;
 
       // Scheme Name Match
       if (q.includes(sName) || (sNameHi && q.includes(sNameHi))) score += 50;
 
-      // Direct Token Matches on Name
+      // Direct Whole-Word Token Matches (prevents "age" matching "storage")
       tokens.forEach(tok => {
-        if (tok.length > 2) {
-          if (sName.includes(tok)) score += 15;
-          if (sKeywords.some(k => k.includes(tok))) score += 10;
-          if (sCategory.includes(tok)) score += 8;
-          if (sTagline.includes(tok)) score += 5;
-        }
+        if (this.hasWholeWord(sName, tok)) score += 18;
+        if (sKeywords.some(k => this.hasWholeWord(k, tok))) score += 12;
+        if (this.hasWholeWord(sCategory, tok)) score += 10;
+        if (this.hasWholeWord(sTagline, tok)) score += 6;
       });
 
       // Cluster overlap scoring
@@ -271,30 +412,182 @@ class KrishiAIAssistant {
     });
 
     scored.sort((a, b) => b.score - a.score);
-    return scored.filter(s => s.score > 12);
+    return scored.filter(s => s.score >= 18);
+  }
+
+  // Loan Scoring Engine over LOANS_DATA
+  scoreAndRankLoans(query) {
+    if (typeof LOANS_DATA === 'undefined' || !Array.isArray(LOANS_DATA)) return [];
+    const q = query.toLowerCase();
+    const tokens = q
+      .split(/[\s,?.!'"()-]+/)
+      .map(t => t.trim())
+      .filter(t => t.length > 2 && !ASSISTANT_STOPWORDS.has(t));
+
+    if (tokens.length === 0) return [];
+
+    const scored = LOANS_DATA.map(loan => {
+      let score = 0;
+      const lId = loan.id.toLowerCase();
+      const lCode = loan.code.toLowerCase();
+      const lName = loan.name.toLowerCase();
+      const lNameHi = loan.nameHi ? loan.nameHi.toLowerCase() : '';
+      const lCategory = (loan.category || '').toLowerCase();
+      const lTagline = (loan.tagline || '').toLowerCase();
+
+      if (this.hasWholeWord(q, lId) || this.hasWholeWord(q, lCode)) score += 60;
+      if (q.includes(lName) || (lNameHi && q.includes(lNameHi))) score += 50;
+
+      tokens.forEach(tok => {
+        if (this.hasWholeWord(lName, tok)) score += 18;
+        if (this.hasWholeWord(lCategory, tok)) score += 10;
+        if (this.hasWholeWord(lTagline, tok)) score += 6;
+      });
+
+      return { loan, score };
+    });
+
+    scored.sort((a, b) => b.score - a.score);
+    return scored.filter(l => l.score >= 18);
+  }
+
+  // Extract farmer profile details (land size, farmer category) from natural language
+  extractUserProfile(query) {
+    const q = query.toLowerCase();
+    const acreMatch = q.match(/(\d+(?:\.\d+)?)\s*(acre|acres|एकड़)/i);
+    if (acreMatch) {
+      const acres = parseFloat(acreMatch[1]);
+      this.userProfile.landHectares = +(acres * 0.4047).toFixed(2);
+      this.userProfile.landLabel = `${acres} acres (~${this.userProfile.landHectares} ha)`;
+    }
+    const haMatch = q.match(/(\d+(?:\.\d+)?)\s*(hectare|hectares|ha|हेक्टेयर)/i);
+    if (haMatch) {
+      const ha = parseFloat(haMatch[1]);
+      this.userProfile.landHectares = ha;
+      this.userProfile.landLabel = `${ha} hectares`;
+    }
+    if (/\b(marginal|सीमांत)\b/i.test(q)) this.userProfile.farmerType = 'marginal';
+    else if (/\b(small|छोटे|लघु)\b/i.test(q)) this.userProfile.farmerType = 'small';
+    else if (/\b(medium|मध्यम)\b/i.test(q)) this.userProfile.farmerType = 'medium';
+    else if (/\b(large|बड़े)\b/i.test(q)) this.userProfile.farmerType = 'large';
   }
 
   // Response Generator with Strict Guardrails
   generateGroundedResponse(query, forcedScheme = null) {
     const lang = this.detectLanguage(query);
     const isHi = lang === 'hi';
-    const intent = this.classifyIntent(query);
+    this.extractUserProfile(query);
+    const intent = forcedScheme ? this.classifyIntent(query) : this.classifyIntent(query);
 
     // Intent 1: Greeting
     if (intent === 'greeting') {
       return {
         text: isHi
-          ? `नमस्ते किसान भाई! 🙏 मैं कृषि सेतु का **कृषि मित्र** AI हूँ।\n\nआप मुझसे किसी भी योजना (जैसे पीएम-किसान, केसीसी ऋण, ड्रिप सब्सिडी, सोलर पंप, फसल बीमा) की पात्रता, आवश्यक कागजात या आवेदन प्रक्रिया पूछ सकते हैं। आप क्या जानना चाहते हैं?`
-          : `Hello! 🙏 I am **Krishi Mitra**, your agricultural welfare guide.\n\nI can help you check eligibility, calculate subsidies, view required documents, and guide you through applications for 36+ verified schemes. How may I assist you today?`
+          ? `नमस्ते किसान भाई! 🙏 मैं कृषि सेतु का **कृषि मित्र** AI हूँ।\n\nआप मुझसे किसी भी योजना या किसान ऋण (जैसे पीएम-किसान, केसीसी ऋण, ड्रिप सब्सिडी, सोलर पंप, फसल बीमा) की पात्रता, आवश्यक कागजात या आवेदन प्रक्रिया पूछ सकते हैं। आप क्या जानना चाहते हैं?`
+          : `Hello! 🙏 I am **Krishi Mitra**, your KrishiSetu agricultural assistant.\n\nI can help you with verified agricultural schemes, farmer loans, subsidies, eligibility, required documents, and navigating KrishiSetu tools. How may I assist you today?`
       };
     }
 
-    // Intent 2: Out of Scope
+    // Intent 1b: Thanks / Acknowledgement
+    if (intent === 'thanks') {
+      const ctxName = this.lastContextScheme
+        ? (isHi ? this.lastContextScheme.nameHi : this.lastContextScheme.name)
+        : null;
+      return {
+        text: isHi
+          ? `आपका स्वागत है! 🙏${ctxName ? ` यदि आपको **${ctxName}** या किसी अन्य कृषि योजना/ऋण के बारे में और जानकारी चाहिए, तो बेझिझक पूछें।` : ' यदि आपको किसी और कृषि योजना या ऋण की जानकारी चाहिए, तो पूछ सकते हैं।'}`
+          : `You're welcome! 🙏${ctxName ? ` Let me know if you need documents, application steps, or anything else about **${ctxName}** or any other KrishiSetu scheme or loan.` : ' Feel free to ask anytime about agricultural schemes, farmer loans, or eligibility!'}`
+      };
+    }
+
+    // Intent 1c: Follow-up ("tell me more", "other options", "what else")
+    if (intent === 'follow_up') {
+      const altList = this.lastMatchedList.filter(s => !this.lastContextScheme || s.id !== this.lastContextScheme.id);
+      if (altList.length > 0) {
+        const nextScheme = altList[0];
+        this.lastContextScheme = nextScheme;
+        return {
+          text: isHi
+            ? `यहाँ एक और उपयुक्त विकल्प है: **${nextScheme.nameHi} (${nextScheme.code})**\n\n💰 **मुख्य लाभ:** ${nextScheme.subsidyHighlightHi || nextScheme.subsidyHighlight}\n📝 **विवरण:** ${nextScheme.taglineHi || nextScheme.tagline}\n\nक्या आप इसके दस्तावेज़ या आवेदन प्रक्रिया देखना चाहेंगे?`
+            : `Here is another matching option: **${nextScheme.name} (${nextScheme.code})**\n\n💰 **Key Benefit:** ${nextScheme.subsidyHighlight}\n📝 **Overview:** ${nextScheme.tagline}\n\nWould you like to see its required documents or how to apply?`,
+          actionLinks: [
+            { label: isHi ? 'दस्तावेज़ देखें' : 'View Documents', action: () => this.sendMessage(`Documents for ${nextScheme.name}`) },
+            { label: isHi ? 'विवरण खोलें' : 'View Full Details', action: () => openSchemeDetail(nextScheme.id) }
+          ]
+        };
+      }
+      if (this.lastContextScheme) {
+        return {
+          text: isHi
+            ? `**${this.lastContextScheme.nameHi}** के बारे में आप मुझसे ये पूछ सकते हैं:\n• इसके लिए कौनसे दस्तावेज़ चाहिए?\n• आवेदन कैसे करें?\n• क्या मैं पात्र हूँ?`
+            : `For **${this.lastContextScheme.name}**, you can ask me:\n• What documents are required?\n• How do I apply step-by-step?\n• Am I eligible with my landholding?`,
+          actionLinks: [
+            { label: isHi ? 'दस्तावेज़' : 'Documents', action: () => this.sendMessage(`Documents for ${this.lastContextScheme.name}`) },
+            { label: isHi ? 'आवेदन प्रक्रिया' : 'How to Apply', action: () => this.sendMessage(`How to apply for ${this.lastContextScheme.name}`) }
+          ]
+        };
+      }
+    }
+
+    // Intent 2: Agent Identity / Meta Questions (e.g., "whats your age", "who are you")
+    if (intent === 'agent_meta') {
+      return {
+        text: isHi
+          ? `मैं **कृषि मित्र** हूँ — कृषि सेतु ऐप का AI सहायक, इसलिए मेरी कोई व्यक्तिगत उम्र नहीं है! 😊\n\nमैं केवल **कृषि सेतु** के दायरे में आने वाले विषयों पर उत्तर देता हूँ:\n• सरकारी कृषि योजनाएं और सब्सिडी (PM-KISAN, PMFBY, PM-KUSUM, PMKSY आदि)\n• किसान ऋण (KCC, ट्रैक्टर, डेयरी, कोल्ड स्टोरेज लोन)\n• पात्रता जांच, दस्तावेज़ सूची और आवेदन प्रक्रिया\n• ऐप टूल (पात्रता चेकर, तुलना, नज़दीकी CSC/बैंक लोकेटर)\n\nआप किस योजना या ऋण के बारे में जानना चाहते हैं?`
+          : `I am **Krishi Mitra**, KrishiSetu's AI assistant — so I don't have a personal age! 😊\n\nI am strictly scoped to answer questions within the **KrishiSetu** app:\n• Government agricultural schemes & subsidies (PM-KISAN, PMFBY, PM-KUSUM, PMKSY, etc.)\n• Farmer & agricultural loans (KCC, tractor, dairy, warehouse/storage loans)\n• Eligibility criteria, required documents & step-by-step application guides\n• KrishiSetu tools (Eligibility Checker, Compare, CSC/Bank Locator, Dashboard)\n\nWhat scheme, loan, or app feature can I help you with?`
+      };
+    }
+
+    // Intent 3: Out of Scope
     if (intent === 'out_of_scope') {
       return {
         text: isHi
-          ? `क्षमा करें, मैं केवल कृषि कल्याण योजनाओं, सब्सिडी, किसान ऋण और आवेदन मार्गदर्शन से संबंधित प्रश्नों का उत्तर दे सकता हूँ।\n\nकृपया कृषि या सरकारी योजनाओं से संबंधित प्रश्न पूछें (जैसे: ड्रिप सब्सिडी, केसीसी ऋण, या फसल बीमा)।`
-          : `I am specialized specifically in Indian agricultural welfare schemes, subsidies, and farmer application guidance.\n\nPlease ask a farming or welfare-related question (e.g. drip irrigation subsidy, KCC loan at 4%, or PM-KISAN eligibility).`
+          ? `क्षमा करें, मैं केवल **कृषि सेतु** ऐप के दायरे में आने वाले प्रश्नों (कृषि कल्याण योजनाएं, सब्सिडी, किसान ऋण, पात्रता, दस्तावेज़ और ऐप सुविधाएं) का उत्तर दे सकता हूँ।\n\nकृपया कृषि योजना, किसान ऋण या ऐप टूल से जुड़ा प्रश्न पूछें (उदाहरण: "PM-KISAN के दस्तावेज़", "KCC ऋण ब्याज दर", या "सोलर पंप सब्सिडी")।`
+          : `I can only answer questions within the scope of the **KrishiSetu** app — Indian agricultural schemes, farmer loans, subsidies, eligibility, required documents, and app tools.\n\nPlease ask a question related to KrishiSetu (for example: *"PM-KISAN eligibility"*, *"KCC loan interest rate"*, *"PM-KUSUM solar pump subsidy"*, or *"Where is the CSC locator?"*).`
+      };
+    }
+
+    // Intent 4: App Navigation
+    if (intent === 'app_navigation') {
+      const q = query.toLowerCase();
+      if (q.includes('locator') || q.includes('csc') || q.includes('bank') || q.includes('नजदीकी') || q.includes('सीएससी')) {
+        return {
+          text: isHi
+            ? `📍 आप **CSC एवं बैंक लोकेटर** पेज पर अपने नज़दीकी कॉमन सर्विस सेंटर (CSC) और कृषि बैंक शाखा की जानकारी देख सकते हैं।`
+            : `📍 You can find nearby Common Service Centres (CSCs) and agricultural bank branches using our **CSC & Bank Locator** tool.`,
+          actionLinks: [{ label: isHi ? 'लोकेटर खोलें →' : 'Open Locator →', action: () => window.location.href = 'locator.html' }]
+        };
+      }
+      if (q.includes('loan') || q.includes('ऋण')) {
+        return {
+          text: isHi
+            ? `🏦 आप **ऋण पात्रता चेकर** या **ऋण तुलना** टूल से अपने लिए सबसे उपयुक्त किसान ऋण खोज सकते हैं।`
+            : `🏦 You can check your farmer loan eligibility or compare agricultural loans using KrishiSetu's dedicated loan tools.`,
+          actionLinks: [
+            { label: isHi ? 'ऋण पात्रता जांचें →' : 'Loan Eligibility →', action: () => window.location.href = 'loan-eligibility.html' },
+            { label: isHi ? 'ऋण तुलना →' : 'Compare Loans →', action: () => window.location.href = 'loan-compare.html' }
+          ]
+        };
+      }
+      if (q.includes('compare') || q.includes('तुलना')) {
+        return {
+          text: isHi
+            ? `⚖️ आप **तुलना (Compare)** पेज पर दो या अधिक कृषि योजनाओं या ऋणों की सब्सिडी और पात्रता की तुलना कर सकते हैं।`
+            : `⚖️ You can compare subsidies, eligibility, and benefits side-by-side on our **Compare** pages.`,
+          actionLinks: [
+            { label: isHi ? 'योजना तुलना →' : 'Compare Schemes →', action: () => window.location.href = 'compare.html' },
+            { label: isHi ? 'ऋण तुलना →' : 'Compare Loans →', action: () => window.location.href = 'loan-compare.html' }
+          ]
+        };
+      }
+      return {
+        text: isHi
+          ? `🎯 आप अपनी भूमि, राज्य और किसान श्रेणी के अनुसार **पात्रता चेकर (Eligibility Checker)** से उपयुक्त योजनाएं और ऋण खोज सकते हैं।`
+          : `🎯 Use the **Eligibility Checker** to find schemes and loans tailored to your landholding, state, and farmer category.`,
+        actionLinks: [
+          { label: isHi ? 'योजना पात्रता →' : 'Scheme Eligibility →', action: () => window.location.href = 'eligibility.html' },
+          { label: isHi ? 'ऋण पात्रता →' : 'Loan Eligibility →', action: () => window.location.href = 'loan-eligibility.html' }
+        ]
       };
     }
 
@@ -333,15 +626,83 @@ class KrishiAIAssistant {
       };
     }
 
-    // Scheme Matching & Context Recovery
+    // Scheme & Loan Matching + Context Recovery
     let matches = this.scoreAndRankSchemes(query);
-    let topMatch = matches.length > 0 ? matches[0].scheme : null;
+    let topMatch = forcedScheme || (matches.length > 0 ? matches[0].scheme : null);
+
+    // If user is asking about a loan and no stronger scheme matched, check LOANS_DATA
+    const loanMatches = this.scoreAndRankLoans(query);
+    const topLoan = loanMatches.length > 0 ? loanMatches[0].loan : null;
+    if (!forcedScheme && topLoan && (/\b(loan|loans|credit|kcc|emi|collateral|tenure|interest|rin|karz|ऋण|लोन)\b/i.test(query) || !topMatch || loanMatches[0].score > (matches[0] ? matches[0].score : 0))) {
+      const lName = isHi ? (topLoan.nameHi || topLoan.name) : topLoan.name;
+      const lRate = isHi ? (topLoan.interestRateHi || topLoan.interestRate) : topLoan.interestRate;
+      const lMax = isHi ? (topLoan.maxLoanAmountHi || topLoan.maxLoanAmount) : topLoan.maxLoanAmount;
+      const lColl = isHi ? (topLoan.collateralHi || topLoan.collateral) : topLoan.collateral;
+      const lTenure = isHi ? (topLoan.repaymentTenureHi || topLoan.repaymentTenure) : topLoan.repaymentTenure;
+      const lBenefits = (isHi && topLoan.benefitsHi) ? topLoan.benefitsHi : (topLoan.benefits || []);
+
+      const loanText = isHi
+        ? `🏦 **${lName} (${topLoan.code})**\n` +
+          `🏛️ **जारीकर्ता:** ${topLoan.issuingBodyHi || topLoan.issuingBody}\n` +
+          `💰 **ब्याज दर:** ${lRate}\n` +
+          `📊 **अधिकतम ऋण सीमा:** ${lMax}\n` +
+          `🔒 **गारंटी / कोलेटरल:** ${lColl}\n` +
+          `⏳ **भुगतान अवधि:** ${lTenure}\n\n` +
+          (lBenefits.length ? `✅ **मुख्य लाभ:**\n${lBenefits.slice(0, 3).map(b => `• ${b}`).join('\n')}\n\n` : '') +
+          `🛡️ *Source: KrishiSetu Verified Loan Directory (Last verified: ${topLoan.lastVerified})*`
+        : `🏦 **${lName} (${topLoan.code})**\n` +
+          `🏛️ **Issuing Authority:** ${topLoan.issuingBody}\n` +
+          `💰 **Interest Rate:** ${lRate}\n` +
+          `📊 **Max Loan Amount:** ${lMax}\n` +
+          `🔒 **Collateral:** ${lColl}\n` +
+          `⏳ **Repayment Tenure:** ${lTenure}\n\n` +
+          (lBenefits.length ? `✅ **Key Benefits:**\n${lBenefits.slice(0, 3).map(b => `• ${b}`).join('\n')}\n\n` : '') +
+          `🛡️ *Source: KrishiSetu Verified Loan Directory (Last verified: ${topLoan.lastVerified})*`;
+
+      const loanActions = [
+        { label: isHi ? 'सभी ऋण देखें →' : 'Explore Loans →', action: () => window.location.href = 'loans.html' }
+      ];
+      if (topLoan.applyUrl) {
+        loanActions.push({
+          label: isHi ? 'आवेदन करें ↗' : 'Apply Directly ↗',
+          action: () => window.open(topLoan.applyUrl, '_blank', 'noopener,noreferrer')
+        });
+      }
+      return { text: loanText, actionLinks: loanActions };
+    }
 
     // Handle follow-up queries using session memory
-    if (!topMatch && this.lastContextScheme && (intent === 'documents' || intent === 'how_to_apply' || intent === 'eligibility' || intent === 'benefits')) {
+    if (matches.length > 0) {
+      this.lastMatchedList = matches.slice(0, 3).map(m => m.scheme);
+    }
+
+    if (!topMatch && this.lastContextScheme && (intent === 'documents' || intent === 'how_to_apply' || intent === 'eligibility' || intent === 'benefits' || intent === 'compare')) {
       topMatch = this.lastContextScheme;
     } else if (topMatch) {
       this.lastContextScheme = topMatch;
+    }
+
+    // Intent: Side-by-side comparison of 2 schemes
+    if (intent === 'compare' && matches.length >= 2) {
+      const s1 = matches[0].scheme;
+      const s2 = matches[1].scheme;
+      const compareText = isHi
+        ? `⚖️ **तुलना: ${s1.nameHi} बनाम ${s2.nameHi}**\n\n` +
+          `1️⃣ **${s1.nameHi} (${s1.code})**\n• **सब्सिडी/लाभ:** ${s1.subsidyHighlightHi || s1.subsidyHighlight}\n• **भूमि सीमा:** ${s1.minLand}–${s1.maxLand >= 999 ? 'असीमित' : s1.maxLand + ' हेक्टेयर'}\n\n` +
+          `2️⃣ **${s2.nameHi} (${s2.code})**\n• **सब्सिडी/लाभ:** ${s2.subsidyHighlightHi || s2.subsidyHighlight}\n• **भूमि सीमा:** ${s2.minLand}–${s2.maxLand >= 999 ? 'असीमित' : s2.maxLand + ' हेक्टेयर'}\n\n` +
+          `💡 *विस्तृत तुलना के लिए आप हमारे Compare पेज का उपयोग कर सकते हैं।*`
+        : `⚖️ **Comparison: ${s1.name} vs ${s2.name}**\n\n` +
+          `1️⃣ **${s1.name} (${s1.code})**\n• **Benefit/Subsidy:** ${s1.subsidyHighlight}\n• **Landholding:** ${s1.minLand} to ${s1.maxLand >= 999 ? 'No upper limit' : s1.maxLand + ' ha'}\n• **Target:** ${s1.targetBeneficiary}\n\n` +
+          `2️⃣ **${s2.name} (${s2.code})**\n• **Benefit/Subsidy:** ${s2.subsidyHighlight}\n• **Landholding:** ${s2.minLand} to ${s2.maxLand >= 999 ? 'No upper limit' : s2.maxLand + ' ha'}\n• **Target:** ${s2.targetBeneficiary}\n\n` +
+          `💡 *Want to compare more fields? Open our side-by-side Compare tool.*`;
+      return {
+        text: compareText,
+        actionLinks: [
+          { label: isHi ? 'तुलना पेज खोलें →' : 'Open Compare Tool →', action: () => window.location.href = 'compare.html' },
+          { label: s1.code, action: () => openSchemeDetail(s1.id) },
+          { label: s2.code, action: () => openSchemeDetail(s2.id) }
+        ]
+      };
     }
 
     // No grounded match found
@@ -391,15 +752,25 @@ class KrishiAIAssistant {
         : `🚀 **How to Apply for ${topMatch.name} (${topMatch.code}):**\n\n` +
           topMatch.procedure.map(p => `**Step ${p.step}: ${p.title}**\n${p.desc}`).join('\n\n');
     } else if (intent === 'eligibility') {
+      let profileNote = '';
+      if (this.userProfile.landHectares !== null) {
+        const ha = this.userProfile.landHectares;
+        const fitsLand = ha >= topMatch.minLand && ha <= topMatch.maxLand;
+        profileNote = isHi
+          ? `\n\n✅ **आपकी भूमि (${this.userProfile.landLabel}) के अनुसार:** ${fitsLand ? 'आप भूमि सीमा के अंतर्गत पात्र हैं!' : `इस योजना की सीमा ${topMatch.minLand}–${topMatch.maxLand} हेक्टेयर है।`}`
+          : `\n\n✅ **Based on your landholding (${this.userProfile.landLabel}):** ${fitsLand ? 'You meet the landholding requirement for this scheme!' : `Note: This scheme specifies ${topMatch.minLand} to ${topMatch.maxLand} hectares.`}`;
+      }
       responseText = isHi
         ? `🎯 **${topMatch.nameHi} (${topMatch.code}) - पात्रता आवश्यकताएं (Requirements):**\n\n` +
           aiElig.map(e => `• ${e}`).join('\n') +
           `\n\n**लक्षित लाभार्थी:** ${aiTarget}\n` +
-          `**भूमि सीमा:** ${topMatch.minLand} से ${topMatch.maxLand >= 999 ? 'कोई ऊपरी सीमा नहीं' : topMatch.maxLand + ' हेक्टेयर'}`
+          `**भूमि सीमा:** ${topMatch.minLand} से ${topMatch.maxLand >= 999 ? 'कोई ऊपरी सीमा नहीं' : topMatch.maxLand + ' हेक्टेयर'}` +
+          profileNote
         : `🎯 **Eligibility Criteria for ${topMatch.name} (${topMatch.code}):**\n\n` +
           topMatch.eligibility.map(e => `• ${e}`).join('\n') +
           `\n\n**Target Beneficiary:** ${topMatch.targetBeneficiary}\n` +
-          `**Landholding:** ${topMatch.minLand} to ${topMatch.maxLand >= 999 ? 'No upper limit' : topMatch.maxLand + ' Hectares'}`;
+          `**Landholding:** ${topMatch.minLand} to ${topMatch.maxLand >= 999 ? 'No upper limit' : topMatch.maxLand + ' Hectares'}` +
+          profileNote;
     } else if (intent === 'benefits') {
       responseText = isHi
         ? `💰 **${topMatch.nameHi} (${topMatch.code}) - वित्तीय लाभ एवं सब्सिडी:**\n\n` +
