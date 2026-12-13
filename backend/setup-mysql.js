@@ -25,6 +25,7 @@ async function setupDatabase(rootPassword = '', appPassword = 'KrishiSetu@2026')
       port,
       user: rootUser,
       password: rootPassword,
+      allowPublicKeyRetrieval: true,
       multipleStatements: true
     });
     console.log('✅ Connected to MySQL successfully as root.');
@@ -66,6 +67,7 @@ async function setupDatabase(rootPassword = '', appPassword = 'KrishiSetu@2026')
       user: 'krishisetu_app',
       password: appPassword,
       database: 'krishisetu',
+      allowPublicKeyRetrieval: true,
       multipleStatements: true
     });
 
