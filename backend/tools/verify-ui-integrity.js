@@ -77,6 +77,20 @@ assert.ok(hdrKeys.includes('Content-Security-Policy'), 'vercel.json missing CSP'
 assert.ok(fs.existsSync(path.join(root, 'robots.txt')), 'robots.txt missing');
 assert.ok(fs.existsSync(path.join(root, '.well-known', 'security.txt')), '.well-known/security.txt missing');
 
+// 8. Top-nav Check Eligibility cleanup & intact farmland isoFarmBlocks
+for (const file of ['index.html', 'schemes.html', 'loans.html', 'eligibility.html', 'compare.html', 'dashboard.html', 'locator.html']) {
+  const c = fs.readFileSync(path.join(root, file), 'utf8');
+  assert.ok(!c.includes('navCheckEligibility') && !c.includes('navLoanEligibility'), `${file} still contains removed top-nav Check Eligibility button`);
+  assert.ok(c.includes('id="sideNavPanel"') && c.includes('data-i18n="navEligibility"'), `${file} missing sidebar Eligibility Checker link`);
+}
+const indexHtml = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
+assert.ok(indexHtml.includes('data-i18n="heroCtaEligibility"'), 'index.html missing hero Check My Eligibility CTA');
+assert.ok(indexHtml.includes('class="iso-farm-terrain"') && !indexHtml.includes('iso-wireframe-chassis'), 'index.html must use iso-farm-terrain instead of iso-wireframe-chassis');
+assert.ok(indexHtml.includes('id="isoFarmBlocks"') && indexHtml.includes('id="voltConnectorPath"') && indexHtml.includes('id="voltConnectorDot"'), 'index.html missing interactive SVG hooks');
+for (const id of ['pm-kisan', 'pmfby', 'pm-kusum', 'kcc', 'smam', 'pkvy']) {
+  assert.ok(indexHtml.includes(`data-scheme-id="${id}"`), `index.html missing iso-scheme-block for ${id}`);
+}
+
 console.log('ALL UI, TIMELINE & SAFE BROWSING INTEGRITY CHECKS PASSED:', {
   htmlFilesChecked: htmlFiles.length,
   securityHeaders: hdrKeys.length
