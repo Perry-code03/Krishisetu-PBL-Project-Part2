@@ -96,6 +96,12 @@ assert.ok(indexHtml.includes('class="btn-outline cap-compare-btn"'), 'index.html
 assert.ok(styleCss.includes('.cap-compare-btn'), 'style.css missing .cap-compare-btn rule');
 assert.ok(appJs.includes('cap2Btn: "Compare Matrix →"') && appJs.includes('cap2Btn: "योजना तुलना करें →"'), 'app.js missing concise cap2Btn labels');
 
+// 10. Eligibility Step 1 alignment & stepper track centering
+const eligHtml = fs.readFileSync(path.join(root, 'eligibility.html'), 'utf8');
+assert.ok(eligHtml.includes('class="wiz-field-col"') && eligHtml.includes('class="wiz-field-full"'), 'eligibility.html missing Step 1 alignment wrappers');
+assert.ok(eligHtml.includes('class="wiz-helper-note"'), 'eligibility.html missing Step 1 helper note');
+assert.ok(styleCss.includes('#wizardStep1 .form-input') && styleCss.includes('left: 56px;'), 'style.css missing Step 1 46px height or centered stepper track');
+
 console.log('ALL UI, TIMELINE & SAFE BROWSING INTEGRITY CHECKS PASSED:', {
   htmlFilesChecked: htmlFiles.length,
   securityHeaders: hdrKeys.length
