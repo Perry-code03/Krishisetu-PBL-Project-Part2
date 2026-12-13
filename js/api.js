@@ -7,8 +7,10 @@
 const KrishiApi = (function () {
   const config = window.KrishiConfig || {
     apiBaseUrl: 'http://localhost:8080/api',
+    enableLocalFallback: true,
     tokenKey: 'krishi_auth_token',
     userKey: 'krishi_auth_user',
+    demoUsersKey: 'krishi_demo_users',
     langKey: 'krishi_lang',
     savedSchemesKey: 'krishi_saved_schemes',
     progressKey: 'krishi_app_progress'
@@ -55,6 +57,49 @@ const KrishiApi = (function () {
 
   function isLoggedIn() {
     return !!getToken() && !!getCurrentUser();
+  }
+
+  function isBackendUnavailable(res) {
+    return !res || res.offline === true || res.status === 0 || [404, 405, 502, 503, 504].includes(res.status);
+  }
+
+  function isDemoSession() {
+    const token = getToken();
+    return typeof token === 'string' && token.startsWith('demo-local-');
+  }
+
+  async function hashDemoPassword(rawPassword) {
+    const input = String(rawPassword || '');
+    if (typeof window !== 'undefined' && window.crypto && window.crypto.subtle && typeof TextEncoder !== 'undefined') {
+      const encoded = new TextEncoder().encode(input);
+      const digest = await window.crypto.subtle.digest('SHA-256', encoded);
+      return Array.from(new Uint8Array(digest)).map(b => b.toString(16).padStart(2, '0')).join('');
+    }
+    // Deterministic JS fallback when Web Crypto subtle is unavailable (e.g., Node/non-HTTPS test env)
+    let h1 = 0x811c9dc5;
+    let h2 = 0x9e3779b9;
+    for (let i = 0; i < input.length; i++) {
+      const ch = input.charCodeAt(i);
+      h1 = Math.imul(h1 ^ ch, 0x01000193) >>> 0;
+      h2 = Math.imul(h2 ^ (ch + i), 0x85ebca6b) >>> 0;
+    }
+    return `fnv-${h1.toString(16).padStart(8, '0')}-${h2.toString(16).padStart(8, '0')}`;
+  }
+
+  function getDemoUsers() {
+    try {
+      const raw = localStorage.getItem(config.demoUsersKey || 'krishi_demo_users');
+      const parsed = raw ? JSON.parse(raw) : [];
+      return Array.isArray(parsed) ? parsed : [];
+    } catch (e) {
+      return [];
+    }
+  }
+
+  function saveDemoUsers(users) {
+    try {
+      localStorage.setItem(config.demoUsersKey || 'krishi_demo_users', JSON.stringify(users || []));
+    } catch (e) {}
   }
 
   // Check if backend is reachable (cached with short TTL)
@@ -120,6 +165,7 @@ const KrishiApi = (function () {
       return {
         success: false,
         offline: true,
+        status: 0,
         error: { message: 'Network error: Backend server is not reachable.', original: err }
       };
     }
