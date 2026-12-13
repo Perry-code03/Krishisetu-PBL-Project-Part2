@@ -174,7 +174,8 @@ node backend/tools/verify-ui-integrity.js
 npm run check-links
 ```
 
-### Security Hardening & Non-Government Disclaimer
+### Security Hardening & UI Polish
+* **Hero Farmland Graphic & Button Parity:** `index.html` renders a layered isometric Indian farmland terrain (`.iso-farm-terrain` with soil slab, terraced plot, crop furrows, irrigation canal, wheat accents, granary, and solar panel) beneath the 6 interactive `#isoFarmBlocks`, alongside single-line `.cap-compare-btn` button parity and a streamlined top navbar (`Saved` + `Login / Sign Up`).
 * **Academic PBL Scope:** KrishiSetu is an independent student PBL directory and is **not** affiliated with the Government of India or any bank. Auth pages (`login.html`, `signup.html`) are demo-only workspaces with explicit non-government disclaimers.
 * **Vercel Security Headers:** `vercel.json` enforces HSTS, CSP, `Permissions-Policy`, `X-Content-Type-Options`, `X-Frame-Options`, and `Referrer-Policy`, alongside `robots.txt` and `.well-known/security.txt`. See `docs/SAFE_BROWSING_REVIEW.md` for details.
 
