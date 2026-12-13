@@ -246,7 +246,39 @@ const KrishiApi = (function () {
       if (res.success && res.data && res.data.token) {
         setToken(res.data.token);
         setCurrentUser(res.data.user);
+        return res;
       }
+
+      if (config.enableLocalFallback && isBackendUnavailable(res)) {
+        const rawIdentifier = (login || '').trim();
+        const normalizedId = rawIdentifier.toLowerCase();
+        const users = getDemoUsers();
+        const matched = users.find(u =>
+          (u.email && u.email.toLowerCase() === normalizedId) ||
+          (u.mobile && u.mobile.trim() === rawIdentifier)
+        );
+        if (!matched) {
+          return {
+            success: false,
+            error: { message: 'No local demo profile found for this Contact ID or email. Please create an account first.' }
+          };
+        }
+
+        const candidateHash = await hashDemoPassword(password || '');
+        if (candidateHash !== matched.passwordHash) {
+          return {
+            success: false,
+            error: { message: 'Incorrect password. Please check your password and try again.' }
+          };
+        }
+
+        const { passwordHash: _stripped, ...safeUser } = matched;
+        const token = 'demo-local-' + Date.now();
+        setToken(token);
+        setCurrentUser(safeUser);
+        return { success: true, data: { token, user: safeUser }, fallback: true };
+      }
+
       return res;
     },
 
