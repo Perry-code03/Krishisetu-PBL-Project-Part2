@@ -283,19 +283,27 @@ const KrishiApi = (function () {
     },
 
     async logout() {
-      try {
-        await request('/auth/logout', { method: 'POST' });
-      } catch (ignored) {}
+      if (!isDemoSession()) {
+        try {
+          await request('/auth/logout', { method: 'POST' });
+        } catch (ignored) {}
+      }
       setToken(null);
       setCurrentUser(null);
     },
 
     async fetchCurrentUser() {
       if (!getToken()) return null;
+      if (isDemoSession()) {
+        return getCurrentUser();
+      }
       const res = await request('/auth/me', { method: 'GET' });
       if (res.success && res.data) {
         setCurrentUser(res.data);
         return res.data;
+      }
+      if (config.enableLocalFallback && isBackendUnavailable(res)) {
+        return getCurrentUser();
       }
       return null;
     },
@@ -415,6 +423,9 @@ const KrishiApi = (function () {
 
     async mergeGuestSaved(schemeIds) {
       if (!isLoggedIn() || !schemeIds || !schemeIds.length) return;
+      if (isDemoSession()) {
+        return { success: true, fallback: true };
+      }
       return request('/me/saved/merge', { method: 'POST', body: JSON.stringify({ schemeIds }) });
     },
 
