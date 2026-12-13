@@ -1,0 +1,127 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#000000" />
+    </marker>
+    <style>
+      .bg { fill: #6B4EFF; }
+      .box-green { fill: #34D399; stroke: #065F46; stroke-width: 1.5; }
+      .box-lime { fill: #BEF264; stroke: #3F6212; stroke-width: 1.5; }
+      .label { font-family: Arial, Helvetica, sans-serif; font-size: 18px; font-weight: 700; fill: #000000; text-anchor: middle; dominant-baseline: middle; }
+      .title-label { font-family: Arial, Helvetica, sans-serif; font-size: 22px; font-weight: 700; fill: #000000; text-anchor: middle; dominant-baseline: middle; letter-spacing: 0.5px; }
+      .line { fill: none; stroke: #000000; stroke-width: 2.5; stroke-linejoin: round; stroke-linecap: round; }
+    </style>
+  </defs>
+
+  <!-- Background -->
+  <rect class="bg" x="0" y="0" width="1600" height="900" />
+
+  <!-- Top Row: Actors -->
+  <rect class="box-green" x="450" y="40" width="250" height="70" rx="4" />
+  <text class="label" x="575" y="66">FARMER / END</text>
+  <text class="label" x="575" y="90">USER</text>
+
+  <rect class="box-lime" x="880" y="40" width="250" height="70" rx="4" />
+  <text class="label" x="1005" y="75">ADMINISTRATOR</text>
+
+  <!-- Actors -> Home Page -->
+  <polyline class="line" points="575,110 575,145 1005,145 1005,110" />
+  <polyline class="line" points="790,145 175,145 175,190" marker-end="url(#arrow)" />
+
+  <!-- Administrator -> Database -->
+  <polyline class="line" points="1130,75 1515,75 1515,637 1470,637" marker-end="url(#arrow)" />
+
+  <!-- Row 2: Main Navigation Flow -->
+  <rect class="box-green" x="70" y="190" width="210" height="75" rx="4" />
+  <text class="label" x="175" y="228">HOME PAGE</text>
+
+  <rect class="box-lime" x="350" y="190" width="210" height="75" rx="4" />
+  <text class="label" x="455" y="217">SCHEME</text>
+  <text class="label" x="455" y="241">FINDER</text>
+
+  <rect class="box-green" x="630" y="190" width="210" height="75" rx="4" />
+  <text class="label" x="735" y="217">SCHEME</text>
+  <text class="label" x="735" y="241">DETAILS</text>
+
+  <rect class="box-green" x="910" y="190" width="220" height="75" rx="4" />
+  <text class="label" x="1020" y="217">ELIGIBILITY</text>
+  <text class="label" x="1020" y="241">CHECKER</text>
+
+  <rect class="box-lime" x="1200" y="190" width="230" height="75" rx="4" />
+  <text class="label" x="1315" y="217">DOCUMENT</text>
+  <text class="label" x="1315" y="241">CHECKLIST</text>
+
+  <!-- Row 2 Horizontal Arrows -->
+  <line class="line" x1="280" y1="227" x2="350" y2="227" marker-end="url(#arrow)" />
+  <line class="line" x1="560" y1="227" x2="630" y2="227" marker-end="url(#arrow)" />
+  <line class="line" x1="840" y1="227" x2="910" y2="227" marker-end="url(#arrow)" />
+  <line class="line" x1="1130" y1="227" x2="1200" y2="227" marker-end="url(#arrow)" />
+
+  <!-- Branch Bus below Row 2 -->
+  <line class="line" x1="455" y1="265" x2="455" y2="302" />
+  <line class="line" x1="735" y1="265" x2="735" y2="302" />
+  <line class="line" x1="1020" y1="265" x2="1020" y2="302" />
+  <line class="line" x1="1315" y1="265" x2="1315" y2="302" />
+  <line class="line" x1="455" y1="302" x2="1315" y2="302" />
+
+  <!-- Left Auth Branch -->
+  <line class="line" x1="175" y1="265" x2="175" y2="340" marker-end="url(#arrow)" />
+  <rect class="box-lime" x="70" y="340" width="210" height="70" rx="4" />
+  <text class="label" x="175" y="375">LOGIN</text>
+
+  <line class="line" x1="175" y1="410" x2="175" y2="475" marker-end="url(#arrow)" />
+  <rect class="box-green" x="50" y="475" width="250" height="95" rx="4" />
+  <text class="label" x="175" y="501">USER</text>
+  <text class="label" x="175" y="523">AUTHENTICATION</text>
+  <text class="label" x="175" y="545">&amp; PROFILE MGMT</text>
+
+  <line class="line" x1="300" y1="522" x2="390" y2="522" marker-end="url(#arrow)" />
+  <rect class="box-lime" x="390" y="487" width="210" height="70" rx="4" />
+  <text class="label" x="495" y="522">SAVED SCHEMES</text>
+
+  <line class="line" x1="600" y1="522" x2="710" y2="522" marker-end="url(#arrow)" />
+  <rect class="box-green" x="710" y="487" width="230" height="70" rx="4" />
+  <text class="label" x="825" y="511">OFFICIAL GOVT.</text>
+  <text class="label" x="825" y="535">WEBSITES</text>
+
+  <!-- Row 3: Support & Assistant Modules -->
+  <line class="line" x1="485" y1="302" x2="485" y2="340" marker-end="url(#arrow)" />
+  <rect class="box-green" x="370" y="340" width="230" height="75" rx="4" />
+  <text class="label" x="485" y="366">LOANS &amp; FINANCIAL</text>
+  <text class="label" x="485" y="390">SUPPORT</text>
+
+  <line class="line" x1="835" y1="302" x2="835" y2="340" marker-end="url(#arrow)" />
+  <rect class="box-lime" x="710" y="340" width="250" height="75" rx="4" />
+  <text class="label" x="835" y="366">NGO / PRIVATE &amp;</text>
+  <text class="label" x="835" y="390">COMMUNITY SUPPORT</text>
+
+  <line class="line" x1="1195" y1="302" x2="1195" y2="340" marker-end="url(#arrow)" />
+  <rect class="box-green" x="1080" y="340" width="230" height="75" rx="4" />
+  <text class="label" x="1195" y="366">FARMER</text>
+  <text class="label" x="1195" y="390">ASSISTANT</text>
+
+  <!-- Connections to Official Govt. Websites -->
+  <polyline class="line" points="485,415 485,452 775,452 775,487" marker-end="url(#arrow)" />
+  <line class="line" x1="835" y1="415" x2="835" y2="487" marker-end="url(#arrow)" />
+  <polyline class="line" points="655,265 655,452 745,452 745,487" marker-end="url(#arrow)" />
+
+  <!-- Backend REST API & Database Layer -->
+  <rect class="box-lime" x="870" y="600" width="250" height="75" rx="4" />
+  <text class="label" x="995" y="626">BACKEND REST API</text>
+  <text class="label" x="995" y="650">(NODE.JS)</text>
+
+  <line class="line" x1="1120" y1="637" x2="1230" y2="637" marker-end="url(#arrow)" />
+  <rect class="box-green" x="1230" y="600" width="240" height="75" rx="4" />
+  <text class="label" x="1350" y="626">DATABASE</text>
+  <text class="label" x="1350" y="650">(MYSQL)</text>
+
+  <!-- Modules -> Backend REST API -->
+  <line class="line" x1="1020" y1="302" x2="1020" y2="600" marker-end="url(#arrow)" />
+  <polyline class="line" points="175,570 175,725 1195,725 1195,415" />
+  <line class="line" x1="495" y1="557" x2="495" y2="725" />
+  <line class="line" x1="995" y1="725" x2="995" y2="675" marker-end="url(#arrow)" />
+
+  <!-- Bottom Title Bar -->
+  <rect class="box-lime" x="70" y="775" width="1400" height="70" rx="4" />
+  <text class="title-label" x="770" y="810">BLOCK DIAGRAM OF AGRICULTURAL SCHEME AND LOAN MANAGEMENT SYSTEM</text>
+</svg>
