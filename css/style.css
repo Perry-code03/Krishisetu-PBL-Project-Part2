@@ -731,6 +731,25 @@ img, svg {
   z-index: 2;
 }
 
+.iso-farm-terrain {
+  pointer-events: none;
+}
+
+.iso-irrigation-canal .canal-ripple {
+  animation: canalShimmer 3.2s ease-in-out infinite alternate;
+}
+
+@keyframes canalShimmer {
+  0% { opacity: 0.45; }
+  100% { opacity: 0.92; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .iso-irrigation-canal .canal-ripple {
+    animation: none;
+  }
+}
+
 .iso-scheme-block {
   cursor: pointer;
   transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), filter 0.25s ease;
