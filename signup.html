@@ -54,6 +54,7 @@
       </div>
 
       <div class="auth-error-msg" id="signupErrorMsg"></div>
+      <div class="auth-success-msg" id="signupSuccessMsg" role="status"></div>
 
       <form id="signupForm" autocomplete="on">
         <div class="auth-input-group">
@@ -169,13 +170,23 @@
     // Handle Form Submit
     const signupForm = document.getElementById('signupForm');
     const signupErrorMsg = document.getElementById('signupErrorMsg');
+    const signupSuccessMsg = document.getElementById('signupSuccessMsg');
     const signupSubmitBtn = document.getElementById('signupSubmitBtn');
+
+    function showSignupError(msg) {
+      signupErrorMsg.textContent = msg;
+      signupErrorMsg.classList.add('visible');
+    }
 
     if (signupForm) {
       signupForm.addEventListener('submit', async (e) => {
         e.preventDefault();
         signupErrorMsg.classList.remove('visible');
         signupErrorMsg.textContent = '';
+        if (signupSuccessMsg) {
+          signupSuccessMsg.classList.remove('visible');
+          signupSuccessMsg.textContent = '';
+        }
 
         const fullName = document.getElementById('fullNameInput').value.trim();
         const mobile = document.getElementById('mobileInput').value.trim();
@@ -184,15 +195,23 @@
         const password = document.getElementById('signupPasswordInput').value;
         const confirm = document.getElementById('confirmPasswordInput').value;
 
+        if (fullName.length < 2) {
+          showSignupError('Please enter your full name (at least 2 characters).');
+          return;
+        }
+
+        if (!/^[6-9]\d{9}$/.test(mobile) && !(email && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email))) {
+          showSignupError('Please enter a valid 10-digit demo Contact ID or email address.');
+          return;
+        }
+
         if (password !== confirm) {
-          signupErrorMsg.textContent = 'Passwords do not match. Please re-enter.';
-          signupErrorMsg.classList.add('visible');
+          showSignupError('Passwords do not match. Please re-enter.');
           return;
         }
 
         if (password.length < 6) {
-          signupErrorMsg.textContent = 'Password must be at least 6 characters.';
-          signupErrorMsg.classList.add('visible');
+          showSignupError('Password must be at least 6 characters.');
           return;
         }
 
@@ -215,17 +234,24 @@
               await KrishiApi.mergeGuestSaved(localSaved).catch(() => null);
             }
 
-            alert('Account created successfully! Welcome to KrishiSetu.');
-            window.location.href = 'index.html';
+            if (signupSuccessMsg) {
+              signupSuccessMsg.textContent = 'Account created! Redirecting to KrishiSetu...';
+              signupSuccessMsg.classList.add('visible');
+            }
+            setTimeout(() => {
+              window.location.href = 'index.html';
+            }, 650);
           } else {
-            signupErrorMsg.textContent = (res && res.error && res.error.message) || 'Registration failed. Please check your details.';
-            signupErrorMsg.classList.add('visible');
+            const rawErr = (res && res.error && res.error.message) || '';
+            const safeErr = /page could not be found/i.test(rawErr)
+              ? 'Authentication service unavailable. Please try again.'
+              : (rawErr || 'Registration failed. Please check your details.');
+            showSignupError(safeErr);
             signupSubmitBtn.disabled = false;
             signupSubmitBtn.textContent = 'Create Farmer Account / खाता बनाएं →';
           }
         } catch (err) {
-          signupErrorMsg.textContent = 'Failed to connect to authentication server. Please check your backend connection.';
-          signupErrorMsg.classList.add('visible');
+          showSignupError('Failed to connect to authentication server. Please try again.');
           signupSubmitBtn.disabled = false;
           signupSubmitBtn.textContent = 'Create Farmer Account / खाता बनाएं →';
         }
