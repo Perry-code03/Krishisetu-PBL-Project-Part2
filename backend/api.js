@@ -283,6 +283,7 @@ function getPool() {
       user: DB_USER,
       password: DB_PASSWORD,
       database: DB_NAME,
+      allowPublicKeyRetrieval: true,
       waitForConnections: true,
       connectionLimit: 15,
       queueLimit: 0,
