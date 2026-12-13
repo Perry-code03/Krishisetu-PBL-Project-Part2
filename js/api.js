@@ -431,9 +431,9 @@ const KrishiApi = (function () {
       // Guest localStorage fallback
       try {
         const saved = localStorage.getItem(config.savedSchemesKey);
-        return saved ? JSON.parse(saved) : ['pm-kisan', 'pmfby', 'kcc'];
+        return saved ? JSON.parse(saved) : [];
       } catch (e) {
-        return ['pm-kisan', 'pmfby', 'kcc'];
+        return [];
       }
     },
 

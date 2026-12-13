@@ -178,6 +178,87 @@
           </div>
         </div>
 
+        <!-- Account Settings (Edit Profile / Username & Change Password) -->
+        <div id="accountSettingsCard" style="display: none; background: #FFFFFF; border: 1px solid var(--color-surface-border); border-radius: var(--radius-md); padding: 20px 24px; margin-bottom: 24px; box-shadow: var(--shadow-sm);">
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; border-bottom: 1px solid var(--color-surface-border); padding-bottom: 12px;">
+            <div>
+              <h3 style="margin: 0; font-size: 1.05rem; color: var(--color-ink);">⚙️ Account Settings — Profile &amp; Password</h3>
+              <p style="margin: 2px 0 0 0; font-size: 0.8125rem; color: var(--color-ink-muted);">Update your display name (username), farm details, or account password.</p>
+            </div>
+            <button type="button" id="closeAccountSettingsBtn" class="btn-outline" style="padding: 6px 12px; font-size: 0.8rem;">✕ Close</button>
+          </div>
+
+          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px;">
+            <!-- Edit Profile Form -->
+            <form id="profileEditForm">
+              <h4 style="margin: 0 0 12px 0; font-size: 0.95rem; color: var(--color-primary);">👤 Edit Profile / Username</h4>
+              <div id="profileEditMsg" style="display: none; margin-bottom: 10px; padding: 8px 12px; border-radius: 6px; font-size: 0.8125rem;"></div>
+
+              <div class="auth-input-group" style="margin-bottom: 12px;">
+                <label for="editFullName">Display Name / Username *</label>
+                <input type="text" id="editFullName" required placeholder="Enter your display name">
+              </div>
+
+              <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
+                <div class="auth-input-group" style="margin-bottom: 12px;">
+                  <label for="editState">Home State</label>
+                  <input type="text" id="editState" placeholder="e.g. Maharashtra">
+                </div>
+                <div class="auth-input-group" style="margin-bottom: 12px;">
+                  <label for="editDistrict">District</label>
+                  <input type="text" id="editDistrict" placeholder="e.g. Nashik">
+                </div>
+              </div>
+
+              <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
+                <div class="auth-input-group" style="margin-bottom: 12px;">
+                  <label for="editLandSize">Land Size (Acres)</label>
+                  <input type="number" id="editLandSize" step="0.1" min="0" placeholder="e.g. 2.5">
+                </div>
+                <div class="auth-input-group" style="margin-bottom: 12px;">
+                  <label for="editCategory">Farmer Category</label>
+                  <select id="editCategory">
+                    <option value="Marginal">Marginal</option>
+                    <option value="Small">Small</option>
+                    <option value="Medium">Medium</option>
+                    <option value="Large">Large</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="auth-input-group" style="margin-bottom: 14px;">
+                <label for="editPrimaryCrops">Primary Crops</label>
+                <input type="text" id="editPrimaryCrops" placeholder="e.g. Wheat, Rice, Soyabean">
+              </div>
+
+              <button type="submit" id="saveProfileBtn" class="btn-primary" style="width: 100%; justify-content: center;">Save Profile Changes</button>
+            </form>
+
+            <!-- Change Password Form -->
+            <form id="passwordChangeForm">
+              <h4 style="margin: 0 0 12px 0; font-size: 0.95rem; color: var(--color-primary);">🔒 Change Password</h4>
+              <div id="passwordChangeMsg" style="display: none; margin-bottom: 10px; padding: 8px 12px; border-radius: 6px; font-size: 0.8125rem;"></div>
+
+              <div class="auth-input-group" style="margin-bottom: 12px;">
+                <label for="currentPasswordInput">Current Password *</label>
+                <input type="password" id="currentPasswordInput" required autocomplete="current-password" placeholder="Enter current password">
+              </div>
+
+              <div class="auth-input-group" style="margin-bottom: 12px;">
+                <label for="newPasswordInput">New Password (min 6 chars) *</label>
+                <input type="password" id="newPasswordInput" required minlength="6" autocomplete="new-password" placeholder="Enter new password">
+              </div>
+
+              <div class="auth-input-group" style="margin-bottom: 14px;">
+                <label for="confirmNewPasswordInput">Confirm New Password *</label>
+                <input type="password" id="confirmNewPasswordInput" required minlength="6" autocomplete="new-password" placeholder="Re-enter new password">
+              </div>
+
+              <button type="submit" id="changePasswordBtn" class="btn-primary btn-accent" style="width: 100%; justify-content: center;">Update Password</button>
+            </form>
+          </div>
+        </div>
+
         <div class="section-header" style="text-align: left; margin-bottom: 20px;">
           <span class="section-eyebrow" data-i18n="pipelineEyebrow">Interactive Workflow Tracker</span>
           <h2 class="section-title" data-i18n="pipelineTitle">Application Milestone Pipeline</h2>

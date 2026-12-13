@@ -167,8 +167,8 @@ const TRANSLATIONS = {
     stepNode4: "Results",
     wizStep1Heading: "Step 1: Location & Landholding Size",
     wizStateLabel: "State / Union Territory",
-    wizLandLabel: "Total Cultivable Land (Hectares)",
-    wizLandNote: "Enter 0 for landless / agri-startup · 1 Hectare ≈ 2.47 Acres",
+    wizLandLabel: "Total Cultivable Land (in Hectares, enter 0 for landless/agri-startup)",
+    wizLandNote: "Note: 1 Hectare ≈ 2.47 Acres",
     wizTenureLabel: "Land Tenure / Applicant Type",
     wizStep1Next: "Next: Farming Type →",
     wizStep2Heading: "Step 2: Crops, Farming & Credit Goal",
@@ -369,8 +369,8 @@ const TRANSLATIONS = {
     stepNode4: "एकीकृत परिणाम",
     wizStep1Heading: "चरण 1: स्थान, भूमि आकार एवं स्वामित्व",
     wizStateLabel: "राज्य / केंद्र शासित प्रदेश",
-    wizLandLabel: "कुल कृषि योग्य भूमि (हेक्टेयर में)",
-    wizLandNote: "भूमिहीन / कृषि-स्टार्टअप के लिए 0 दर्ज करें · 1 हेक्टेयर ≈ 2.47 एकड़",
+    wizLandLabel: "कुल कृषि योग्य भूमि (हेक्टेयर में, भूमिहीन/स्टार्टअप हेतु 0 लिखें)",
+    wizLandNote: "नोट: 1 हेक्टेयर ≈ 2.47 एकड़",
     wizTenureLabel: "भूमि स्वामित्व / आवेदक प्रकार",
     wizStep1Next: "अगला: खेती व ऋण उद्देश्य →",
     wizStep2Heading: "चरण 2: फसलें, सिंचाई एवं ऋण आवश्यकता",
@@ -1585,7 +1585,7 @@ function setWizardStep(step) {
 
   const fill = document.getElementById("wizardProgressFill");
   if (fill) {
-    fill.style.width = `${((Math.max(1, Math.min(4, step)) - 1) / 3) * 100}%`;
+    fill.style.width = `${(step / 4) * 100}%`;
   }
 }
 
@@ -1889,7 +1889,11 @@ function renderDashboardUserBanner() {
       <span class="top-bar-badge" style="background: rgba(255,255,255,0.2); color:#FFF; font-size: 0.85rem; padding: 6px 14px;">
         ${isHi ? "किसान आईडी:" : "Farmer ID:"} <strong>${memberCode}</strong>
       </span>
+      <button type="button" id="openAccountSettingsBtn" class="btn-outline" style="background: rgba(255,255,255,0.14); color: #FFF; border-color: rgba(255,255,255,0.35); padding: 7px 14px; font-size: 0.85rem;">
+        ⚙️ ${isHi ? "प्रोफ़ाइल / पासवर्ड" : "Edit Profile & Password"}
+      </button>
     `;
+    initDashboardAccountSettings(user);
   } else {
     if (avatarEl) avatarEl.textContent = "👤";
     nameEl.textContent = t.dashGuestTitle || "Guest Farmer";
@@ -1898,6 +1902,114 @@ function renderDashboardUserBanner() {
       <a href="login.html?next=dashboard.html" class="btn-primary btn-accent" data-i18n="dashLoginBtn">${t.dashLoginBtn || "👤 Login"}</a>
       <a href="signup.html" class="dash-signup-btn" data-i18n="dashSignupBtn">${t.dashSignupBtn || "Sign Up →"}</a>
     `;
+    const settingsCard = document.getElementById("accountSettingsCard");
+    if (settingsCard) settingsCard.style.display = "none";
+  }
+}
+
+function initDashboardAccountSettings(user) {
+  const card = document.getElementById("accountSettingsCard");
+  const openBtn = document.getElementById("openAccountSettingsBtn");
+  const closeBtn = document.getElementById("closeAccountSettingsBtn");
+  const profileForm = document.getElementById("profileEditForm");
+  const passwordForm = document.getElementById("passwordChangeForm");
+  if (!card || !openBtn || !profileForm || !passwordForm) return;
+
+  const populateFields = (u) => {
+    const setVal = (id, val) => { const el = document.getElementById(id); if (el) el.value = val ?? ""; };
+    setVal("editFullName", u.fullName || u.name || "");
+    setVal("editState", u.state || "");
+    setVal("editDistrict", u.district || "");
+    setVal("editLandSize", u.landSizeAcres || "");
+    setVal("editCategory", u.farmerCategory || "Small");
+    setVal("editPrimaryCrops", u.primaryCrops || "");
+  };
+  populateFields(user);
+
+  const showFormMsg = (id, msg, isError) => {
+    const el = document.getElementById(id);
+    if (!el) return;
+    el.textContent = msg;
+    el.style.display = "block";
+    el.style.background = isError ? "#FEF2F2" : "#ECFDF5";
+    el.style.color = isError ? "#991B1B" : "#065F46";
+    el.style.border = `1px solid ${isError ? "#FECACA" : "#A7F3D0"}`;
+  };
+
+  openBtn.onclick = () => {
+    const freshUser = (typeof KrishiApi !== "undefined" && KrishiApi.getCurrentUser()) || user;
+    populateFields(freshUser);
+    card.style.display = card.style.display === "none" ? "block" : "none";
+  };
+
+  if (closeBtn) {
+    closeBtn.onclick = () => { card.style.display = "none"; };
+  }
+
+  if (!profileForm.dataset.bound) {
+    profileForm.dataset.bound = "true";
+    profileForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const saveBtn = document.getElementById("saveProfileBtn");
+      const fullName = (document.getElementById("editFullName")?.value || "").trim();
+      if (!fullName) {
+        showFormMsg("profileEditMsg", "Display name / username cannot be empty.", true);
+        return;
+      }
+      if (saveBtn) saveBtn.disabled = true;
+      try {
+        const res = await KrishiApi.updateProfile({
+          fullName,
+          state: (document.getElementById("editState")?.value || "").trim(),
+          district: (document.getElementById("editDistrict")?.value || "").trim(),
+          landSizeAcres: parseFloat(document.getElementById("editLandSize")?.value || "0") || 0,
+          farmerCategory: document.getElementById("editCategory")?.value || "Small",
+          primaryCrops: (document.getElementById("editPrimaryCrops")?.value || "").trim()
+        });
+        if (res && res.success) {
+          showFormMsg("profileEditMsg", "Profile updated successfully!", false);
+          renderDashboardUserBanner();
+          if (typeof initAuthNav === "function") initAuthNav();
+        } else {
+          showFormMsg("profileEditMsg", (res && res.error && res.error.message) || "Failed to update profile.", true);
+        }
+      } finally {
+        if (saveBtn) saveBtn.disabled = false;
+      }
+    });
+  }
+
+  if (!passwordForm.dataset.bound) {
+    passwordForm.dataset.bound = "true";
+    passwordForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const btn = document.getElementById("changePasswordBtn");
+      const currentPassword = document.getElementById("currentPasswordInput")?.value || "";
+      const newPassword = document.getElementById("newPasswordInput")?.value || "";
+      const confirmNew = document.getElementById("confirmNewPasswordInput")?.value || "";
+
+      if (newPassword.length < 6) {
+        showFormMsg("passwordChangeMsg", "New password must be at least 6 characters.", true);
+        return;
+      }
+      if (newPassword !== confirmNew) {
+        showFormMsg("passwordChangeMsg", "New passwords do not match.", true);
+        return;
+      }
+
+      if (btn) btn.disabled = true;
+      try {
+        const res = await KrishiApi.changePassword(currentPassword, newPassword);
+        if (res && res.success) {
+          showFormMsg("passwordChangeMsg", "Password updated successfully!", false);
+          passwordForm.reset();
+        } else {
+          showFormMsg("passwordChangeMsg", (res && res.error && res.error.message) || "Failed to update password.", true);
+        }
+      } finally {
+        if (btn) btn.disabled = false;
+      }
+    });
   }
 }
 

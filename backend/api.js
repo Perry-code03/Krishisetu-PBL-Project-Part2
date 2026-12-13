@@ -589,7 +589,7 @@ async function handleApiRequest(req, res, pathname, queryParams) {
         [
           userId,
           body.state || 'Madhya Pradesh',
-          body.district || 'Ujjain',
+          body.district || '',
           parseFloat(body.landSizeAcres || body.landSize || 2.5),
           body.farmerCategory || 'Small',
           body.primaryCrops || 'Wheat, Soyabean'
@@ -604,7 +604,7 @@ async function handleApiRequest(req, res, pathname, queryParams) {
         role: 'FARMER',
         preferredLanguage,
         state: body.state || 'Madhya Pradesh',
-        district: body.district || 'Ujjain',
+        district: body.district || '',
         landSizeAcres: parseFloat(body.landSizeAcres || 2.5),
         farmerCategory: body.farmerCategory || 'Small'
       };
@@ -814,6 +814,49 @@ async function handleApiRequest(req, res, pathname, queryParams) {
           primaryCrops: pr.primary_crops || ''
         }
       });
+      return true;
+    }
+
+    // ---------------------------------------------------------
+    // 11b. Change Password PUT /api/users/me/password
+    // ---------------------------------------------------------
+    if (pathname === '/api/users/me/password' && req.method === 'PUT') {
+      const decoded = authenticateToken(req);
+      if (!decoded) {
+        sendJson(res, 401, { success: false, error: { message: 'Authentication required.' } });
+        return true;
+      }
+
+      const body = await parseBody(req);
+      const currentPassword = String(body.currentPassword || '');
+      const newPassword = String(body.newPassword || '');
+
+      if (!currentPassword || !newPassword) {
+        sendJson(res, 400, { success: false, error: { message: 'Current password and new password are required.' } });
+        return true;
+      }
+      if (newPassword.length < 6) {
+        sendJson(res, 400, { success: false, error: { message: 'New password must be at least 6 characters.' } });
+        return true;
+      }
+
+      const [users] = await p.query('SELECT id, password_hash FROM users WHERE id = ? LIMIT 1;', [decoded.id]);
+      if (!users.length) {
+        sendJson(res, 404, { success: false, error: { message: 'User not found.' } });
+        return true;
+      }
+
+      const matches = await bcrypt.compare(currentPassword, users[0].password_hash);
+      if (!matches) {
+        sendJson(res, 400, { success: false, error: { message: 'Current password is incorrect.' } });
+        return true;
+      }
+
+      const newHash = await bcrypt.hash(newPassword, 10);
+      await p.query('UPDATE users SET password_hash = ? WHERE id = ?;', [newHash, decoded.id]);
+      await logAuthEvent(p, decoded.id, 'PASSWORD_RESET', req);
+
+      sendJson(res, 200, { success: true, data: { message: 'Password updated successfully.' } });
       return true;
     }
 
