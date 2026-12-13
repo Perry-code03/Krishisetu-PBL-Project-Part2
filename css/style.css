@@ -212,8 +212,13 @@ img, svg {
 .nav-actions {
   display: flex;
   align-items: center;
-  gap: 14px;
+  gap: 12px;
   margin-left: auto;
+  flex-shrink: 0;
+}
+
+.nav-actions .btn-outline {
+  white-space: nowrap;
 }
 
 /* ==========================================================================
