@@ -4,11 +4,17 @@
       <path d="M 0 1 L 10 5 L 0 9 z" fill="#000000" />
     </marker>
     <style>
-      .bg { fill: #6B4EFF; }
+      @font-face {
+        font-family: 'GC HORIZON';
+        src: url('/docs/fonts/gc-horizon-1.ttf') format('truetype');
+        font-weight: normal;
+        font-style: normal;
+      }
+      .bg { fill: #FFFFFF; }
       .box-green { fill: #34D399; stroke: #065F46; stroke-width: 1.5; }
       .box-lime { fill: #BEF264; stroke: #3F6212; stroke-width: 1.5; }
-      .label { font-family: Arial, Helvetica, sans-serif; font-size: 18px; font-weight: 700; fill: #000000; text-anchor: middle; dominant-baseline: middle; }
-      .title-label { font-family: Arial, Helvetica, sans-serif; font-size: 22px; font-weight: 700; fill: #000000; text-anchor: middle; dominant-baseline: middle; letter-spacing: 0.5px; }
+      .label { font-family: 'GC HORIZON', 'Horizon', Arial, Helvetica, sans-serif; font-size: 15px; font-weight: 400; fill: #000000; text-anchor: middle; dominant-baseline: middle; }
+      .title-label { font-family: 'GC HORIZON', 'Horizon', Arial, Helvetica, sans-serif; font-size: 18px; font-weight: 400; fill: #000000; text-anchor: middle; dominant-baseline: middle; letter-spacing: 0.5px; }
       .line { fill: none; stroke: #000000; stroke-width: 2.5; stroke-linejoin: round; stroke-linecap: round; }
     </style>
   </defs>
