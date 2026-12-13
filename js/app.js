@@ -167,8 +167,8 @@ const TRANSLATIONS = {
     stepNode4: "Results",
     wizStep1Heading: "Step 1: Location & Landholding Size",
     wizStateLabel: "State / Union Territory",
-    wizLandLabel: "Total Cultivable Land (in Hectares, enter 0 for landless/agri-startup)",
-    wizLandNote: "Note: 1 Hectare ≈ 2.47 Acres",
+    wizLandLabel: "Total Cultivable Land (Hectares)",
+    wizLandNote: "Enter 0 for landless / agri-startup · 1 Hectare ≈ 2.47 Acres",
     wizTenureLabel: "Land Tenure / Applicant Type",
     wizStep1Next: "Next: Farming Type →",
     wizStep2Heading: "Step 2: Crops, Farming & Credit Goal",
@@ -369,8 +369,8 @@ const TRANSLATIONS = {
     stepNode4: "एकीकृत परिणाम",
     wizStep1Heading: "चरण 1: स्थान, भूमि आकार एवं स्वामित्व",
     wizStateLabel: "राज्य / केंद्र शासित प्रदेश",
-    wizLandLabel: "कुल कृषि योग्य भूमि (हेक्टेयर में, भूमिहीन/स्टार्टअप हेतु 0 लिखें)",
-    wizLandNote: "नोट: 1 हेक्टेयर ≈ 2.47 एकड़",
+    wizLandLabel: "कुल कृषि योग्य भूमि (हेक्टेयर में)",
+    wizLandNote: "भूमिहीन / कृषि-स्टार्टअप के लिए 0 दर्ज करें · 1 हेक्टेयर ≈ 2.47 एकड़",
     wizTenureLabel: "भूमि स्वामित्व / आवेदक प्रकार",
     wizStep1Next: "अगला: खेती व ऋण उद्देश्य →",
     wizStep2Heading: "चरण 2: फसलें, सिंचाई एवं ऋण आवश्यकता",
@@ -1585,7 +1585,7 @@ function setWizardStep(step) {
 
   const fill = document.getElementById("wizardProgressFill");
   if (fill) {
-    fill.style.width = `${(step / 4) * 100}%`;
+    fill.style.width = `${((Math.max(1, Math.min(4, step)) - 1) / 3) * 100}%`;
   }
 }
 
