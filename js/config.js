@@ -11,6 +11,7 @@ const KrishiConfig = {
   // Storage keys
   tokenKey: 'krishi_auth_token',
   userKey: 'krishi_auth_user',
+  demoUsersKey: 'krishi_demo_users',
   langKey: 'krishi_lang',
   savedSchemesKey: 'krishi_saved_schemes',
   progressKey: 'krishi_app_progress',
