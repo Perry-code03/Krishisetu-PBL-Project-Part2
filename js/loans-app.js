@@ -27,7 +27,6 @@ const LoanAppState = {
 const LOAN_TRANSLATIONS = {
   en: {
     navExploreLoans: "Explore Loans",
-    navLoanEligibility: "Loan Eligibility",
     navLoanCompare: "Compare Loans",
     breadcrumbLoans: "Explore Loans",
     loansPageTitle: "Verified Farmer & Agricultural Loans",
@@ -61,7 +60,6 @@ const LOAN_TRANSLATIONS = {
   },
   hi: {
     navExploreLoans: "कृषि ऋण खोजें",
-    navLoanEligibility: "ऋण पात्रता जांच",
     navLoanCompare: "ऋण तुलना",
     breadcrumbLoans: "कृषि ऋण खोजें",
     loansPageTitle: "सत्यापित किसान एवं कृषि ऋण निर्देशिका",
