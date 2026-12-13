@@ -192,7 +192,49 @@ const KrishiApi = (function () {
       if (res.success && res.data && res.data.token) {
         setToken(res.data.token);
         setCurrentUser(res.data.user);
+        return res;
       }
+
+      if (config.enableLocalFallback && isBackendUnavailable(res)) {
+        const fullName = (data && data.fullName ? String(data.fullName) : '').trim();
+        const mobile = (data && data.mobile ? String(data.mobile) : '').trim();
+        const email = (data && data.email ? String(data.email) : '').trim().toLowerCase();
+        const users = getDemoUsers();
+
+        const duplicate = users.find(u =>
+          (mobile && u.mobile && u.mobile.trim() === mobile) ||
+          (email && u.email && u.email.toLowerCase() === email)
+        );
+        if (duplicate) {
+          return {
+            success: false,
+            error: { message: 'An account with this Contact ID or email already exists locally. Please sign in instead.' }
+          };
+        }
+
+        const passwordHash = await hashDemoPassword(data && data.password ? data.password : '');
+        const newUser = {
+          id: 'demo-' + Date.now(),
+          fullName,
+          mobile,
+          email,
+          state: (data && data.state) || '',
+          preferredLanguage: (data && data.preferredLanguage) || 'en',
+          role: 'FARMER',
+          passwordHash,
+          demoMode: true,
+          createdAt: new Date().toISOString()
+        };
+        users.push(newUser);
+        saveDemoUsers(users);
+
+        const { passwordHash: _stripped, ...safeUser } = newUser;
+        const token = 'demo-local-' + Date.now();
+        setToken(token);
+        setCurrentUser(safeUser);
+        return { success: true, data: { token, user: safeUser }, fallback: true };
+      }
+
       return res;
     },
 
