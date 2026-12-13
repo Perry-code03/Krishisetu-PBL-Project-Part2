@@ -479,6 +479,12 @@ img, svg {
   background: rgba(31, 59, 44, 0.06);
 }
 
+.cap-compare-btn {
+  justify-content: center;
+  white-space: nowrap;
+  text-align: center;
+}
+
 .saved-count-badge {
   background: var(--color-accent);
   color: var(--color-primary-dark);
