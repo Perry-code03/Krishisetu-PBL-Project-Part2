@@ -54,6 +54,7 @@
       </div>
 
       <div class="auth-error-msg" id="loginErrorMsg"></div>
+      <div class="auth-success-msg" id="loginSuccessMsg" role="status"></div>
       <div class="auth-inline-notice" id="forgotPasswordNotice" role="status">
         Demo profiles are stored locally in your browser. You can reset or create a new local demo account anytime via <a href="signup.html" style="color: var(--color-primary); font-weight: 600;">Demo Registration</a>.
       </div>
@@ -126,6 +127,7 @@
     // Handle Login Form
     const loginForm = document.getElementById('loginForm');
     const loginErrorMsg = document.getElementById('loginErrorMsg');
+    const loginSuccessMsg = document.getElementById('loginSuccessMsg');
     const loginSubmitBtn = document.getElementById('loginSubmitBtn');
 
     if (loginForm) {
@@ -133,6 +135,10 @@
         e.preventDefault();
         loginErrorMsg.classList.remove('visible');
         loginErrorMsg.textContent = '';
+        if (loginSuccessMsg) {
+          loginSuccessMsg.classList.remove('visible');
+          loginSuccessMsg.textContent = '';
+        }
         loginSubmitBtn.disabled = true;
         loginSubmitBtn.textContent = 'Authenticating... / सत्यापन जारी...';
 
@@ -157,17 +163,29 @@
               await KrishiApi.saveScheme(pendingScheme).catch(() => null);
             }
 
-            // Redirect to destination
+            if (loginSuccessMsg) {
+              loginSuccessMsg.textContent = 'Signed in! Redirecting to KrishiSetu...';
+              loginSuccessMsg.classList.add('visible');
+            }
             const nextUrl = urlParams.get('next') || 'index.html';
-            window.location.href = decodeURIComponent(nextUrl);
+            setTimeout(() => {
+              window.location.href = decodeURIComponent(nextUrl);
+            }, 550);
           } else {
-            loginErrorMsg.textContent = (res && res.error && res.error.message) || 'Invalid credentials. Please verify and try again.';
+            const rawErr = (res && res.error && res.error.message) || 'Invalid credentials. Please verify and try again.';
+            if (/no local demo profile/i.test(rawErr)) {
+              loginErrorMsg.innerHTML = 'No local demo profile found for this Contact ID or email. <a href="signup.html" style="color: inherit; font-weight: 700; text-decoration: underline;">Create an account →</a>';
+            } else {
+              loginErrorMsg.textContent = /page could not be found/i.test(rawErr)
+                ? 'Authentication service unavailable. Please try again.'
+                : rawErr;
+            }
             loginErrorMsg.classList.add('visible');
             loginSubmitBtn.disabled = false;
             loginSubmitBtn.textContent = 'Sign In / प्रवेश करें →';
           }
         } catch (err) {
-          loginErrorMsg.textContent = 'Failed to connect to authentication server. Please check your backend connection.';
+          loginErrorMsg.textContent = 'Failed to connect to authentication server. Please try again.';
           loginErrorMsg.classList.add('visible');
           loginSubmitBtn.disabled = false;
           loginSubmitBtn.textContent = 'Sign In / प्रवेश करें →';
