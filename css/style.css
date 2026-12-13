@@ -3041,6 +3041,22 @@ img, svg {
   animation: shakeAnim 0.4s ease;
 }
 
+.auth-success-msg {
+  background: rgba(27, 94, 32, 0.1);
+  color: #1B5E20;
+  padding: 10px 14px;
+  border-radius: var(--radius-sm);
+  font-size: 0.85rem;
+  font-weight: 600;
+  margin-bottom: 16px;
+  display: none;
+  border: 1px solid rgba(27, 94, 32, 0.28);
+}
+
+.auth-success-msg.visible {
+  display: block;
+}
+
 .auth-submit-btn {
   width: 100%;
   padding: 13px;
