@@ -734,7 +734,7 @@ function initAuthNav() {
       profileChip.style.display = 'flex';
       const avatar = document.getElementById('profileAvatar');
       const name = document.getElementById('profileName');
-      const displayName = (user && (user.fullName || user.name || user.email)) || 'Farmer';
+      const displayName = (user && (user.fullName || user.name || user.email || user.mobile)) || 'Farmer';
       if (avatar) avatar.textContent = displayName.charAt(0).toUpperCase();
       if (name) name.textContent = displayName;
     }
@@ -760,6 +760,8 @@ function initAuthNav() {
       if (typeof KrishiApi !== 'undefined') {
         await KrishiApi.logout();
       }
+      if (profileChip) profileChip.style.display = 'none';
+      if (loginBtn) loginBtn.style.display = 'inline-flex';
       window.location.href = 'index.html';
     });
   }
