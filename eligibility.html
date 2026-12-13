@@ -195,7 +195,7 @@
           <div class="wizard-step-content active" id="wizardStep1">
             <h3 style="font-family: var(--font-serif); color: var(--color-primary); margin-bottom: 18px;" data-i18n="wizStep1Heading">Step 1: Location &amp; Landholding Size</h3>
             <div class="form-grid-2">
-              <div>
+              <div class="wiz-field-col">
                 <label class="form-label" data-i18n="wizStateLabel">State / Union Territory</label>
                 <select class="form-select" id="wizState">
                   <option value="Madhya Pradesh" selected>Madhya Pradesh</option>
@@ -210,10 +210,10 @@
                   <option value="Other">Other State</option>
                 </select>
               </div>
-              <div>
-                <label class="form-label" data-i18n="wizLandLabel">Total Cultivable Land (in Hectares, enter 0 for landless/agri-startup)</label>
+              <div class="wiz-field-col">
+                <label class="form-label" data-i18n="wizLandLabel">Total Cultivable Land (Hectares)</label>
                 <input type="number" class="form-input" id="wizLand" value="1.5" min="0" step="0.1" placeholder="e.g. 1.5 or 0">
-                <span style="font-size: 0.75rem; color: var(--color-ink-faint);" data-i18n="wizLandNote">Note: 1 Hectare ≈ 2.47 Acres</span>
+                <span class="wiz-helper-note" data-i18n="wizLandNote">Enter 0 for landless / agri-startup · 1 Hectare ≈ 2.47 Acres</span>
               </div>
             </div>
             <div class="form-grid-2" style="margin-top: 14px;">
