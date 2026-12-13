@@ -1934,6 +1934,35 @@ img, svg {
   background: #FFF;
 }
 
+#wizardStep1 .form-grid-2 {
+  align-items: start;
+  margin-bottom: 18px;
+}
+
+#wizardStep1 .wiz-field-col {
+  display: flex;
+  flex-direction: column;
+}
+
+#wizardStep1 .wiz-field-full {
+  width: 100%;
+  margin-bottom: 24px;
+}
+
+#wizardStep1 .form-input,
+#wizardStep1 .form-select {
+  height: 46px;
+  box-sizing: border-box;
+}
+
+#wizardStep1 .wiz-helper-note {
+  display: block;
+  margin-top: 6px;
+  font-size: 0.75rem;
+  color: var(--color-ink-faint);
+  line-height: 1.4;
+}
+
 .wizard-nav-buttons {
   display: flex;
   justify-content: space-between;
