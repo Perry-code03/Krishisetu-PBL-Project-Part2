@@ -317,15 +317,65 @@ const KrishiApi = (function () {
     },
 
     async updateProfile(profileData) {
+      const applyLocalUpdate = () => {
+        const current = getCurrentUser();
+        if (!current) {
+          return { success: false, error: { message: 'No active local demo session found.' } };
+        }
+        const updated = { ...current, ...(profileData || {}) };
+        delete updated.passwordHash;
+        const users = getDemoUsers();
+        const idx = users.findIndex(u => u.id === current.id);
+        if (idx >= 0) {
+          users[idx] = { ...users[idx], ...(profileData || {}) };
+          saveDemoUsers(users);
+        }
+        setCurrentUser(updated);
+        return { success: true, data: updated, fallback: true };
+      };
+
+      if (isDemoSession()) {
+        return applyLocalUpdate();
+      }
       const res = await request('/users/me', { method: 'PUT', body: JSON.stringify(profileData) });
       if (res.success && res.data) {
         setCurrentUser(res.data);
+        return res;
+      }
+      if (config.enableLocalFallback && isBackendUnavailable(res)) {
+        return applyLocalUpdate();
       }
       return res;
     },
 
     async changePassword(currentPassword, newPassword) {
-      return request('/users/me/password', { method: 'PUT', body: JSON.stringify({ currentPassword, newPassword }) });
+      const applyLocalPasswordChange = async () => {
+        const current = getCurrentUser();
+        if (!current) {
+          return { success: false, error: { message: 'No active local demo session found.' } };
+        }
+        const users = getDemoUsers();
+        const idx = users.findIndex(u => u.id === current.id);
+        if (idx < 0) {
+          return { success: false, error: { message: 'Local demo user record not found.' } };
+        }
+        const currentHash = await hashDemoPassword(currentPassword || '');
+        if (currentHash !== users[idx].passwordHash) {
+          return { success: false, error: { message: 'Current password is incorrect.' } };
+        }
+        users[idx].passwordHash = await hashDemoPassword(newPassword || '');
+        saveDemoUsers(users);
+        return { success: true, fallback: true };
+      };
+
+      if (isDemoSession()) {
+        return applyLocalPasswordChange();
+      }
+      const res = await request('/users/me/password', { method: 'PUT', body: JSON.stringify({ currentPassword, newPassword }) });
+      if (config.enableLocalFallback && isBackendUnavailable(res)) {
+        return applyLocalPasswordChange();
+      }
+      return res;
     },
 
     // Schemes Directory with Offline Fallback
