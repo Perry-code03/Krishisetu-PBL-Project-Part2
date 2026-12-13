@@ -84,12 +84,17 @@ for (const file of ['index.html', 'schemes.html', 'loans.html', 'eligibility.htm
   assert.ok(c.includes('id="sideNavPanel"') && c.includes('data-i18n="navEligibility"'), `${file} missing sidebar Eligibility Checker link`);
 }
 const indexHtml = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
-assert.ok(indexHtml.includes('data-i18n="heroCtaEligibility"'), 'index.html missing hero Check My Eligibility CTA');
+assert.ok(indexHtml.includes('data-i18n="heroEligBtn"'), 'index.html missing hero Check My Eligibility CTA');
 assert.ok(indexHtml.includes('class="iso-farm-terrain"') && !indexHtml.includes('iso-wireframe-chassis'), 'index.html must use iso-farm-terrain instead of iso-wireframe-chassis');
 assert.ok(indexHtml.includes('id="isoFarmBlocks"') && indexHtml.includes('id="voltConnectorPath"') && indexHtml.includes('id="voltConnectorDot"'), 'index.html missing interactive SVG hooks');
 for (const id of ['pm-kisan', 'pmfby', 'pm-kusum', 'kcc', 'smam', 'pkvy']) {
   assert.ok(indexHtml.includes(`data-scheme-id="${id}"`), `index.html missing iso-scheme-block for ${id}`);
 }
+
+// 9. Scheme Comparison button single-line parity
+assert.ok(indexHtml.includes('class="btn-outline cap-compare-btn"'), 'index.html missing scoped .cap-compare-btn on Card 2');
+assert.ok(styleCss.includes('.cap-compare-btn'), 'style.css missing .cap-compare-btn rule');
+assert.ok(appJs.includes('cap2Btn: "Compare Matrix →"') && appJs.includes('cap2Btn: "योजना तुलना करें →"'), 'app.js missing concise cap2Btn labels');
 
 console.log('ALL UI, TIMELINE & SAFE BROWSING INTEGRITY CHECKS PASSED:', {
   htmlFilesChecked: htmlFiles.length,
