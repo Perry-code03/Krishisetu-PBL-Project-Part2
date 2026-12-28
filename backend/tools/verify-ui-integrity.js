@@ -60,7 +60,7 @@ for (const jsFile of fs.readdirSync(path.join(root, 'js')).filter(f => f.endsWit
 
 // 6. Academic non-government disclaimer across HTML pages
 for (const file of htmlFiles) {
-  if (file === 'loan-eligibility.html') continue; // redirect stub
+  if (file === 'loan-eligibility.html' || /^google[a-f0-9]+\.html$/i.test(file)) continue; // redirect stub / GSC verification file
   const c = fs.readFileSync(path.join(root, file), 'utf8');
   assert.ok(
     c.includes('Independent Academic PBL Project') || c.includes('Independent Student PBL Project'),
